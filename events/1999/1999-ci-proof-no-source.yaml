@@ -1,0 +1,8 @@
+id: 1999-ci-proof-no-source
+date: "1999"
+title: A test event without a source
+summary: This file exists only to show that CI rejects an event that cites nothing. It is never merged.
+domains:
+  - foundations
+proposed_by:
+  kind: human

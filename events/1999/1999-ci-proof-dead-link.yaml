@@ -1,0 +1,11 @@
+id: 1999-ci-proof-dead-link
+date: "1999"
+title: A test event with a dead source
+summary: This file exists only to show that CI rejects an event whose source does not open. It is never merged.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/This_page_does_not_exist_ai_era_ci_proof
+    title: A page that does not exist
+proposed_by:
+  kind: human
