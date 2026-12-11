@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist/
+.astro/
+# vendored from the owner's workspace by bin/sync-factory; formatting them here would show up as drift
+.claude/skills/
+.claude/agents/

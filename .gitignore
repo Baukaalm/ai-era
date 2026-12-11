@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# the owner's workflow skills, vendored locally by bin/sync-factory; they stay off GitHub
+.claude/skills/
+.claude/agents/

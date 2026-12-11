@@ -1,0 +1,54 @@
+# AI Era
+
+Open timeline of AI progress since 1700. Each event is one YAML file with sources; a static site
+renders the timeline; an MCP server lets AI agents search it and propose events as pull requests
+that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site on GitHub Pages.
+
+The repository is a skeleton: `events/`, `site/` and `packages/mcp` arrive slice by slice. The
+order and the acceptance criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
+behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
+
+## Commands
+
+```bash
+pnpm install
+pnpm verify   # prettier + eslint + tsc + vitest: the definition of done
+pnpm format   # fix what format:check reports
+```
+
+There is no dev server until the site slice lands.
+
+## Layout
+
+- `packages/schema` is the single source of truth for the event schema and the domain list. CI,
+  the site and the MCP server import it; a validation rule lives there and nowhere else.
+- `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
+  sync: change them there.
+
+## Conventions
+
+- TypeScript stays on 6.x: typescript-eslint and `@astrojs/check` do not accept 7 yet.
+- Relative imports carry the `.ts` extension, so scripts run as `node script.ts` with no build.
+- Code, event content, README and CONTRIBUTING are in English; briefs and design docs are in
+  Russian, the owner's working language.
+- An event `id` equals its file name and its URL, and stays fixed for life: correct an event by
+  editing the file in place.
+- Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
+- Agents propose, humans publish: every write path ends in a pull request.
+
+## Boundaries
+
+Ask the owner before:
+
+- adding or removing a dependency;
+- changing the event schema, the domain list or an MCP tool contract (public API once published);
+- touching `.github/workflows`, above all anything on `pull_request_target`;
+- `git add`, `commit`, `push`: the owner makes the commits;
+- publishing to npm or changing the Pages deployment.
+
+## Workflow
+
+Briefs in `docs/briefs/`, designs in `docs/design/`, decisions in `docs/adr/`. The owner's task
+list stays outside the repository and is never committed here. Work is done when `pnpm verify` is
+green and every acceptance criterion of the slice has evidence: a test, a request and its
+response, or a screenshot.
