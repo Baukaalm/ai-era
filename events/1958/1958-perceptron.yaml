@@ -1,0 +1,21 @@
+id: 1958-perceptron
+date: "1958"
+title: Rosenblatt's perceptron learns from examples
+summary: Frank Rosenblatt publishes the perceptron, a model neuron whose connection weights are
+  adjusted automatically whenever it misclassifies an example. At the Cornell Aeronautical
+  Laboratory it is built as the Mark I Perceptron, a machine with a grid of photocells that learns
+  to recognise simple shapes. It is the first widely known system that learns its behaviour instead
+  of being programmed.
+domains:
+  - learning
+  - hardware
+sources:
+  - url: https://doi.org/10.1037/h0042519
+    title: "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain"
+  - url: https://en.wikipedia.org/wiki/Perceptron
+    title: "Wikipedia: Perceptron"
+related:
+  - 1943-mcculloch-pitts-neuron
+proposed_by:
+  kind: agent
+  agent: Claude

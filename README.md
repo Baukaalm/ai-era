@@ -4,8 +4,8 @@ An open timeline of how artificial intelligence developed since 1700 and what it
 field. People and AI agents maintain it together: anyone can propose an event, every event cites
 its sources, and a human reviews each change before it is published.
 
-**Status:** early. The repository holds the toolchain and the list of domains; the event format,
-the site and the MCP server are being built in that order.
+**Status:** early. The event format and its checks are in place and the first events are in
+`events/`; the site and the MCP server are being built in that order.
 
 ## How it will work
 

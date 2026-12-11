@@ -1,0 +1,17 @@
+id: 1936-turing-machine
+date: "1936"
+title: Turing defines what it means to compute
+summary: In 'On Computable Numbers', Alan Turing describes an imaginary machine that reads and
+  writes symbols on a tape by following a table of rules, and argues that it can carry out any
+  calculation a person could do by rote. He shows that one such machine can imitate every other, the
+  idea of the universal computer, and that some problems cannot be solved by any machine at all.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1112/plms/s2-42.1.230
+    title: On Computable Numbers, with an Application to the Entscheidungsproblem
+  - url: https://en.wikipedia.org/wiki/Turing_machine
+    title: "Wikipedia: Turing machine"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,22 @@
+id: 2012-alexnet
+date: 2012-09-30
+title: AlexNet wins ImageNet and starts the deep learning boom
+summary: A deep convolutional network by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton wins
+  the ImageNet recognition challenge with a top-5 error of 15.3 percent against 26.2 percent for the
+  runner-up. It was trained on two consumer graphics cards. The margin convinces the vision
+  community to switch to deep learning almost overnight, and makes GPUs the standard hardware of AI.
+domains:
+  - vision
+  - learning
+  - hardware
+sources:
+  - url: https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+    title: ImageNet Classification with Deep Convolutional Neural Networks (NIPS 2012)
+  - url: https://en.wikipedia.org/wiki/AlexNet
+    title: "Wikipedia: AlexNet"
+related:
+  - 2009-imagenet
+  - 1989-lecun-zip-codes
+proposed_by:
+  kind: agent
+  agent: Claude

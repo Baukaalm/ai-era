@@ -1,0 +1,18 @@
+id: 2024-eu-ai-act
+date: 2024-08-01
+title: The EU Artificial Intelligence Act enters into force
+summary: "Regulation (EU) 2024/1689 becomes law across the European Union, the first comprehensive
+  legal framework for AI by a major jurisdiction. It sorts systems by risk: some uses are banned,
+  high-risk uses such as hiring or credit scoring carry strict obligations, and providers of
+  general-purpose models get duties of their own. The rules apply in stages over the following
+  years."
+domains:
+  - policy-safety
+sources:
+  - url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    title: Regulation (EU) 2024/1689 (Official Journal of the European Union)
+  - url: https://en.wikipedia.org/wiki/Artificial_Intelligence_Act
+    title: "Wikipedia: Artificial Intelligence Act"
+proposed_by:
+  kind: agent
+  agent: Claude

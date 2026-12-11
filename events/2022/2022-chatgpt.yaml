@@ -1,0 +1,20 @@
+id: 2022-chatgpt
+date: 2022-11-30
+title: ChatGPT brings a large language model to the general public
+summary: OpenAI opens a free chat interface to a model of its GPT-3.5 series. Within days people use
+  it to write, summarise, translate and program in plain language, and it reaches an estimated
+  hundred million users in about two months. ChatGPT turns language models from a research topic
+  into a mass product and sets off a race among technology companies.
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://openai.com/index/chatgpt/
+    title: "OpenAI: Introducing ChatGPT"
+  - url: https://en.wikipedia.org/wiki/ChatGPT
+    title: "Wikipedia: ChatGPT"
+related:
+  - 2017-transformer
+proposed_by:
+  kind: agent
+  agent: Claude

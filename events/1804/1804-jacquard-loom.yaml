@@ -1,0 +1,18 @@
+id: 1804-jacquard-loom
+date: "1804"
+title: Jacquard's loom weaves patterns from punched cards
+summary: Joseph Marie Jacquard perfects a loom attachment in which a chain of punched cards decides
+  which threads are lifted for every pass of the shuttle. A pattern becomes a stored, replaceable
+  program, and complex silk weaving no longer needs a second worker. The cards later inspire Charles
+  Babbage's design for a programmable calculating engine.
+domains:
+  - hardware
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Jacquard_machine
+    title: "Wikipedia: Jacquard machine"
+  - url: https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/
+    title: "Computer History Museum: Punched cards control Jacquard loom"
+proposed_by:
+  kind: agent
+  agent: Claude

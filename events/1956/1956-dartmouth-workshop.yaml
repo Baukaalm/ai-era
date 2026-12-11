@@ -1,0 +1,20 @@
+id: 1956-dartmouth-workshop
+date: "1956"
+title: The Dartmouth workshop gives the field its name
+summary: John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon bring researchers to
+  Dartmouth College for a summer of work on the conjecture that every aspect of learning and
+  intelligence can be described precisely enough for a machine to simulate it. Their proposal coins
+  the term 'artificial intelligence', and the meeting is treated as the founding of AI as a research
+  field.
+domains:
+  - foundations
+sources:
+  - url: http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
+    title: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)
+  - url: https://en.wikipedia.org/wiki/Dartmouth_workshop
+    title: "Wikipedia: Dartmouth workshop"
+related:
+  - 1950-turing-test
+proposed_by:
+  kind: agent
+  agent: Claude

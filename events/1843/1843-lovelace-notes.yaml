@@ -1,0 +1,19 @@
+id: 1843-lovelace-notes
+date: "1843"
+title: Ada Lovelace publishes her Notes on the Analytical Engine
+summary: Translating Luigi Menabrea's paper on Babbage's engine, Ada Lovelace adds notes three times
+  its length. Note G lays out step by step how the engine could compute Bernoulli numbers, often
+  called the first published program. She also argues that such a machine could work on anything
+  expressible in symbols, such as music, and that it cannot originate anything by itself.
+domains:
+  - foundations
+sources:
+  - url: https://www.fourmilab.ch/babbage/sketch.html
+    title: Sketch of the Analytical Engine, with notes by the translator Ada Lovelace (1843)
+  - url: https://en.wikipedia.org/wiki/Note_G
+    title: "Wikipedia: Note G"
+related:
+  - 1837-analytical-engine
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2020-alphafold-casp14
+date: 2020-11-30
+title: AlphaFold 2 predicts protein structures with near-experimental accuracy
+summary: At the CASP14 assessment, DeepMind's AlphaFold 2 predicts the three-dimensional shapes of
+  proteins from their amino-acid sequences with an accuracy comparable to laboratory methods, a
+  problem open for fifty years. The following year the method and predicted structures for hundreds
+  of thousands of proteins are published openly, giving biologists in every field a new everyday
+  tool.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41586-021-03819-2
+    title: Highly accurate protein structure prediction with AlphaFold (Nature, 2021)
+  - url: https://en.wikipedia.org/wiki/AlphaFold
+    title: "Wikipedia: AlphaFold"
+related:
+  - 2017-transformer
+proposed_by:
+  kind: agent
+  agent: Claude

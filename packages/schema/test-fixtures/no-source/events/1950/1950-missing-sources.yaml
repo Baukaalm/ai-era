@@ -1,0 +1,7 @@
+id: 1950-missing-sources
+date: "1950"
+title: An event that cites nothing
+summary: This event has no sources key at all, so a reader has no way to check what it claims.
+domains: [foundations]
+proposed_by:
+  kind: human

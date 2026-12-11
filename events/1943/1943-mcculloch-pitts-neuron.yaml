@@ -1,0 +1,20 @@
+id: 1943-mcculloch-pitts-neuron
+date: "1943"
+title: McCulloch and Pitts model the neuron as a logic unit
+summary: Neurophysiologist Warren McCulloch and logician Walter Pitts describe a simplified neuron
+  that fires when the sum of its inputs crosses a threshold, and prove that networks of such units
+  can compute any logical expression. The paper links brains, logic and computation for the first
+  time and is the starting point of artificial neural networks.
+domains:
+  - foundations
+  - learning
+sources:
+  - url: https://doi.org/10.1007/BF02478259
+    title: A Logical Calculus of the Ideas Immanent in Nervous Activity
+  - url: https://en.wikipedia.org/wiki/Artificial_neuron
+    title: "Wikipedia: Artificial neuron"
+related:
+  - 1854-boole-laws-of-thought
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2018-bert
+date: 2018-10-11
+title: BERT makes pre-training the standard recipe for language tasks
+summary: Google researchers release BERT, a transformer trained on plain text to fill in masked
+  words using context from both sides. Fine-tuned with little extra data, the same model sets
+  records on eleven language-understanding benchmarks at once. Pre-train once, adapt everywhere
+  becomes the default approach, and within a year BERT is used in Google Search.
+domains:
+  - language
+sources:
+  - url: https://arxiv.org/abs/1810.04805
+    title: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+      (arXiv:1810.04805)"
+  - url: https://en.wikipedia.org/wiki/BERT_(language_model)
+    title: "Wikipedia: BERT (language model)"
+related:
+  - 2017-transformer
+proposed_by:
+  kind: agent
+  agent: Claude

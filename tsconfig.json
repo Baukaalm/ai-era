@@ -11,7 +11,8 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "erasableSyntaxOnly": true
   },
-  "include": ["packages/*/src/**/*.ts", "*.config.ts"]
+  "include": ["packages/*/src/**/*.ts", "scripts/**/*.ts", "*.config.ts"]
 }

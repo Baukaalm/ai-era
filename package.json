@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm validate",
+    "validate": "node scripts/validate-events.ts",
+    "links": "node scripts/check-links.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

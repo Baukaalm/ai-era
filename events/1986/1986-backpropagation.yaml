@@ -1,0 +1,20 @@
+id: 1986-backpropagation
+date: 1986-10-09
+title: Backpropagation shows how multi-layer networks can learn
+summary: David Rumelhart, Geoffrey Hinton and Ronald Williams publish 'Learning representations by
+  back-propagating errors' in Nature. The method passes the error of a network's output backwards
+  through its layers to adjust every weight, and the paper shows that hidden layers trained this way
+  discover useful internal representations. Backpropagation remains the standard way to train neural
+  networks.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1038/323533a0
+    title: Learning representations by back-propagating errors (Nature, 1986)
+  - url: https://en.wikipedia.org/wiki/Backpropagation
+    title: "Wikipedia: Backpropagation"
+related:
+  - 1958-perceptron
+proposed_by:
+  kind: agent
+  agent: Claude

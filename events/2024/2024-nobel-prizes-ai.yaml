@@ -1,0 +1,22 @@
+id: 2024-nobel-prizes-ai
+date: 2024-10-08
+title: Nobel Prizes in Physics and Chemistry go to work on AI
+summary: The Nobel Prize in Physics is awarded to John Hopfield and Geoffrey Hinton for foundational
+  discoveries that enable machine learning with artificial neural networks. A day later half of the
+  Chemistry prize goes to Demis Hassabis and John Jumper for protein structure prediction with
+  AlphaFold, the other half to David Baker for computational protein design. It is the first time
+  the science prizes honour AI research so directly.
+domains:
+  - science-medicine
+  - foundations
+sources:
+  - url: https://www.nobelprize.org/prizes/physics/2024/press-release/
+    title: "The Nobel Prize in Physics 2024: press release"
+  - url: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+    title: "The Nobel Prize in Chemistry 2024: press release"
+related:
+  - 2020-alphafold-casp14
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude

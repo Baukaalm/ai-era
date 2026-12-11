@@ -1,0 +1,8 @@
+id: 1950-empty-sources
+date: "1950"
+title: An event with an empty list of sources
+summary: This event has a sources key with nothing in it, which is the same as citing nothing.
+domains: [foundations]
+sources: []
+proposed_by:
+  kind: human

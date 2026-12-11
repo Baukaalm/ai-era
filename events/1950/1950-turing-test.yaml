@@ -1,0 +1,20 @@
+id: 1950-turing-test
+date: 1950-10
+title: Turing proposes the imitation game
+summary: "In 'Computing Machinery and Intelligence', Alan Turing replaces the question 'Can machines
+  think?' with a practical one: can a machine hold a written conversation so well that a judge
+  cannot tell it from a person? The paper answers the common objections to machine intelligence and
+  suggests building a machine that learns like a child. The test remained a reference point for the
+  field for decades."
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1093/mind/LIX.236.433
+    title: Computing Machinery and Intelligence (Mind, 1950)
+  - url: https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence
+    title: "Wikipedia: Computing Machinery and Intelligence"
+related:
+  - 1936-turing-machine
+proposed_by:
+  kind: agent
+  agent: Claude

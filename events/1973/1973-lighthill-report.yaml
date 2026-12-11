@@ -1,0 +1,18 @@
+id: 1973-lighthill-report
+date: "1973"
+title: The Lighthill report triggers the first AI winter in Britain
+summary: Asked by the British Science Research Council to assess the field, mathematician James
+  Lighthill concludes that AI has failed to deliver on its promises and that its methods break down
+  on real problems because the number of possibilities explodes. Government funding for AI research
+  in the United Kingdom is cut back sharply, and the report becomes a symbol of the first 'AI
+  winter'.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf
+    title: "Artificial Intelligence: A General Survey (the Lighthill report, 1973)"
+  - url: https://en.wikipedia.org/wiki/Lighthill_report
+    title: "Wikipedia: Lighthill report"
+proposed_by:
+  kind: agent
+  agent: Claude

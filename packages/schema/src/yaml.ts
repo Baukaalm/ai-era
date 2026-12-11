@@ -1,0 +1,40 @@
+import { parse, stringify } from "yaml";
+
+import { parseEvent, type ParseResult, type TimelineEvent } from "./event.ts";
+
+/** Parses the text of one event file. A YAML syntax error is reported as a problem of the field `(yaml)`. */
+export function parseEventYaml(text: string): ParseResult {
+  let data: unknown;
+  try {
+    data = parse(text);
+  } catch (error) {
+    const raw = error instanceof Error ? error.message : String(error);
+    const message = raw.split("\n")[0] ?? raw;
+    return { ok: false, problems: [{ field: "(yaml)", message }] };
+  }
+  return parseEvent(data);
+}
+
+/** The canonical text of an event file: fixed key order, so two writers produce the same diff. */
+export function serializeEvent(event: TimelineEvent): string {
+  const ordered = {
+    id: event.id,
+    date: event.date,
+    title: event.title,
+    summary: event.summary,
+    domains: event.domains,
+    sources: event.sources.map((source) => ({
+      url: source.url,
+      title: source.title,
+      ...(source.archive_url === undefined ? {} : { archive_url: source.archive_url }),
+    })),
+    ...(event.related.length === 0 ? {} : { related: event.related }),
+    proposed_by: event.proposed_by,
+  };
+  return stringify(ordered, { lineWidth: 100 });
+}
+
+/** Where an event lives in the repository, relative to its root. */
+export function eventFilePath(id: string): string {
+  return `events/${id.slice(0, 4)}/${id}.yaml`;
+}

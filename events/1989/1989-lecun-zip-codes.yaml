@@ -1,0 +1,20 @@
+id: 1989-lecun-zip-codes
+date: "1989"
+title: A convolutional network reads handwritten zip codes
+summary: Yann LeCun and colleagues at Bell Labs train a network with shared, local filters directly
+  on images of handwritten digits from US mail, using backpropagation end to end. The design, later
+  called a convolutional neural network, is soon used to read cheques in banks and becomes the
+  foundation of modern computer vision.
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://doi.org/10.1162/neco.1989.1.4.541
+    title: Backpropagation Applied to Handwritten Zip Code Recognition (Neural Computation, 1989)
+  - url: https://en.wikipedia.org/wiki/Convolutional_neural_network
+    title: "Wikipedia: Convolutional neural network"
+related:
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude

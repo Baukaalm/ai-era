@@ -1,0 +1,10 @@
+id: 1950-script-url
+date: "1950"
+title: An event with a link that is not a web address
+summary: The source of this event uses a scheme other than http or https and must be rejected.
+domains: [foundations]
+sources:
+  - url: "javascript:alert(1)"
+    title: Not a web page
+proposed_by:
+  kind: human

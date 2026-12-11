@@ -1,0 +1,10 @@
+id: 1950-turing-test
+date: "1950"
+title: Turing proposes the imitation game
+summary: Alan Turing asks whether machines can think and replaces the question with a test based on conversation.
+domains: [foundations]
+sources:
+  - url: https://doi.org/10.1093/mind/LIX.236.433
+    title: Computing Machinery and Intelligence
+proposed_by:
+  kind: human

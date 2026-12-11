@@ -4,7 +4,7 @@ Open timeline of AI progress since 1700. Each event is one YAML file with source
 renders the timeline; an MCP server lets AI agents search it and propose events as pull requests
 that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site on GitHub Pages.
 
-The repository is a skeleton: `events/`, `site/` and `packages/mcp` arrive slice by slice. The
+`events/` and `packages/schema` exist; `site/` and `packages/mcp` arrive slice by slice. The
 order and the acceptance criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
 behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
@@ -12,8 +12,9 @@ behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
 ```bash
 pnpm install
-pnpm verify   # prettier + eslint + tsc + vitest: the definition of done
+pnpm verify   # prettier + eslint + tsc + vitest + event validation: the definition of done
 pnpm format   # fix what format:check reports
+pnpm links --all   # open every source URL; needs the network, so it stays out of verify
 ```
 
 There is no dev server until the site slice lands.
@@ -22,6 +23,9 @@ There is no dev server until the site slice lands.
 
 - `packages/schema` is the single source of truth for the event schema and the domain list. CI,
   the site and the MCP server import it; a validation rule lives there and nowhere else.
+- `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
+  skips the folder.
+- `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.
 

@@ -1,0 +1,10 @@
+id: 1950-html-summary
+date: "1950"
+title: An event that smuggles markup
+summary: This summary carries a <script>alert(1)</script> tag and must be rejected as not plain text.
+domains: [foundations]
+sources:
+  - url: https://example.org/paper
+    title: A paper
+proposed_by:
+  kind: human

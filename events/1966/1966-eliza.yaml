@@ -1,0 +1,18 @@
+id: 1966-eliza
+date: 1966-01
+title: ELIZA holds a conversation by matching patterns
+summary: Joseph Weizenbaum at MIT describes ELIZA, a program that answers typed sentences by
+  spotting keywords and turning them back into questions. Its best-known script imitates a
+  psychotherapist. Weizenbaum was disturbed by how readily people confided in a program that
+  understood nothing, an effect still discussed today as the ELIZA effect.
+domains:
+  - language
+sources:
+  - url: https://doi.org/10.1145/365153.365168
+    title: "ELIZA: A Computer Program for the Study of Natural Language Communication between Man and
+      Machine"
+  - url: https://en.wikipedia.org/wiki/ELIZA
+    title: "Wikipedia: ELIZA"
+proposed_by:
+  kind: agent
+  agent: Claude

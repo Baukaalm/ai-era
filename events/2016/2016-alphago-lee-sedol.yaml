@@ -1,0 +1,21 @@
+id: 2016-alphago-lee-sedol
+date: 2016-03-15
+title: AlphaGo beats Lee Sedol at Go
+summary: DeepMind's AlphaGo wins a five-game match in Seoul against Lee Sedol, one of the strongest
+  Go players of his generation, by four games to one. Go had been considered out of reach for
+  computers for another decade because of its vast number of positions. AlphaGo combined deep
+  networks trained on human games and self-play with tree search, and its unexpected move 37 in game
+  two changed how professionals think about the game.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://doi.org/10.1038/nature16961
+    title: Mastering the game of Go with deep neural networks and tree search (Nature, 2016)
+  - url: https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol
+    title: "Wikipedia: AlphaGo versus Lee Sedol"
+related:
+  - 1997-deep-blue-kasparov
+proposed_by:
+  kind: agent
+  agent: Claude

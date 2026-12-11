@@ -1,0 +1,20 @@
+id: 1837-analytical-engine
+date: "1837"
+title: Babbage describes the Analytical Engine
+summary: "Charles Babbage sets out the design of a general-purpose mechanical computer: a 'mill'
+  that does arithmetic, a 'store' that holds numbers, and punched cards that supply the
+  instructions, including conditional branching and loops. The engine was never completed, but it is
+  the first design with the logical structure of a modern computer."
+domains:
+  - hardware
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Analytical_engine
+    title: "Wikipedia: Analytical engine"
+  - url: https://www.computerhistory.org/babbage/engines/
+    title: "Computer History Museum: The Engines"
+related:
+  - 1804-jacquard-loom
+proposed_by:
+  kind: agent
+  agent: Claude

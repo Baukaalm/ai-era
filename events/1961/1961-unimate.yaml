@@ -1,0 +1,18 @@
+id: 1961-unimate
+date: "1961"
+title: Unimate, the first industrial robot, starts work at General Motors
+summary: A programmable hydraulic arm designed by George Devol and brought to market by Joseph
+  Engelberger is installed at a General Motors plant in New Jersey, where it unloads hot die-cast
+  metal parts, a job dangerous for people. Unimate repeats a stored sequence of motions rather than
+  sensing its surroundings, but it opens the era of factory automation by robot.
+domains:
+  - robotics
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Unimate
+    title: "Wikipedia: Unimate"
+  - url: https://www.computerhistory.org/timeline/1961/
+    title: "Computer History Museum: Timeline of Computer History, 1961"
+proposed_by:
+  kind: agent
+  agent: Claude

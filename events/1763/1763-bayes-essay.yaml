@@ -1,0 +1,18 @@
+id: 1763-bayes-essay
+date: 1763-12-23
+title: Bayes's essay on inverse probability is read to the Royal Society
+summary: Two years after Thomas Bayes died, Richard Price presents his friend's essay to the Royal
+  Society. It shows how to reason backwards from observed outcomes to the probability of their
+  cause. The rule that grew out of it, Bayes' theorem, later became the basis of probabilistic
+  machine learning, from spam filters to medical diagnosis.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1098/rstl.1763.0053
+    title: An Essay towards Solving a Problem in the Doctrine of Chances (Philosophical Transactions,
+      1763)
+  - url: https://en.wikipedia.org/wiki/An_Essay_Towards_Solving_a_Problem_in_the_Doctrine_of_Chances
+    title: "Wikipedia: An Essay Towards Solving a Problem in the Doctrine of Chances"
+proposed_by:
+  kind: agent
+  agent: Claude

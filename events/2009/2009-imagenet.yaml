@@ -1,0 +1,17 @@
+id: 2009-imagenet
+date: 2009-06
+title: ImageNet gives computer vision a dataset at the scale of the web
+summary: Fei-Fei Li's group at Princeton presents ImageNet, a collection of millions of photographs
+  sorted by hand into thousands of categories with the help of online crowd workers. The yearly
+  competition built on it from 2010 becomes the shared benchmark of the field and the arena in which
+  deep learning proves itself in 2012.
+domains:
+  - vision
+sources:
+  - url: https://doi.org/10.1109/CVPR.2009.5206848
+    title: "ImageNet: A Large-Scale Hierarchical Image Database (CVPR 2009)"
+  - url: https://en.wikipedia.org/wiki/ImageNet
+    title: "Wikipedia: ImageNet"
+proposed_by:
+  kind: agent
+  agent: Claude

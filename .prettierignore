@@ -4,3 +4,7 @@ dist/
 # vendored from the owner's workspace by bin/sync-factory; formatting them here would show up as drift
 .claude/skills/
 .claude/agents/
+# event files follow the canonical form written by serializeEvent, not Prettier
+events/
+# deliberately broken inputs for the validator tests
+packages/schema/test-fixtures/

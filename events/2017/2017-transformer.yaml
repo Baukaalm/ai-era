@@ -1,0 +1,21 @@
+id: 2017-transformer
+date: 2017-06-12
+title: "'Attention Is All You Need' introduces the transformer"
+summary: Eight researchers at Google propose a network for translation built only from attention, a
+  mechanism that lets every word look directly at every other word, with no recurrence. The
+  transformer trains far faster in parallel and scales to much larger models and datasets. It
+  becomes the architecture behind nearly all later language models and spreads to vision, audio and
+  biology.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1706.03762
+    title: Attention Is All You Need (arXiv:1706.03762)
+  - url: https://en.wikipedia.org/wiki/Attention_Is_All_You_Need
+    title: "Wikipedia: Attention Is All You Need"
+related:
+  - 1997-lstm
+proposed_by:
+  kind: agent
+  agent: Claude

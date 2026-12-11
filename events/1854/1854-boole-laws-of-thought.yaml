@@ -1,0 +1,17 @@
+id: 1854-boole-laws-of-thought
+date: "1854"
+title: Boole turns logic into algebra
+summary: In An Investigation of the Laws of Thought, George Boole shows that logical reasoning can
+  be written as equations over two values and manipulated like algebra. Boolean algebra stayed a
+  mathematical curiosity for decades, until it turned out to describe exactly how switching circuits
+  behave. Every digital computer is built on it.
+domains:
+  - foundations
+sources:
+  - url: https://www.gutenberg.org/ebooks/15114
+    title: "Project Gutenberg: An Investigation of the Laws of Thought"
+  - url: https://en.wikipedia.org/wiki/The_Laws_of_Thought
+    title: "Wikipedia: The Laws of Thought"
+proposed_by:
+  kind: agent
+  agent: Claude

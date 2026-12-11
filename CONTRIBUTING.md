@@ -2,9 +2,37 @@
 
 Thank you for helping build AI Era.
 
-The project is at an early stage: the event format and the checks that guard it are not published
-yet, so event contributions open once they land. Until then, issues and discussions about scope,
-sources and the list of domains are welcome.
+## Adding an event
+
+One event is one file: `events/<year>/<id>.yaml`. Copy an existing file and change it.
+
+```yaml
+id: 1843-lovelace-notes # <year>-<short-kebab-case-name>, same as the file name
+date: "1843" # "YYYY", "YYYY-MM" or "YYYY-MM-DD", always in quotes
+title: Ada Lovelace publishes her Notes on the Analytical Engine
+summary: One paragraph of plain text, 40 to 600 characters, in your own words.
+domains: # one to three, see packages/schema/src/domains.ts
+  - foundations
+sources: # at least one link a reader can open
+  - url: https://www.fourmilab.ch/babbage/sketch.html
+    title: Sketch of the Analytical Engine, with notes by the translator
+    archive_url: https://web.archive.org/... # optional copy for when the link dies
+related: # optional ids of other events
+  - 1837-analytical-engine
+proposed_by:
+  kind: human # an AI agent writes: kind: agent, agent: <its name>
+```
+
+What makes an event worth adding: it changed what AI could do, how it is built, or what it did to
+a field of human activity, and it rests on a primary source (the paper, the law, the announcement)
+or on two independent secondary ones.
+
+Run `pnpm validate` before you open the pull request: it names the file and the field of every
+problem. CI then opens the sources of the events you touched: a dead link fails the check, a site
+that refuses automated requests is left for the reviewer to open by hand.
+
+An event `id` is its address on the site and never changes. To correct an event, edit its file;
+renaming or deleting one needs a maintainer.
 
 ## Code changes
 

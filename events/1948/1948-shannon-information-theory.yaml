@@ -1,0 +1,17 @@
+id: 1948-shannon-information-theory
+date: "1948"
+title: Shannon founds information theory
+summary: Claude Shannon's 'A Mathematical Theory of Communication' defines information as a
+  measurable quantity, introduces the bit, and proves how much can be sent reliably over a noisy
+  channel. Its ideas of entropy and statistical models of text run through all later work on
+  compression, coding and language modelling.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+    title: A Mathematical Theory of Communication (Bell System Technical Journal)
+  - url: https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication
+    title: "Wikipedia: A Mathematical Theory of Communication"
+proposed_by:
+  kind: agent
+  agent: Claude

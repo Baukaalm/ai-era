@@ -1,0 +1,11 @@
+id: 1950-unknown-domain
+date: "1950"
+title: An event in a domain that does not exist
+summary: The domain of this event is not on the list, and it also carries a field nobody defined.
+domains: [astrology]
+sources:
+  - url: https://example.org/paper
+    title: A paper
+proposed_by:
+  kind: human
+mood: cheerful

@@ -1,0 +1,147 @@
+import * as z from "zod";
+
+import { DOMAIN_IDS, type DomainId } from "./domains.ts";
+
+/** The timeline starts here: earlier dates are rejected. */
+export const FIRST_YEAR = 1700;
+
+/** `<year>-<kebab-case-slug>`: the file name, the URL and the key other events link to. */
+export const EVENT_ID_PATTERN = /^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const DATE_PATTERN = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
+const HTML_TAG_PATTERN = /<\/?[a-z][^>]*>/i;
+
+export const TITLE_MAX = 120;
+export const SUMMARY_MIN = 40;
+export const SUMMARY_MAX = 600;
+
+function isRealDate(value: string): boolean {
+  const match = DATE_PATTERN.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = match[2] === undefined ? 1 : Number(match[2]);
+  const day = match[3] === undefined ? 1 : Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
+function isNotInFuture(value: string): boolean {
+  const today = new Date().toISOString().slice(0, value.length);
+  return value <= today;
+}
+
+function hasNoDuplicates(values: readonly string[]): boolean {
+  return new Set(values).size === values.length;
+}
+
+const singleLine = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .refine((value) => !/[\r\n]/.test(value), { error: "must be a single line" })
+    .refine((value) => !HTML_TAG_PATTERN.test(value), {
+      error: "must be plain text without HTML tags",
+    });
+
+const httpUrl = z.httpUrl({ error: "must be an http(s) URL" }).max(500);
+
+export const eventDateSchema = z
+  .string({ error: 'must be a quoted string: "YYYY", "YYYY-MM" or "YYYY-MM-DD"' })
+  .regex(DATE_PATTERN, {
+    error: 'must look like "YYYY", "YYYY-MM" or "YYYY-MM-DD"',
+    abort: true,
+  })
+  .refine(isRealDate, { error: "must be a real calendar date", abort: true })
+  .refine((value) => Number(value.slice(0, 4)) >= FIRST_YEAR, {
+    error: `must not be earlier than ${String(FIRST_YEAR)}`,
+    abort: true,
+  })
+  .refine(isNotInFuture, { error: "must not be in the future" });
+
+export const eventIdSchema = z.string().max(80).regex(EVENT_ID_PATTERN, {
+  error: "must look like <year>-<kebab-case-slug>, for example 1843-lovelace-notes",
+});
+
+export const sourceSchema = z.strictObject({
+  url: httpUrl,
+  title: singleLine(200),
+  archive_url: httpUrl.optional(),
+});
+
+export const proposedBySchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("human") }),
+  z.strictObject({ kind: z.literal("agent"), agent: singleLine(80) }),
+]);
+
+export const eventSchema = z
+  .strictObject({
+    id: eventIdSchema,
+    date: eventDateSchema,
+    title: singleLine(TITLE_MAX),
+    summary: z
+      .string()
+      .trim()
+      .min(SUMMARY_MIN)
+      .max(SUMMARY_MAX)
+      .refine((value) => !/[\r\n]/.test(value), { error: "must be one paragraph" })
+      .refine((value) => !HTML_TAG_PATTERN.test(value), {
+        error: "must be plain text without HTML tags",
+      }),
+    domains: z
+      .array(z.enum(DOMAIN_IDS as [DomainId, ...DomainId[]]))
+      .min(1)
+      .max(3)
+      .refine(hasNoDuplicates, { error: "must not repeat a domain" }),
+    sources: z
+      .array(sourceSchema, { error: "must list at least one source" })
+      .min(1, { error: "must list at least one source" })
+      .max(5),
+    related: z
+      .array(eventIdSchema)
+      .max(8)
+      .refine(hasNoDuplicates, { error: "must not repeat an event id" })
+      .default([]),
+    proposed_by: proposedBySchema,
+  })
+  .refine((event) => event.id.slice(0, 4) === event.date.slice(0, 4), {
+    path: ["id"],
+    error: "must start with the year of the date",
+  })
+  .refine((event) => !event.related.includes(event.id), {
+    path: ["related"],
+    error: "must not link the event to itself",
+  });
+
+export type TimelineEvent = z.infer<typeof eventSchema>;
+export type EventSource = z.infer<typeof sourceSchema>;
+export type ProposedBy = z.infer<typeof proposedBySchema>;
+
+/** One thing wrong with an event, addressed by field so a contributor can fix it without guessing. */
+export interface FieldProblem {
+  /** Dotted path such as `sources.0.url`; `(event)` for the event as a whole. */
+  field: string;
+  message: string;
+}
+
+export type ParseResult =
+  { ok: true; event: TimelineEvent } | { ok: false; problems: FieldProblem[] };
+
+export function parseEvent(data: unknown): ParseResult {
+  const result = eventSchema.safeParse(data);
+  if (result.success) return { ok: true, event: result.data };
+  return {
+    ok: false,
+    problems: result.error.issues.map((issue) => ({
+      field: issue.path.length === 0 ? "(event)" : issue.path.map(String).join("."),
+      message: issue.message,
+    })),
+  };
+}
+
+export function eventYear(event: Pick<TimelineEvent, "date">): number {
+  return Number(event.date.slice(0, 4));
+}
