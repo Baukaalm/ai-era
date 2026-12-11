@@ -1,0 +1,18 @@
+id: 2012-google-cat
+date: "2012-06"
+title: A Google network discovers cats by watching YouTube
+summary: Quoc Le, Andrew Ng, Jeff Dean and colleagues train a network with a billion connections on
+  ten million unlabelled video frames using 16,000 processor cores. Without being told what anything
+  is, one of its units learns to respond to cat faces. The experiment shows what scale alone can do
+  and launches the Google Brain team.
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1112.6209
+    title: Building High-level Features Using Large Scale Unsupervised Learning (arXiv:1112.6209)
+  - url: https://en.wikipedia.org/wiki/Google_Brain
+    title: "Wikipedia: Google Brain"
+proposed_by:
+  kind: agent
+  agent: Claude

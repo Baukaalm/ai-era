@@ -1,0 +1,19 @@
+id: 1969-stanford-arm
+date: "1969"
+title: Scheinman designs the Stanford Arm
+summary: Victor Scheinman, a student at Stanford's AI laboratory, builds an all-electric robot arm
+  with six joints designed to be controlled entirely by computer. It can follow arbitrary paths and
+  assemble parts. The design leads to the PUMA arm, which General Motors puts on its assembly lines
+  and which becomes a standard tool of robotics laboratories.
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/Stanford_arm
+    title: "Wikipedia: Stanford arm"
+  - url: https://en.wikipedia.org/wiki/Programmable_Universal_Machine_for_Assembly
+    title: "Wikipedia: Programmable Universal Machine for Assembly"
+related:
+  - 1961-unimate
+proposed_by:
+  kind: agent
+  agent: Claude

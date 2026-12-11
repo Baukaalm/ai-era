@@ -1,0 +1,18 @@
+id: 2017-deepfakes
+date: "2017-11"
+title: Deepfakes appear
+summary: A Reddit user calling himself 'deepfakes' posts videos in which the faces of actresses are
+  swapped into pornography using freely available neural network code. The name sticks to all
+  synthetic video of real people. Easy-to-use apps follow within months, and with them laws against
+  non-consensual imagery, research on detection and lasting worry about fraud and political forgery.
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Deepfake
+    title: "Wikipedia: Deepfake"
+related:
+  - 2014-generative-adversarial-networks
+proposed_by:
+  kind: agent
+  agent: Claude

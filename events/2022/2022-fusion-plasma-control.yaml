@@ -1,0 +1,17 @@
+id: 2022-fusion-plasma-control
+date: "2022-02-16"
+title: Reinforcement learning controls the plasma in a fusion reactor
+summary: DeepMind and the Swiss Plasma Center at EPFL report that a neural network, trained in
+  simulation, controlled the nineteen magnetic coils of the TCV tokamak and held the plasma in a
+  range of shapes, including two separate 'droplets' at once. It is a first use of learned control
+  on one of the hardest problems in fusion engineering.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41586-021-04301-9
+    title: Magnetic control of tokamak plasmas through deep reinforcement learning (Nature, 2022)
+  - url: https://en.wikipedia.org/wiki/Tokamak_%C3%A0_configuration_variable
+    title: "Wikipedia: Tokamak à configuration variable"
+proposed_by:
+  kind: agent
+  agent: Claude

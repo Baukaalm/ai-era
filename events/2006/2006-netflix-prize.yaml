@@ -1,0 +1,19 @@
+id: 2006-netflix-prize
+date: "2006-10-02"
+title: Netflix offers a million dollars for better recommendations
+summary: Netflix releases 100 million film ratings and promises a million dollars to whoever
+  improves its recommendation accuracy by ten percent. More than 40,000 teams enter; the prize is
+  won in 2009 by a blend of hundreds of models. The contest popularises open competitions, matrix
+  factorisation and ensembles, and researchers who re-identify users in the data make it a privacy
+  case study as well.
+domains:
+  - learning
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Netflix_Prize
+    title: "Wikipedia: Netflix Prize"
+  - url: https://en.wikipedia.org/wiki/Recommender_system
+    title: "Wikipedia: Recommender system"
+proposed_by:
+  kind: agent
+  agent: Claude

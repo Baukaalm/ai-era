@@ -1,0 +1,19 @@
+id: 2021-unesco-ethics-recommendation
+date: "2021-11"
+title: UNESCO's member states adopt a global recommendation on AI ethics
+summary: All 193 member states of UNESCO adopt the Recommendation on the Ethics of Artificial
+  Intelligence, the first global standard on the subject. It asks governments to assess the impact
+  of AI systems, protect data and ban social scoring and mass surveillance. It is not binding, but
+  it gives countries without rules of their own a common reference.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+    title: "UNESCO: Recommendation on the Ethics of Artificial Intelligence"
+  - url: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence
+    title: "Wikipedia: Regulation of artificial intelligence"
+related:
+  - 2019-oecd-ai-principles
+proposed_by:
+  kind: agent
+  agent: Claude

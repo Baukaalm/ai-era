@@ -1,0 +1,18 @@
+id: 2016-wavenet
+date: "2016-09"
+title: WaveNet generates speech one sample at a time
+summary: DeepMind presents a network that produces raw audio waveforms, 16,000 values per second,
+  each predicted from those before. Its speech closes much of the gap between synthetic and human
+  voices in listening tests, and it can also generate music. A faster version becomes the voice of
+  Google Assistant a year later; cloned and synthetic voices follow.
+domains:
+  - arts-media
+  - language
+sources:
+  - url: https://arxiv.org/abs/1609.03499
+    title: "WaveNet: A Generative Model for Raw Audio (arXiv:1609.03499)"
+  - url: https://en.wikipedia.org/wiki/WaveNet
+    title: "Wikipedia: WaveNet"
+proposed_by:
+  kind: agent
+  agent: Claude

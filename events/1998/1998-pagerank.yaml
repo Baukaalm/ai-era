@@ -1,0 +1,20 @@
+id: 1998-pagerank
+date: "1998-04"
+title: Brin and Page describe Google and PageRank
+summary: Two Stanford students present a search engine that ranks a page by the links pointing to
+  it, treating the web's structure as a vote on what matters. Google, founded that September, turns
+  the processing of web-scale data into a business, funds machine learning research on an industrial
+  scale and builds the computing infrastructure on which later AI is trained.
+domains:
+  - economy-work
+sources:
+  - url: https://doi.org/10.1016/S0169-7552(98)00110-X
+    title: The anatomy of a large-scale hypertextual Web search engine (Computer Networks and ISDN
+      Systems, 1998)
+  - url: https://en.wikipedia.org/wiki/PageRank
+    title: "Wikipedia: PageRank"
+related:
+  - 1906-markov-chains
+proposed_by:
+  kind: agent
+  agent: Claude

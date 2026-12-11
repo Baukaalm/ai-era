@@ -1,0 +1,19 @@
+id: 2001-viola-jones
+date: "2001-12"
+title: Viola and Jones detect faces in real time
+summary: Paul Viola and Michael Jones present a detector that scans an image with a cascade of very
+  simple brightness tests chosen by boosting, rejecting most of the picture after a few operations.
+  It finds faces at fifteen frames a second on an ordinary computer. Within a few years the method
+  is built into nearly every digital camera and phone.
+domains:
+  - vision
+sources:
+  - url: https://doi.org/10.1109/CVPR.2001.990517
+    title: Rapid object detection using a boosted cascade of simple features (CVPR, 2001)
+  - url: https://en.wikipedia.org/wiki/Viola%E2%80%93Jones_object_detection_framework
+    title: "Wikipedia: Viola–Jones object detection framework"
+related:
+  - 1997-adaboost
+proposed_by:
+  kind: agent
+  agent: Claude

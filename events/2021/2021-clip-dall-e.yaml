@@ -1,0 +1,20 @@
+id: 2021-clip-dall-e
+date: "2021-01-05"
+title: CLIP and DALL-E connect language and images
+summary: OpenAI presents two models trained on hundreds of millions of captioned pictures from the
+  web. CLIP learns to match images with descriptions and can then recognise objects it was never
+  specifically trained on; DALL-E draws pictures from a written prompt, such as an armchair in the
+  shape of an avocado. Text becomes the interface to computer vision and to image generation.
+domains:
+  - vision
+  - arts-media
+sources:
+  - url: https://arxiv.org/abs/2103.00020
+    title: Learning Transferable Visual Models From Natural Language Supervision (arXiv:2103.00020)
+  - url: https://arxiv.org/abs/2102.12092
+    title: Zero-Shot Text-to-Image Generation (arXiv:2102.12092)
+related:
+  - 2020-vision-transformer
+proposed_by:
+  kind: agent
+  agent: Claude

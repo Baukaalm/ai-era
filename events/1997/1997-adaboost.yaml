@@ -1,0 +1,18 @@
+id: 1997-adaboost
+date: "1997-08"
+title: Freund and Schapire publish AdaBoost
+summary: Yoav Freund and Robert Schapire show how to combine many weak rules, each barely better
+  than guessing, into one accurate classifier by repeatedly focusing on the examples the previous
+  rules got wrong. Boosting, and its later gradient-boosted form, becomes the standard tool for
+  tabular data in industry and in machine learning competitions.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1006/jcss.1997.1504
+    title: A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting
+      (Journal of Computer and System Sciences, 1997)
+  - url: https://en.wikipedia.org/wiki/AdaBoost
+    title: "Wikipedia: AdaBoost"
+proposed_by:
+  kind: agent
+  agent: Claude

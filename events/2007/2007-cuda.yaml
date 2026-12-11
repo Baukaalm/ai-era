@@ -1,0 +1,20 @@
+id: 2007-cuda
+date: "2007"
+title: Nvidia releases CUDA for general-purpose computing on graphics chips
+summary: Nvidia publishes a toolkit that lets programmers use graphics processors for any
+  calculation, written in a dialect of C. Scientists adopt it for simulations; from 2009 researchers
+  use it to train neural networks tens of times faster than on ordinary processors. CUDA ties deep
+  learning to Nvidia's hardware and makes the company the main supplier of AI computing.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/CUDA
+    title: "Wikipedia: CUDA"
+  - url: https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units
+    title: "Wikipedia: General-purpose computing on graphics processing units"
+related:
+  - 1999-geforce-256
+  - 2012-alexnet
+proposed_by:
+  kind: agent
+  agent: Claude

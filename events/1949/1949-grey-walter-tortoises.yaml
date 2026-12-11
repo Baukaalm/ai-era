@@ -1,0 +1,19 @@
+id: 1949-grey-walter-tortoises
+date: "1949"
+title: Grey Walter's tortoises show lifelike behaviour from two 'neurons'
+summary: At the Burden Neurological Institute in Bristol, William Grey Walter builds Elmer and
+  Elsie, three-wheeled robots with a light sensor, a touch sensor and two vacuum tubes. They wander,
+  avoid obstacles, seek light and return to their hutch to recharge. The machines show that
+  complex-looking, purposeful behaviour can arise from a very simple control circuit.
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/William_Grey_Walter
+    title: "Wikipedia: William Grey Walter"
+  - url: https://en.wikipedia.org/wiki/Turtle_(robot)
+    title: "Wikipedia: Turtle (robot)"
+related:
+  - 1948-wiener-cybernetics
+proposed_by:
+  kind: agent
+  agent: Claude

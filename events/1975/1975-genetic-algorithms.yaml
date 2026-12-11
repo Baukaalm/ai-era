@@ -1,0 +1,17 @@
+id: 1975-genetic-algorithms
+date: "1975"
+title: Holland lays out genetic algorithms
+summary: "John Holland's 'Adaptation in Natural and Artificial Systems' describes how to search for
+  solutions by imitating evolution: keep a population of candidates, let the fitter ones reproduce,
+  recombine and mutate them. Evolutionary methods go on to design antennas, schedule factories and
+  tune neural networks where gradients are not available."
+domains:
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/Genetic_algorithm
+    title: "Wikipedia: Genetic algorithm"
+  - url: https://en.wikipedia.org/wiki/John_Henry_Holland
+    title: "Wikipedia: John Henry Holland"
+proposed_by:
+  kind: agent
+  agent: Claude

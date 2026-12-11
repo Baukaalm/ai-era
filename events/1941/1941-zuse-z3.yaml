@@ -1,0 +1,18 @@
+id: 1941-zuse-z3
+date: "1941-05-12"
+title: Zuse completes the Z3, a working programmable computer
+summary: In Berlin, Konrad Zuse demonstrates the Z3, built from telephone relays. It computes in
+  binary floating point and follows a program punched into film, which makes it the first working
+  programmable, fully automatic digital computer. The machine is destroyed in an air raid in 1943.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Z3_(computer)
+    title: "Wikipedia: Z3 (computer)"
+  - url: https://en.wikipedia.org/wiki/Konrad_Zuse
+    title: "Wikipedia: Konrad Zuse"
+related:
+  - 1703-leibniz-binary-arithmetic
+proposed_by:
+  kind: agent
+  agent: Claude

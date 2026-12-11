@@ -1,0 +1,18 @@
+id: 2018-edmond-de-belamy
+date: "2018-10-25"
+title: An AI-generated portrait sells at Christie's for 432,500 dollars
+summary: "'Edmond de Belamy', a blurred portrait produced with a generative adversarial network by
+  the Paris collective Obvious, sells at auction in New York for more than forty times its estimate.
+  The sale provokes arguments about authorship, since the collective relied on code written by the
+  artist Robbie Barrat, and announces the arrival of machine-made images in the art market."
+domains:
+  - arts-media
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Edmond_de_Belamy
+    title: "Wikipedia: Edmond de Belamy"
+related:
+  - 2014-generative-adversarial-networks
+proposed_by:
+  kind: agent
+  agent: Claude

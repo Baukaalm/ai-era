@@ -1,0 +1,21 @@
+id: 2016-google-neural-machine-translation
+date: "2016-09"
+title: Google Translate switches to neural networks
+summary: Google replaces the phrase-based statistical system behind its translation service with a
+  single deep network that translates whole sentences, starting with Chinese to English. Errors fall
+  by more than half on several language pairs, the largest improvement in the service's history, and
+  within a year most of its traffic goes through the neural system.
+domains:
+  - language
+sources:
+  - url: https://arxiv.org/abs/1609.08144
+    title: "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine
+      Translation (arXiv:1609.08144)"
+  - url: https://en.wikipedia.org/wiki/Google_Neural_Machine_Translation
+    title: "Wikipedia: Google Neural Machine Translation"
+related:
+  - 2014-sequence-to-sequence
+  - 2006-google-translate
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,19 @@
+id: 2000-da-vinci-surgical-system
+date: "2000-07"
+title: The da Vinci surgical robot is cleared for use in the United States
+summary: The US Food and Drug Administration clears Intuitive Surgical's system for general
+  laparoscopic surgery. A surgeon at a console guides slender instruments through small incisions,
+  with tremor filtered and movements scaled down. The machine does nothing on its own, but it brings
+  robots into the operating theatre; by the 2020s such systems have performed more than ten million
+  operations.
+domains:
+  - science-medicine
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/Da_Vinci_Surgical_System
+    title: "Wikipedia: Da Vinci Surgical System"
+  - url: https://en.wikipedia.org/wiki/Robot-assisted_surgery
+    title: "Wikipedia: Robot-assisted surgery"
+proposed_by:
+  kind: agent
+  agent: Claude

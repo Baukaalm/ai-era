@@ -1,0 +1,21 @@
+id: 2013-dqn-atari
+date: "2013-12-19"
+title: DeepMind's network learns Atari games from the screen
+summary: A small London company shows a single network that learns to play seven Atari 2600 games
+  directly from pixels and the score, combining Q-learning with a deep convolutional network. An
+  extended version, published in Nature in 2015, reaches the level of a human tester on 29 of 49
+  games. Google buys DeepMind a month after the first paper.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://arxiv.org/abs/1312.5602
+    title: Playing Atari with Deep Reinforcement Learning (arXiv:1312.5602)
+  - url: https://doi.org/10.1038/nature14236
+    title: Human-level control through deep reinforcement learning (Nature, 2015)
+related:
+  - 1989-q-learning
+  - 1992-td-gammon
+proposed_by:
+  kind: agent
+  agent: Claude

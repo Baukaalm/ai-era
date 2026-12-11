@@ -1,0 +1,20 @@
+id: 2019-gpt-2
+date: "2019-02-14"
+title: OpenAI withholds GPT-2, citing the risk of misuse
+summary: OpenAI announces a language model that continues any prompt with paragraphs of coherent
+  text, and releases only a small version, saying the full one could be used to mass-produce
+  deceptive writing. The staged release, completed in November, starts a debate about publication
+  norms in a field used to sharing everything.
+domains:
+  - language
+  - policy-safety
+sources:
+  - url: https://arxiv.org/abs/1908.09203
+    title: Release Strategies and the Social Impacts of Language Models (arXiv:1908.09203)
+  - url: https://en.wikipedia.org/wiki/GPT-2
+    title: "Wikipedia: GPT-2"
+related:
+  - 2018-gpt-1
+proposed_by:
+  kind: agent
+  agent: Claude

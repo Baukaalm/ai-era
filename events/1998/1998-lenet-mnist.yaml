@@ -1,0 +1,21 @@
+id: 1998-lenet-mnist
+date: "1998-11"
+title: LeNet-5 and the MNIST digits set the template for deep learning research
+summary: "Yann LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner describe a convolutional
+  network that reads handwritten digits, used by banks to process cheques, and publish MNIST, a set
+  of 70,000 digit images. The paper establishes the pattern the field follows: a shared benchmark, a
+  network trained end to end, and a leaderboard."
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://doi.org/10.1109/5.726791
+    title: Gradient-based learning applied to document recognition (Proceedings of the IEEE, 1998)
+  - url: https://en.wikipedia.org/wiki/MNIST_database
+    title: "Wikipedia: MNIST database"
+related:
+  - 1989-lecun-zip-codes
+  - 1980-neocognitron
+proposed_by:
+  kind: agent
+  agent: Claude

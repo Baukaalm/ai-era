@@ -1,0 +1,19 @@
+id: 1927-metropolis
+date: "1927-01-10"
+title: Fritz Lang's Metropolis puts a humanoid robot on screen
+summary: The German silent film premieres in Berlin. Its Maschinenmensch, a metal robot given the
+  face of a woman to mislead the workers of a future city, becomes one of cinema's lasting images
+  and the visual ancestor of later screen robots. The film shapes how the public pictures
+  intelligent machines long before any exist.
+domains:
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Metropolis_(1927_film)
+    title: "Wikipedia: Metropolis (1927 film)"
+  - url: https://en.wikipedia.org/wiki/Maschinenmensch
+    title: "Wikipedia: Maschinenmensch"
+related:
+  - 1921-rur-robot
+proposed_by:
+  kind: agent
+  agent: Claude

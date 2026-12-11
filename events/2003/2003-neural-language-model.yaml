@@ -1,0 +1,21 @@
+id: 2003-neural-language-model
+date: "2003-02"
+title: Bengio's group trains a neural network to predict the next word
+summary: Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin describe a language
+  model in which each word is represented by a learned vector of numbers, so that similar words lie
+  close together and the model generalises to sentences it has never seen. Word vectors and
+  next-word prediction by a neural network are the two ideas on which later large language models
+  rest.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://www.jmlr.org/papers/v3/bengio03a.html
+    title: A Neural Probabilistic Language Model (Journal of Machine Learning Research, 2003)
+  - url: https://en.wikipedia.org/wiki/Word_embedding
+    title: "Wikipedia: Word embedding"
+related:
+  - 1906-markov-chains
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 1966-alpac-report
+date: "1966"
+title: The ALPAC report cuts off funding for machine translation
+summary: A committee of the US National Academy of Sciences concludes after a decade of work that
+  machine translation is slower, less accurate and more expensive than human translators and has no
+  immediate prospect of becoming useful. US funding collapses for about twenty years. It is the
+  first of the field's cycles of promise and withdrawal.
+domains:
+  - language
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/ALPAC
+    title: "Wikipedia: ALPAC"
+  - url: https://en.wikipedia.org/wiki/History_of_machine_translation
+    title: "Wikipedia: History of machine translation"
+related:
+  - 1954-georgetown-ibm-experiment
+proposed_by:
+  kind: agent
+  agent: Claude

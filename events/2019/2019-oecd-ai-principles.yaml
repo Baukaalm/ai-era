@@ -1,0 +1,19 @@
+id: 2019-oecd-ai-principles
+date: "2019-05-22"
+title: OECD countries adopt the first intergovernmental principles on AI
+summary: The 36 member states of the OECD and six other countries adopt five principles for
+  trustworthy AI, covering human rights, transparency, robustness, safety and accountability. The
+  G20 endorses principles drawn from them a month later. The OECD's definition of an AI system is
+  later taken up by the EU's AI Act.
+domains:
+  - policy-safety
+sources:
+  - url: https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449
+    title: "OECD: Recommendation of the Council on Artificial Intelligence"
+  - url: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence
+    title: "Wikipedia: Regulation of artificial intelligence"
+related:
+  - 2024-eu-ai-act
+proposed_by:
+  kind: agent
+  agent: Claude

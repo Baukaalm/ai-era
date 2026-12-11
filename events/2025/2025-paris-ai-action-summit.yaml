@@ -1,0 +1,17 @@
+id: 2025-paris-ai-action-summit
+date: "2025-02-10"
+title: The Paris AI Action Summit shifts the emphasis from safety to opportunity
+summary: France and India co-chair the third global AI summit. Some sixty countries, including
+  China, sign a statement on inclusive and sustainable AI; the United States and the United Kingdom
+  decline. The US vice-president warns against excessive regulation, and the tone marks a turn from
+  the risk-centred agenda of Bletchley Park towards investment and competition.
+domains:
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/AI_Action_Summit
+    title: "Wikipedia: AI Action Summit"
+related:
+  - 2023-bletchley-declaration
+proposed_by:
+  kind: agent
+  agent: Claude

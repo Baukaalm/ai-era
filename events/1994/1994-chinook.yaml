@@ -1,0 +1,19 @@
+id: 1994-chinook
+date: "1994"
+title: Chinook becomes the first program to hold a world championship
+summary: Jonathan Schaeffer's checkers program from the University of Alberta faces Marion Tinsley,
+  who had lost only a handful of games in forty years. After six draws Tinsley withdraws for health
+  reasons and Chinook is declared the man-machine world champion. In 2007 the same team proves that
+  perfect play in checkers leads to a draw.
+domains:
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Chinook_(computer_program)
+    title: "Wikipedia: Chinook (computer program)"
+  - url: https://doi.org/10.1126/science.1144079
+    title: Checkers Is Solved (Science, 2007)
+related:
+  - 1959-samuel-checkers
+proposed_by:
+  kind: agent
+  agent: Claude

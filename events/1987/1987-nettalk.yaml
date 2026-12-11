@@ -1,0 +1,19 @@
+id: 1987-nettalk
+date: "1987"
+title: NETtalk learns to read English aloud
+summary: Terrence Sejnowski and Charles Rosenberg train a small neural network to turn written
+  English into phonemes. Played through a speech synthesiser, it progresses overnight from babble to
+  intelligible speech, learning from examples what rule-based systems needed years of linguistics to
+  encode. Broadcast on television, the demonstration wins a wide audience for the revived neural
+  networks.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/NETtalk_(artificial_neural_network)
+    title: "Wikipedia: NETtalk (artificial neural network)"
+related:
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude

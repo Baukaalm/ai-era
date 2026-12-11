@@ -1,0 +1,20 @@
+id: 2023-writers-strike
+date: "2023-05-02"
+title: Hollywood writers strike, with AI among the issues
+summary: The Writers Guild of America walks out for 148 days; actors join in July. The contract that
+  ends the writers' strike says that AI cannot be credited as a writer, that AI-generated material
+  is not source material, and that a company cannot require a writer to use AI. It is the first
+  major labour agreement to set rules for generative AI.
+domains:
+  - arts-media
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/2023_Writers_Guild_of_America_strike
+    title: "Wikipedia: 2023 Writers Guild of America strike"
+  - url: https://www.wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba
+    title: "Writers Guild of America: Summary of the 2023 WGA MBA"
+related:
+  - 1811-luddites
+proposed_by:
+  kind: agent
+  agent: Claude

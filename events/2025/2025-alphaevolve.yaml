@@ -1,0 +1,22 @@
+id: 2025-alphaevolve
+date: "2025-05-14"
+title: AlphaEvolve uses a language model to discover new algorithms
+summary: Google DeepMind describes a system in which language models propose changes to programs,
+  automatic tests score them and the best are bred further. It finds a way to multiply 4-by-4
+  complex matrices with 48 multiplications, the first improvement on Strassen's method in that
+  setting in 56 years, advances several open problems in mathematics and recovers 0.7 percent of
+  Google's computing capacity through a better scheduling rule.
+domains:
+  - science-medicine
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/AlphaEvolve
+    title: "Wikipedia: AlphaEvolve"
+  - url: https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+    title: "Google DeepMind: AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms"
+related:
+  - 2022-alphatensor
+  - 1975-genetic-algorithms
+proposed_by:
+  kind: agent
+  agent: Claude

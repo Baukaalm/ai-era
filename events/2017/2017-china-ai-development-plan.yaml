@@ -1,0 +1,16 @@
+id: 2017-china-ai-development-plan
+date: "2017-07-20"
+title: China publishes a national plan to lead in AI by 2030
+summary: China's State Council issues the New Generation Artificial Intelligence Development Plan,
+  which sets targets for 2020, 2025 and 2030, when the country is to be the world's main centre of
+  AI innovation. Dozens of governments publish national AI strategies in the following years, and AI
+  becomes an explicit object of industrial policy and geopolitical rivalry.
+domains:
+  - policy-safety
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Artificial_intelligence_industry_in_China
+    title: "Wikipedia: Artificial intelligence industry in China"
+proposed_by:
+  kind: agent
+  agent: Claude

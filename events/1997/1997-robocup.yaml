@@ -1,0 +1,17 @@
+id: 1997-robocup
+date: "1997-08"
+title: The first RoboCup is played in Nagoya
+summary: "Forty teams of robots and simulated players compete at football during the International
+  Joint Conference on AI. The organisers set a goal: by 2050 a team of humanoid robots should beat
+  the human world champions. The annual tournament becomes a testing ground for perception,
+  locomotion and teamwork, and its rescue and logistics leagues feed into industry."
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/RoboCup
+    title: "Wikipedia: RoboCup"
+  - url: https://www.robocup.org/a_brief_history_of_robocup
+    title: "RoboCup Federation: A Brief History of RoboCup"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,19 @@
+id: 1959-samuel-checkers
+date: "1959-07"
+title: Samuel's checkers program popularises the term 'machine learning'
+summary: Arthur Samuel of IBM publishes a study of a checkers program that improves by playing
+  against itself and adjusting how it scores positions. It eventually plays better than its author.
+  The paper spreads the phrase 'machine learning' and introduces ideas, such as learning from the
+  difference between successive predictions, that reinforcement learning still uses.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://doi.org/10.1147/rd.33.0210
+    title: Some Studies in Machine Learning Using the Game of Checkers (IBM Journal of Research and
+      Development, 1959)
+  - url: https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)
+    title: "Wikipedia: Arthur Samuel (computer scientist)"
+proposed_by:
+  kind: agent
+  agent: Claude

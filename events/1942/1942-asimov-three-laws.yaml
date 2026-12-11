@@ -1,0 +1,20 @@
+id: 1942-asimov-three-laws
+date: "1942-03"
+title: Asimov states the Three Laws of Robotics
+summary: "In the short story 'Runaround', Isaac Asimov spells out three rules built into his
+  fictional robots: do not harm a human, obey humans, protect yourself, in that order of priority.
+  His stories then explore how such simple rules fail in practice. The laws become the best-known
+  starting point for discussing how machine behaviour could be constrained."
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Three_Laws_of_Robotics
+    title: "Wikipedia: Three Laws of Robotics"
+  - url: https://en.wikipedia.org/wiki/Runaround_(story)
+    title: "Wikipedia: Runaround (story)"
+related:
+  - 1921-rur-robot
+proposed_by:
+  kind: agent
+  agent: Claude

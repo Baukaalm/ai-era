@@ -1,0 +1,17 @@
+id: 1979-bkg-backgammon
+date: "1979-07"
+title: A backgammon program defeats the world champion
+summary: In Monte Carlo, Hans Berliner's program BKG 9.8, running on a computer at Carnegie Mellon,
+  beats the reigning world champion Luigi Villa 7 to 1 in an exhibition match. It is the first time
+  a program defeats a world champion at a board game. Berliner himself notes that the dice favoured
+  the machine.
+domains:
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Hans_Berliner
+    title: "Wikipedia: Hans Berliner"
+  - url: https://en.wikipedia.org/wiki/Backgammon
+    title: "Wikipedia: Backgammon"
+proposed_by:
+  kind: agent
+  agent: Claude

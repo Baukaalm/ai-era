@@ -1,0 +1,19 @@
+id: 1822-difference-engine
+date: "1822"
+title: Babbage proposes the Difference Engine
+summary: Charles Babbage shows the Royal Astronomical Society a small working model and proposes a
+  machine that would compute and print mathematical tables automatically, free of the errors of
+  human 'computers'. The British government funds the project for a decade, but the full engine is
+  never finished. The effort leads Babbage to the far more general Analytical Engine.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Difference_engine
+    title: "Wikipedia: Difference engine"
+  - url: https://www.computerhistory.org/babbage/engines/
+    title: "Computer History Museum: The Engines"
+related:
+  - 1837-analytical-engine
+proposed_by:
+  kind: agent
+  agent: Claude

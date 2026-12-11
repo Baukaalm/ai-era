@@ -1,0 +1,19 @@
+id: 2025-stargate
+date: "2025-01-21"
+title: The Stargate project promises 500 billion dollars for AI data centres
+summary: OpenAI, SoftBank and Oracle announce at the White House a joint venture to build AI
+  computing infrastructure in the United States, starting with 100 billion dollars and a site in
+  Abilene, Texas. Together with the spending plans of Microsoft, Google, Amazon and Meta, it makes
+  AI data centres one of the largest private investment programmes in history, with visible effects
+  on electricity demand.
+domains:
+  - economy-work
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Stargate_LLC
+    title: "Wikipedia: Stargate LLC"
+related:
+  - 2023-nvidia-trillion
+proposed_by:
+  kind: agent
+  agent: Claude

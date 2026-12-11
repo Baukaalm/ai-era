@@ -1,0 +1,19 @@
+id: 2022-us-chip-export-controls
+date: "2022-10-07"
+title: The United States restricts exports of advanced AI chips to China
+summary: The US Commerce Department bars the sale to China of the most capable graphics processors
+  and of the equipment for making advanced chips, saying they could be used to train military AI.
+  The rules are tightened in the following years, and the Netherlands and Japan add controls on
+  chipmaking machines. Computing power becomes an instrument of foreign policy.
+domains:
+  - policy-safety
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China
+    title: "Wikipedia: United States New Export Controls on Advanced Computing and Semiconductors to
+      China"
+related:
+  - 2017-china-ai-development-plan
+proposed_by:
+  kind: agent
+  agent: Claude

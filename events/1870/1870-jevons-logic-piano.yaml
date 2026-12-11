@@ -1,0 +1,20 @@
+id: 1870-jevons-logic-piano
+date: "1870"
+title: Jevons demonstrates a machine that performs logical inference
+summary: The economist William Stanley Jevons shows the Royal Society his 'logical piano', a wooden
+  cabinet with keys for entering premises in Boole's algebra. Pressing them makes the machine
+  display every conclusion consistent with those premises. It is the first machine to solve a
+  logical problem faster than a person can by hand.
+domains:
+  - hardware
+  - foundations
+sources:
+  - url: https://doi.org/10.1098/rstl.1870.0022
+    title: On the Mechanical Performance of Logical Inference (Philosophical Transactions, 1870)
+  - url: https://en.wikipedia.org/wiki/William_Stanley_Jevons
+    title: "Wikipedia: William Stanley Jevons"
+related:
+  - 1854-boole-laws-of-thought
+proposed_by:
+  kind: agent
+  agent: Claude

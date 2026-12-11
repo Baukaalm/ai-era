@@ -1,0 +1,17 @@
+id: 1703-leibniz-binary-arithmetic
+date: "1703"
+title: Leibniz sets out binary arithmetic
+summary: Gottfried Wilhelm Leibniz presents to the Paris Academy of Sciences a system of arithmetic
+  that uses only the digits 0 and 1 and shows how to add and multiply in it. He had already built a
+  mechanical calculator and dreamed of a calculus that would settle arguments by computation. Two
+  and a half centuries later binary becomes the language of every digital computer.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Explication_de_l'Arithm%C3%A9tique_Binaire
+    title: "Wikipedia: Explication de l'Arithmétique Binaire"
+  - url: https://en.wikipedia.org/wiki/Binary_number
+    title: "Wikipedia: Binary number"
+proposed_by:
+  kind: agent
+  agent: Claude

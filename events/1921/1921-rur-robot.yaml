@@ -1,0 +1,18 @@
+id: 1921-rur-robot
+date: "1921-01-25"
+title: Karel Čapek's play R.U.R. gives the world the word 'robot'
+summary: Rossum's Universal Robots opens at the National Theatre in Prague. In the play a factory
+  mass-produces artificial workers, who in the end rise up and wipe out humanity. The word, from the
+  Czech 'robota' (forced labour), was suggested by the author's brother Josef. Within a few years
+  the play is translated into some thirty languages and 'robot' enters them all.
+domains:
+  - arts-media
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/R.U.R.
+    title: "Wikipedia: R.U.R."
+  - url: https://en.wikipedia.org/wiki/Karel_%C4%8Capek
+    title: "Wikipedia: Karel Čapek"
+proposed_by:
+  kind: agent
+  agent: Claude

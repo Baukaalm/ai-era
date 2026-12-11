@@ -1,0 +1,19 @@
+id: 2005-darpa-grand-challenge
+date: "2005-10-08"
+title: Stanley wins the DARPA Grand Challenge
+summary: A year after no vehicle got further than 12 kilometres, five driverless cars finish a
+  212-kilometre course through the Mojave Desert. Stanford's Stanley, led by Sebastian Thrun, wins
+  the 2 million dollar prize in under seven hours, relying on machine learning to judge the terrain
+  ahead. Many of the engineers go on to found the self-driving car industry.
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)
+    title: "Wikipedia: DARPA Grand Challenge (2005)"
+  - url: https://en.wikipedia.org/wiki/Stanley_(vehicle)
+    title: "Wikipedia: Stanley (vehicle)"
+related:
+  - 1995-no-hands-across-america
+proposed_by:
+  kind: agent
+  agent: Claude

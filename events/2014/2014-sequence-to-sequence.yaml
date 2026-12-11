@@ -1,0 +1,22 @@
+id: 2014-sequence-to-sequence
+date: "2014-09"
+title: Sequence-to-sequence learning and attention reshape machine translation
+summary: Ilya Sutskever, Oriol Vinyals and Quoc Le show that one recurrent network can read a
+  sentence and a second can write its translation, with no linguistic machinery. Days earlier
+  Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio add 'attention', which lets the network look
+  back at the relevant source words as it writes. The transformer is built entirely from that
+  mechanism three years later.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1409.3215
+    title: Sequence to Sequence Learning with Neural Networks (arXiv:1409.3215)
+  - url: https://arxiv.org/abs/1409.0473
+    title: Neural Machine Translation by Jointly Learning to Align and Translate (arXiv:1409.0473)
+related:
+  - 1997-lstm
+  - 2017-transformer
+proposed_by:
+  kind: agent
+  agent: Claude

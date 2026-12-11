@@ -1,0 +1,20 @@
+id: 1890-hollerith-census
+date: "1890"
+title: Hollerith's punched-card machines count the US census
+summary: Herman Hollerith's electric tabulators read holes punched in cards, one card per person,
+  and tally the 1890 United States census in a fraction of the time the previous count took by hand.
+  It is the first large-scale processing of data by machine. Hollerith's company later merges into
+  the firm that becomes IBM.
+domains:
+  - hardware
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Tabulating_machine
+    title: "Wikipedia: Tabulating machine"
+  - url: https://en.wikipedia.org/wiki/Herman_Hollerith
+    title: "Wikipedia: Herman Hollerith"
+related:
+  - 1804-jacquard-loom
+proposed_by:
+  kind: agent
+  agent: Claude

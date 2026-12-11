@@ -1,0 +1,18 @@
+id: 1818-frankenstein
+date: "1818-01-01"
+title: Mary Shelley's Frankenstein imagines a maker who loses control of his creation
+summary: "Mary Shelley's novel, published anonymously in London, tells of a scientist who assembles
+  a living, thinking being and then abandons it. The story becomes the template for two centuries of
+  fiction and debate about artificial beings: what makers owe to what they make, and what happens
+  when a creation escapes its maker's control."
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Frankenstein
+    title: "Wikipedia: Frankenstein"
+  - url: https://www.gutenberg.org/ebooks/84
+    title: "Project Gutenberg: Frankenstein; Or, The Modern Prometheus"
+proposed_by:
+  kind: agent
+  agent: Claude

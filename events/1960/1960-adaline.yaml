@@ -1,0 +1,21 @@
+id: 1960-adaline
+date: "1960"
+title: Widrow and Hoff's ADALINE learns by least mean squares
+summary: At Stanford, Bernard Widrow and his student Ted Hoff build an adaptive linear neuron that
+  adjusts its weights in proportion to its error after every example. Their least-mean-squares rule
+  is a form of stochastic gradient descent, the procedure that still trains neural networks.
+  Adaptive filters based on it soon cancel echoes on telephone lines worldwide.
+domains:
+  - learning
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/ADALINE
+    title: "Wikipedia: ADALINE"
+  - url: https://en.wikipedia.org/wiki/Least_mean_squares_filter
+    title: "Wikipedia: Least mean squares filter"
+related:
+  - 1958-perceptron
+  - 1805-legendre-least-squares
+proposed_by:
+  kind: agent
+  agent: Claude

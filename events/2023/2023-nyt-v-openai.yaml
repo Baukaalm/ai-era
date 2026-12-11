@@ -1,0 +1,19 @@
+id: 2023-nyt-v-openai
+date: "2023-12-27"
+title: The New York Times sues OpenAI and Microsoft over training data
+summary: The newspaper files suit in New York, saying that millions of its articles were used
+  without permission to train language models that now compete with it and can reproduce its text.
+  With cases brought by authors, artists and music publishers, it asks courts to decide whether
+  training on copyrighted work is fair use, a question on which the economics of generative AI
+  depends.
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright
+    title: "Wikipedia: Artificial intelligence and copyright"
+related:
+  - 2022-stable-diffusion
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,21 @@
+id: 1982-hopfield-network
+date: "1982-04"
+title: Hopfield describes a network that works as an associative memory
+summary: The physicist John Hopfield shows that a network of simple units with symmetric connections
+  settles into stable patterns, so it can store memories and recover a whole one from a fragment. By
+  describing the network with the mathematics of magnetic materials he draws physicists into the
+  field. The work is cited in his 2024 Nobel Prize.
+domains:
+  - learning
+  - foundations
+sources:
+  - url: https://doi.org/10.1073/pnas.79.8.2554
+    title: Neural networks and physical systems with emergent collective computational abilities (PNAS,
+      1982)
+  - url: https://en.wikipedia.org/wiki/Hopfield_network
+    title: "Wikipedia: Hopfield network"
+related:
+  - 2024-nobel-prizes-ai
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,17 @@
+id: 1999-geforce-256
+date: "1999-10-11"
+title: Nvidia releases the GeForce 256, marketed as the first GPU
+summary: Nvidia's new graphics card moves the geometry and lighting calculations of 3D games from
+  the processor to a dedicated chip, and the company coins the term 'graphics processing unit' for
+  it. Built to draw millions of triangles in parallel, such chips turn out a decade later to be
+  ideal for the arithmetic of neural networks.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/GeForce_256
+    title: "Wikipedia: GeForce 256"
+  - url: https://en.wikipedia.org/wiki/Graphics_processing_unit
+    title: "Wikipedia: Graphics processing unit"
+proposed_by:
+  kind: agent
+  agent: Claude

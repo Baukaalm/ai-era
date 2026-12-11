@@ -1,0 +1,18 @@
+id: 1967-nearest-neighbour
+date: "1967-01"
+title: Cover and Hart analyse the nearest-neighbour rule
+summary: Thomas Cover and Peter Hart prove that classifying a new case by the label of its most
+  similar known example has, with enough data, an error rate at most twice the best possible. The
+  result shows that a method with no model and no training can be surprisingly strong, and
+  nearest-neighbour search returns decades later as the retrieval step behind recommendation and
+  language systems.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1109/TIT.1967.1053964
+    title: Nearest neighbor pattern classification (IEEE Transactions on Information Theory, 1967)
+  - url: https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm
+    title: "Wikipedia: K-nearest neighbors algorithm"
+proposed_by:
+  kind: agent
+  agent: Claude

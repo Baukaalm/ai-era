@@ -1,0 +1,18 @@
+id: 1898-tesla-teleautomaton
+date: "1898"
+title: Tesla steers a boat by radio
+summary: At an electrical exhibition in Madison Square Garden, Nikola Tesla guides a small iron boat
+  around a pool by radio signals, with no wire between him and the craft. He patents the method the
+  same year and calls the boat a 'teleautomaton', predicting machines that will one day act on their
+  own judgement. It is one of the first public demonstrations of remote control.
+domains:
+  - robotics
+sources:
+  - url: https://patents.google.com/patent/US613809A/en
+    title: "US Patent 613,809: Method of and apparatus for controlling mechanism of moving vessels or
+      vehicles"
+  - url: https://en.wikipedia.org/wiki/Radio_control
+    title: "Wikipedia: Radio control"
+proposed_by:
+  kind: agent
+  agent: Claude

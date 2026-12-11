@@ -1,0 +1,20 @@
+id: 2022-alphatensor
+date: "2022-10-05"
+title: AlphaTensor discovers faster ways to multiply matrices
+summary: DeepMind turns the search for matrix multiplication algorithms into a game and lets a
+  reinforcement learning agent play it. The agent finds methods that use fewer multiplications than
+  any known for several matrix sizes, improving in one case on Strassen's algorithm of 1969. It is
+  the first time a learning system improves a fundamental algorithm of mathematics.
+domains:
+  - science-medicine
+  - foundations
+sources:
+  - url: https://doi.org/10.1038/s41586-022-05172-4
+    title: Discovering faster matrix multiplication algorithms with reinforcement learning (Nature, 2022)
+  - url: https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm
+    title: "Wikipedia: Matrix multiplication algorithm"
+related:
+  - 2017-alphago-zero
+proposed_by:
+  kind: agent
+  agent: Claude

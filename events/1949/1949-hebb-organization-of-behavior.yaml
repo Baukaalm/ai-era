@@ -1,0 +1,20 @@
+id: 1949-hebb-organization-of-behavior
+date: "1949"
+title: Hebb proposes how connections between neurons learn
+summary: In 'The Organization of Behavior' the psychologist Donald Hebb suggests that when one
+  neuron repeatedly helps to fire another, the connection between them grows stronger. The idea,
+  often summarised as 'cells that fire together wire together', gives the first concrete rule by
+  which a network could learn from experience and guides the design of artificial neural networks.
+domains:
+  - learning
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Hebbian_theory
+    title: "Wikipedia: Hebbian theory"
+  - url: https://en.wikipedia.org/wiki/Organization_of_Behavior
+    title: "Wikipedia: Organization of Behavior"
+related:
+  - 1943-mcculloch-pitts-neuron
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 1989-alvinn
+date: "1989"
+title: ALVINN, a neural network, steers a van on the road
+summary: Dean Pomerleau at Carnegie Mellon trains a three-layer network to steer the Navlab test
+  vehicle from camera images by watching a person drive. After a few minutes of training it keeps
+  the vehicle on the road. The system is the forerunner of the end-to-end learned driving that
+  carmakers adopt three decades later.
+domains:
+  - robotics
+  - vision
+sources:
+  - url: https://en.wikipedia.org/wiki/Navlab
+    title: "Wikipedia: Navlab"
+  - url: https://en.wikipedia.org/wiki/History_of_self-driving_cars
+    title: "Wikipedia: History of self-driving cars"
+related:
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude

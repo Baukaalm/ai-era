@@ -1,0 +1,20 @@
+id: 1739-vaucanson-digesting-duck
+date: "1739"
+title: Vaucanson shows the Digesting Duck
+summary: Jacques de Vaucanson exhibits in Paris a gilded copper duck that flaps its wings, drinks,
+  eats grain and appears to digest it. The digestion is a trick, but the mechanism of hundreds of
+  moving parts is real, and the automaton makes Europe ask how much of a living creature a machine
+  can reproduce. Vaucanson later designs an automated loom on which Jacquard builds.
+domains:
+  - robotics
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Digesting_Duck
+    title: "Wikipedia: Digesting Duck"
+  - url: https://en.wikipedia.org/wiki/Jacques_de_Vaucanson
+    title: "Wikipedia: Jacques de Vaucanson"
+related:
+  - 1804-jacquard-loom
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,22 @@
+id: 1987-lisp-machine-collapse
+date: "1987"
+title: The market for Lisp machines collapses
+summary: Specialised computers built to run AI software, sold by Symbolics, LMI and Texas
+  Instruments, are overtaken by cheaper general-purpose workstations, and an industry worth half a
+  billion dollars disappears within a year. Expert systems prove costly to maintain, companies and
+  governments cut budgets, and the 'AI winter' that follows lasts into the 1990s.
+domains:
+  - economy-work
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/AI_winter
+    title: "Wikipedia: AI winter"
+  - url: https://en.wikipedia.org/wiki/Lisp_machine
+    title: "Wikipedia: Lisp machine"
+related:
+  - 1980-xcon
+  - 1973-lighthill-report
+  - 1958-lisp
+proposed_by:
+  kind: agent
+  agent: Claude

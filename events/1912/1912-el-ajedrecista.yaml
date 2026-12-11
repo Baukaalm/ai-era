@@ -1,0 +1,20 @@
+id: 1912-el-ajedrecista
+date: "1912"
+title: Torres Quevedo builds a machine that plays a chess endgame by itself
+summary: "The Spanish engineer Leonardo Torres Quevedo builds El Ajedrecista, an electromechanical
+  automaton that plays king and rook against a human's lone king and always forces checkmate. Unlike
+  the Turk it has no hidden operator: it senses the position and chooses its moves by fixed rules.
+  Shown in Paris in 1914, it is often called the first computer game."
+domains:
+  - robotics
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/El_Ajedrecista
+    title: "Wikipedia: El Ajedrecista"
+  - url: https://en.wikipedia.org/wiki/Leonardo_Torres_Quevedo
+    title: "Wikipedia: Leonardo Torres Quevedo"
+related:
+  - 1770-the-turk
+proposed_by:
+  kind: agent
+  agent: Claude

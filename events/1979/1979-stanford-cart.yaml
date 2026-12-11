@@ -1,0 +1,20 @@
+id: 1979-stanford-cart
+date: "1979"
+title: The Stanford Cart crosses a room full of chairs on its own
+summary: Hans Moravec's camera-equipped cart at Stanford plans a path around obstacles using stereo
+  vision and crosses a cluttered room without human help. It takes about five hours, stopping every
+  metre to think for ten to fifteen minutes. The run is an early demonstration of a vehicle
+  navigating by sight and shows how hard perception is compared with reasoning.
+domains:
+  - robotics
+  - vision
+sources:
+  - url: https://en.wikipedia.org/wiki/Hans_Moravec
+    title: "Wikipedia: Hans Moravec"
+  - url: https://en.wikipedia.org/wiki/History_of_self-driving_cars
+    title: "Wikipedia: History of self-driving cars"
+related:
+  - 1966-shakey
+proposed_by:
+  kind: agent
+  agent: Claude

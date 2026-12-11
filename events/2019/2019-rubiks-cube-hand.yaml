@@ -1,0 +1,16 @@
+id: 2019-rubiks-cube-hand
+date: "2019-10-15"
+title: A robot hand trained in simulation solves a Rubik's Cube
+summary: OpenAI shows a five-fingered robot hand manipulating a Rubik's Cube until it is solved. Its
+  control network was trained entirely in simulation, across thousands of randomly varied virtual
+  worlds, and transferred to the physical hand without further training. The work shows that
+  learning in simulation can cope with the messiness of real contact.
+domains:
+  - robotics
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1910.07113
+    title: Solving Rubik's Cube with a Robot Hand (arXiv:1910.07113)
+proposed_by:
+  kind: agent
+  agent: Claude

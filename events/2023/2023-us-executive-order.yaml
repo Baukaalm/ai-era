@@ -1,0 +1,15 @@
+id: 2023-us-executive-order
+date: "2023-10-30"
+title: The US president signs an executive order on AI
+summary: Executive Order 14110 requires developers of the most powerful models to share safety test
+  results with the government, and directs agencies to set standards for testing, labelling
+  AI-generated content and protecting workers and civil rights. It is the most extensive US
+  government action on AI to date. The next administration revokes it in January 2025.
+domains:
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Executive_Order_14110
+    title: "Wikipedia: Executive Order 14110"
+proposed_by:
+  kind: agent
+  agent: Claude

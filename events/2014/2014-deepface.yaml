@@ -1,0 +1,20 @@
+id: 2014-deepface
+date: "2014-06"
+title: DeepFace matches people at recognising faces
+summary: Facebook researchers present a nine-layer network trained on four million photos of its
+  users that decides whether two pictures show the same person with 97.35 percent accuracy, against
+  97.5 for humans. Face recognition becomes a practical technology, and its use by police and
+  governments soon makes it one of the most contested applications of AI.
+domains:
+  - vision
+  - policy-safety
+sources:
+  - url: https://doi.org/10.1109/CVPR.2014.220
+    title: "DeepFace: Closing the Gap to Human-Level Performance in Face Verification (CVPR, 2014)"
+  - url: https://en.wikipedia.org/wiki/DeepFace
+    title: "Wikipedia: DeepFace"
+related:
+  - 2001-viola-jones
+proposed_by:
+  kind: agent
+  agent: Claude

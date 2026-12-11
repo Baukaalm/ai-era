@@ -1,0 +1,18 @@
+id: 2010-flash-crash
+date: "2010-05-06"
+title: Trading algorithms erase a trillion dollars in minutes
+summary: Within about half an hour the Dow Jones index falls nearly a thousand points and recovers
+  most of the loss. Investigators find that a large automated sell order set off a cascade among
+  high-frequency trading programs. The 'flash crash' shows how interacting algorithms can produce
+  failures no one intended, and regulators introduce circuit breakers for individual shares.
+domains:
+  - economy-work
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/2010_flash_crash
+    title: "Wikipedia: 2010 flash crash"
+  - url: https://en.wikipedia.org/wiki/High-frequency_trading
+    title: "Wikipedia: High-frequency trading"
+proposed_by:
+  kind: agent
+  agent: Claude

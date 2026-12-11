@@ -1,0 +1,20 @@
+id: 1951-snarc
+date: "1951"
+title: Minsky and Edmonds build SNARC, a neural network machine
+summary: "Marvin Minsky and Dean Edmonds, graduate students at the time, build a machine of 40
+  artificial synapses from vacuum tubes, motors and a surplus bomber autopilot. It simulates a rat
+  learning its way through a maze: connections that lead to success are strengthened. SNARC is one
+  of the first learning machines and an early instance of reinforcement learning in hardware."
+domains:
+  - learning
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Stochastic_Neural_Analog_Reinforcement_Calculator
+    title: "Wikipedia: Stochastic Neural Analog Reinforcement Calculator"
+  - url: https://en.wikipedia.org/wiki/Marvin_Minsky
+    title: "Wikipedia: Marvin Minsky"
+related:
+  - 1949-hebb-organization-of-behavior
+proposed_by:
+  kind: agent
+  agent: Claude

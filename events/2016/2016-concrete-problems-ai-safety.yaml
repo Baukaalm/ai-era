@@ -1,0 +1,19 @@
+id: 2016-concrete-problems-ai-safety
+date: "2016-06-21"
+title: "'Concrete Problems in AI Safety' sets a research agenda"
+summary: Researchers from Google Brain, OpenAI, Stanford and Berkeley describe five practical
+  problems in today's learning systems, among them avoiding harmful side effects, resisting the
+  gaming of reward functions and behaving safely in unfamiliar situations. The paper moves safety
+  from philosophical argument to experiments that machine learning researchers can run.
+domains:
+  - policy-safety
+sources:
+  - url: https://arxiv.org/abs/1606.06565
+    title: Concrete Problems in AI Safety (arXiv:1606.06565)
+  - url: https://en.wikipedia.org/wiki/AI_safety
+    title: "Wikipedia: AI safety"
+related:
+  - 2014-superintelligence-book
+proposed_by:
+  kind: agent
+  agent: Claude

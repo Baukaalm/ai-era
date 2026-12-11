@@ -1,0 +1,19 @@
+id: 1958-lisp
+date: "1958"
+title: McCarthy creates Lisp
+summary: John McCarthy designs at MIT a programming language built on lists and recursive functions,
+  in which programs and data share one form. Lisp brings garbage collection, conditional expressions
+  and code that manipulates code. It remains the main language of AI research for three decades.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1145/367177.367199
+    title: Recursive functions of symbolic expressions and their computation by machine, Part I
+      (Communications of the ACM, 1960)
+  - url: https://en.wikipedia.org/wiki/Lisp_(programming_language)
+    title: "Wikipedia: Lisp (programming language)"
+related:
+  - 1956-dartmouth-workshop
+proposed_by:
+  kind: agent
+  agent: Claude

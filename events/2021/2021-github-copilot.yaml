@@ -1,0 +1,21 @@
+id: 2021-github-copilot
+date: "2021-06-29"
+title: GitHub Copilot starts writing code alongside programmers
+summary: GitHub and OpenAI open a preview of an editor extension that suggests whole lines and
+  functions as a programmer types, driven by a language model trained on public code. In a
+  controlled experiment developers finish a task 55 percent faster with it. Programming becomes the
+  first profession to adopt generative AI widely, and lawsuits over training on open-source code
+  follow.
+domains:
+  - economy-work
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/GitHub_Copilot
+    title: "Wikipedia: GitHub Copilot"
+  - url: https://arxiv.org/abs/2302.06590
+    title: "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv:2302.06590)"
+related:
+  - 2020-gpt-3
+proposed_by:
+  kind: agent
+  agent: Claude

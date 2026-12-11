@@ -1,0 +1,20 @@
+id: 2023-rt-2
+date: "2023-07-28"
+title: RT-2 lets a language model drive a robot arm
+summary: Google DeepMind presents a model, trained on both web data and recordings of robots, that
+  takes a camera image and an instruction and directly outputs the robot's movements. It carries out
+  commands involving objects and ideas never seen in its robot training, such as picking up 'the
+  extinct animal' from a table of toys. Vision-language-action models become the main approach to
+  general-purpose robots.
+domains:
+  - robotics
+  - language
+sources:
+  - url: https://arxiv.org/abs/2307.15818
+    title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+      (arXiv:2307.15818)"
+  - url: https://en.wikipedia.org/wiki/Vision-language-action_model
+    title: "Wikipedia: Vision-language-action model"
+proposed_by:
+  kind: agent
+  agent: Claude

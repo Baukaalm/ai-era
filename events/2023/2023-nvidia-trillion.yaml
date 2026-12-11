@@ -1,0 +1,19 @@
+id: 2023-nvidia-trillion
+date: "2023-05-30"
+title: Nvidia's market value passes a trillion dollars
+summary: A week after forecasting a jump in sales of chips for data centres, Nvidia becomes the
+  first semiconductor company worth a trillion dollars. Demand for the processors that train and run
+  large models far exceeds supply. Within two years the company is the most valuable in the world,
+  and spending on AI data centres reaches hundreds of billions of dollars a year.
+domains:
+  - economy-work
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Nvidia
+    title: "Wikipedia: Nvidia"
+related:
+  - 2007-cuda
+  - 1999-geforce-256
+proposed_by:
+  kind: agent
+  agent: Claude

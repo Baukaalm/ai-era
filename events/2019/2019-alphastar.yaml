@@ -1,0 +1,20 @@
+id: 2019-alphastar
+date: "2019-10-30"
+title: AlphaStar reaches Grandmaster level in StarCraft II
+summary: DeepMind's agent plays the real-time strategy game on the public European server under the
+  same conditions as humans and ranks above 99.8 percent of active players with all three races.
+  StarCraft demands long-term planning with hidden information and hundreds of possible actions at
+  every moment, far beyond board games.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://doi.org/10.1038/s41586-019-1724-z
+    title: Grandmaster level in StarCraft II using multi-agent reinforcement learning (Nature, 2019)
+  - url: https://en.wikipedia.org/wiki/AlphaStar_(software)
+    title: "Wikipedia: AlphaStar (software)"
+related:
+  - 2016-alphago-lee-sedol
+proposed_by:
+  kind: agent
+  agent: Claude

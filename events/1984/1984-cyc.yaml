@@ -1,0 +1,18 @@
+id: 1984-cyc
+date: "1984"
+title: Lenat starts Cyc, an attempt to write down common sense
+summary: Douglas Lenat begins a project to encode by hand the millions of everyday facts and rules
+  that people know without being told, such as that a dead person stays dead. After decades and
+  millions of assertions, Cyc remains the largest experiment in hand-built knowledge and the main
+  evidence for how hard common sense is to capture in rules.
+domains:
+  - foundations
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Cyc
+    title: "Wikipedia: Cyc"
+  - url: https://en.wikipedia.org/wiki/Douglas_Lenat
+    title: "Wikipedia: Douglas Lenat"
+proposed_by:
+  kind: agent
+  agent: Claude

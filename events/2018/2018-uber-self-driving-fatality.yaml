@@ -1,0 +1,20 @@
+id: 2018-uber-self-driving-fatality
+date: "2018-03-18"
+title: A self-driving test car kills a pedestrian
+summary: In Tempe, Arizona, an Uber test vehicle in autonomous mode strikes and kills Elaine
+  Herzberg as she walks a bicycle across the road at night; the safety driver is watching a video.
+  Investigators find that the software repeatedly misclassified her and was not allowed to brake
+  hard on its own. Uber halts testing, and the industry's timetables for driverless cars slip.
+domains:
+  - robotics
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg
+    title: "Wikipedia: Death of Elaine Herzberg"
+  - url: https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx
+    title: "US National Transportation Safety Board: investigation HWY18MH010"
+related:
+  - 2005-darpa-grand-challenge
+proposed_by:
+  kind: agent
+  agent: Claude

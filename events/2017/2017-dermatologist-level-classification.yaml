@@ -1,0 +1,20 @@
+id: 2017-dermatologist-level-classification
+date: "2017-01-25"
+title: A neural network classifies skin cancer as well as dermatologists
+summary: Andre Esteva, Sebastian Thrun and colleagues at Stanford train a network on 129,450
+  clinical images and test it against 21 board-certified dermatologists on telling malignant lesions
+  from benign ones. It performs on a par with them. With similar results for eye disease and X-rays,
+  the study starts a wave of medical imaging AI and of debate over how to validate it.
+domains:
+  - science-medicine
+  - vision
+sources:
+  - url: https://doi.org/10.1038/nature21056
+    title: Dermatologist-level classification of skin cancer with deep neural networks (Nature, 2017)
+  - url: https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare
+    title: "Wikipedia: Artificial intelligence in healthcare"
+related:
+  - 2012-alexnet
+proposed_by:
+  kind: agent
+  agent: Claude

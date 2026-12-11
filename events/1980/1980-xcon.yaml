@@ -1,0 +1,19 @@
+id: 1980-xcon
+date: "1980"
+title: XCON starts configuring computers at Digital Equipment
+summary: Digital Equipment Corporation puts into use an expert system, written by John McDermott at
+  Carnegie Mellon, that checks customer orders for VAX computers and works out which components and
+  cables each needs. By the mid-1980s it is credited with saving the company tens of millions of
+  dollars a year, and corporations rush to build expert systems of their own.
+domains:
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Xcon
+    title: "Wikipedia: Xcon"
+  - url: https://en.wikipedia.org/wiki/Expert_system
+    title: "Wikipedia: Expert system"
+related:
+  - 1976-mycin
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,18 @@
+id: 2015-tensorflow
+date: "2015-11-09"
+title: Google releases TensorFlow as open source
+summary: Google publishes the software library its own teams use to build and train neural networks.
+  Together with PyTorch, released by Facebook's researchers in 2016, it makes the tools of deep
+  learning free and standard, so that a student with a graphics card can reproduce and extend the
+  newest results.
+domains:
+  - learning
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/TensorFlow
+    title: "Wikipedia: TensorFlow"
+  - url: https://en.wikipedia.org/wiki/PyTorch
+    title: "Wikipedia: PyTorch"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,19 @@
+id: 2013-word2vec
+date: "2013-01-16"
+title: word2vec turns words into vectors that capture meaning
+summary: Tomas Mikolov and colleagues at Google release a fast method for learning a vector for
+  every word from billions of words of text. The vectors encode relations as directions, so that
+  'king' minus 'man' plus 'woman' lands near 'queen'. Cheap, reusable word vectors spread through
+  language technology within months.
+domains:
+  - language
+sources:
+  - url: https://arxiv.org/abs/1301.3781
+    title: Efficient Estimation of Word Representations in Vector Space (arXiv:1301.3781)
+  - url: https://en.wikipedia.org/wiki/Word2vec
+    title: "Wikipedia: Word2vec"
+related:
+  - 2003-neural-language-model
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,18 @@
+id: 2016-tpu
+date: "2016-05-18"
+title: Google reveals a chip designed for neural networks
+summary: Google announces that its data centres have been running a custom processor, the Tensor
+  Processing Unit, for over a year, and that it powered AlphaGo's match against Lee Sedol. Chips
+  specialised for the arithmetic of neural networks become a competitive field joined by cloud
+  providers, phone makers and dozens of start-ups.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
+    title: "Wikipedia: Tensor Processing Unit"
+related:
+  - 2016-alphago-lee-sedol
+  - 2007-cuda
+proposed_by:
+  kind: agent
+  agent: Claude

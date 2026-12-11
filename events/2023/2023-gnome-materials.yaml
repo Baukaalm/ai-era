@@ -1,0 +1,19 @@
+id: 2023-gnome-materials
+date: "2023-11-29"
+title: GNoME predicts 2.2 million new crystal structures
+summary: Google DeepMind reports a graph network that proposes 2.2 million crystals, about 380,000
+  of them predicted to be stable, an order of magnitude more than were previously known. An
+  automated laboratory at Berkeley synthesises 41 predicted materials in 17 days. Chemists dispute
+  how novel some of the results are, but the scale of the search is new.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41586-023-06735-9
+    title: Scaling deep learning for materials discovery (Nature, 2023)
+  - url: https://doi.org/10.1038/s41586-023-06734-w
+    title: An autonomous laboratory for the accelerated synthesis of inorganic materials (Nature, 2023)
+related:
+  - 2009-robot-scientist-adam
+proposed_by:
+  kind: agent
+  agent: Claude

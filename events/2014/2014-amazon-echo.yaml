@@ -1,0 +1,20 @@
+id: 2014-amazon-echo
+date: "2014-11-06"
+title: Amazon introduces the Echo and Alexa
+summary: Amazon starts selling a cylinder-shaped speaker that listens across a room for its wake
+  word and answers by voice. Within five years more than a hundred million Alexa devices are sold,
+  and a microphone connected to a company's servers becomes a normal household object, along with
+  new questions about privacy at home.
+domains:
+  - economy-work
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Amazon_Echo
+    title: "Wikipedia: Amazon Echo"
+  - url: https://en.wikipedia.org/wiki/Amazon_Alexa
+    title: "Wikipedia: Amazon Alexa"
+related:
+  - 2011-siri
+proposed_by:
+  kind: agent
+  agent: Claude

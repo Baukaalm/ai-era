@@ -1,0 +1,17 @@
+id: 1946-eniac
+date: "1946-02"
+title: ENIAC, the first general-purpose electronic computer, is unveiled
+summary: The University of Pennsylvania dedicates ENIAC, built for the US Army from some 18,000
+  vacuum tubes. It runs about a thousand times faster than electromechanical machines and can be
+  rewired for different problems. Its first programmers are six women, among them Kay McNulty, Betty
+  Jennings and Betty Snyder.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/ENIAC
+    title: "Wikipedia: ENIAC"
+  - url: https://www.computerhistory.org/revolution/birth-of-the-computer/4/78
+    title: "Computer History Museum: ENIAC"
+proposed_by:
+  kind: agent
+  agent: Claude

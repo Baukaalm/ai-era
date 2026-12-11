@@ -1,0 +1,18 @@
+id: 2017-libratus
+date: "2017-01-30"
+title: Libratus beats professionals at no-limit poker
+summary: Over twenty days in a Pittsburgh casino, a program by Tuomas Sandholm and Noam Brown of
+  Carnegie Mellon plays 120,000 hands of heads-up no-limit Texas hold'em against four top
+  professionals and wins decisively. Unlike chess and Go, poker hides information and rewards
+  bluffing; the methods apply to negotiation, auctions and security.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://doi.org/10.1126/science.aao1733
+    title: "Superhuman AI for heads-up no-limit poker: Libratus beats top professionals (Science, 2018)"
+  - url: https://en.wikipedia.org/wiki/Libratus
+    title: "Wikipedia: Libratus"
+proposed_by:
+  kind: agent
+  agent: Claude

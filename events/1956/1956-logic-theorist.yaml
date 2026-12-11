@@ -1,0 +1,20 @@
+id: 1956-logic-theorist
+date: "1956"
+title: The Logic Theorist proves theorems from Principia Mathematica
+summary: Allen Newell, Herbert Simon and Cliff Shaw write a program that searches for proofs the way
+  a person might, guided by rules of thumb. It proves 38 of the first 52 theorems of Whitehead and
+  Russell's Principia Mathematica, one of them more elegantly than the original. Shown at the
+  Dartmouth workshop, it is often called the first artificial intelligence program.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Logic_Theorist
+    title: "Wikipedia: Logic Theorist"
+  - url: https://doi.org/10.1109/TIT.1956.1056797
+    title: "The logic theory machine: A complex information processing system (IRE Transactions on
+      Information Theory, 1956)"
+related:
+  - 1956-dartmouth-workshop
+proposed_by:
+  kind: agent
+  agent: Claude

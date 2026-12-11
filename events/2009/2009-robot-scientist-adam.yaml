@@ -1,0 +1,20 @@
+id: 2009-robot-scientist-adam
+date: "2009-04-03"
+title: The robot scientist Adam makes a discovery on its own
+summary: Ross King's team at Aberystwyth University reports that Adam, a laboratory robot, formed
+  hypotheses about which genes in baker's yeast code for certain enzymes, designed and ran the
+  experiments to test them, and interpreted the results. Researchers confirm its findings by hand.
+  It is the first machine to discover new scientific knowledge without human guidance.
+domains:
+  - science-medicine
+  - robotics
+sources:
+  - url: https://doi.org/10.1126/science.1165620
+    title: The Automation of Science (Science, 2009)
+  - url: https://en.wikipedia.org/wiki/Robot_Scientist
+    title: "Wikipedia: Robot Scientist"
+related:
+  - 1965-dendral
+proposed_by:
+  kind: agent
+  agent: Claude

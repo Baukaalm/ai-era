@@ -1,0 +1,20 @@
+id: 2020-vision-transformer
+date: "2020-10-22"
+title: The transformer is applied directly to images
+summary: A Google team cuts an image into 16-by-16-pixel patches, treats them like words and feeds
+  them to a standard transformer. With enough training data it matches or beats the convolutional
+  networks that had ruled computer vision since 2012. One architecture now serves text, images,
+  audio and video, which opens the way to models that handle all of them together.
+domains:
+  - vision
+sources:
+  - url: https://arxiv.org/abs/2010.11929
+    title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (arXiv:2010.11929)"
+  - url: https://en.wikipedia.org/wiki/Vision_transformer
+    title: "Wikipedia: Vision transformer"
+related:
+  - 2017-transformer
+  - 2012-alexnet
+proposed_by:
+  kind: agent
+  agent: Claude

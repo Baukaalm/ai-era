@@ -1,0 +1,19 @@
+id: 1995-no-hands-across-america
+date: "1995-07"
+title: A car steers itself across the United States
+summary: Carnegie Mellon's Navlab 5, a minivan with a camera and a laptop, drives from Pittsburgh to
+  San Diego. The RALPH vision system steers for 98.2 percent of the 2,849 miles while Dean Pomerleau
+  and Todd Jochem work the pedals. A team led by Ernst Dickmanns in Germany makes a comparable
+  long-distance run the same year.
+domains:
+  - robotics
+sources:
+  - url: https://www.cs.cmu.edu/~tjochem/nhaa/nhaa_home_page.html
+    title: "Carnegie Mellon University: No Hands Across America"
+  - url: https://en.wikipedia.org/wiki/Navlab
+    title: "Wikipedia: Navlab"
+related:
+  - 1989-alvinn
+proposed_by:
+  kind: agent
+  agent: Claude

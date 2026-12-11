@@ -1,0 +1,21 @@
+id: 1937-shannon-switching-circuits
+date: "1937"
+title: Shannon shows that switching circuits can compute logic
+summary: In his master's thesis at MIT, 21-year-old Claude Shannon proves that circuits of relays
+  and switches can implement any expression of Boole's algebra, and that the algebra can be used to
+  design and simplify such circuits. The thesis turns circuit design from craft into mathematics and
+  is the foundation of all digital hardware.
+domains:
+  - hardware
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits
+    title: "Wikipedia: A Symbolic Analysis of Relay and Switching Circuits"
+  - url: https://dspace.mit.edu/handle/1721.1/11173
+    title: "MIT DSpace: A symbolic analysis of relay and switching circuits"
+related:
+  - 1854-boole-laws-of-thought
+  - 1948-shannon-information-theory
+proposed_by:
+  kind: agent
+  agent: Claude

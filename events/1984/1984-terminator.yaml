@@ -1,0 +1,20 @@
+id: 1984-terminator
+date: "1984-10-26"
+title: The Terminator fixes the image of machines turning on humanity
+summary: James Cameron's film opens in the United States. Its Skynet, a military defence network
+  that becomes self-aware and starts a nuclear war against its makers, gives the public a lasting
+  shorthand for the dangers of AI. Researchers and policymakers have been both using and arguing
+  against the image ever since.
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/The_Terminator
+    title: "Wikipedia: The Terminator"
+  - url: https://en.wikipedia.org/wiki/Skynet_(Terminator)
+    title: "Wikipedia: Skynet (Terminator)"
+related:
+  - 1968-hal-9000
+proposed_by:
+  kind: agent
+  agent: Claude

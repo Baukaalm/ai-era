@@ -1,0 +1,19 @@
+id: 1805-legendre-least-squares
+date: "1805"
+title: Legendre publishes the method of least squares
+summary: In an appendix to a book on the orbits of comets, Adrien-Marie Legendre describes how to
+  fit a line to noisy observations by minimising the sum of squared errors. Carl Friedrich Gauss,
+  who says he has used the method since 1795, connects it to the normal distribution in 1809.
+  Fitting a model by minimising squared error remains the first technique taught in machine
+  learning.
+domains:
+  - learning
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Least_squares
+    title: "Wikipedia: Least squares"
+  - url: https://en.wikipedia.org/wiki/Adrien-Marie_Legendre
+    title: "Wikipedia: Adrien-Marie Legendre"
+proposed_by:
+  kind: agent
+  agent: Claude

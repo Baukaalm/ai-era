@@ -1,0 +1,21 @@
+id: 1976-mycin
+date: "1976"
+title: MYCIN matches specialists in choosing antibiotics
+summary: Edward Shortliffe publishes the full account of MYCIN, a Stanford program of some 600 rules
+  that diagnoses blood infections and recommends drugs and doses, stating how certain it is and
+  explaining its reasoning. In a later blind evaluation its advice is rated above that of infectious
+  disease experts. It is never used on patients, partly for want of answers on liability, but it
+  defines the expert system.
+domains:
+  - science-medicine
+sources:
+  - url: https://en.wikipedia.org/wiki/Mycin
+    title: "Wikipedia: Mycin"
+  - url: https://doi.org/10.1001/jama.1979.03300120033020
+    title: "Antimicrobial Selection by a Computer: A Blinded Evaluation by Infectious Diseases Experts
+      (JAMA, 1979)"
+related:
+  - 1965-dendral
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,18 @@
+id: 1939-elektro
+date: "1939"
+title: Elektro the robot greets visitors at the New York World's Fair
+summary: Westinghouse shows a seven-foot aluminium humanoid that walks on command, speaks about 700
+  words from records, counts on its fingers and smokes cigarettes. Its tricks are relays and
+  photocells, not intelligence, but millions of visitors see for the first time a machine built to
+  look and behave like a person.
+domains:
+  - robotics
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Elektro
+    title: "Wikipedia: Elektro"
+  - url: https://en.wikipedia.org/wiki/1939_New_York_World's_Fair
+    title: "Wikipedia: 1939 New York World's Fair"
+proposed_by:
+  kind: agent
+  agent: Claude

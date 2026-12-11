@@ -1,0 +1,21 @@
+id: 1965-moores-law
+date: "1965-04-19"
+title: Moore predicts the doubling of components on a chip
+summary: Gordon Moore, then at Fairchild Semiconductor, observes in Electronics magazine that the
+  number of components on an integrated circuit has doubled every year and forecasts that it will
+  continue. Revised in 1975 to a doubling every two years, 'Moore's law' becomes the industry's
+  roadmap for half a century and the main source of the computing power that machine learning
+  consumes.
+domains:
+  - hardware
+  - economy-work
+sources:
+  - url: https://doi.org/10.1109/JPROC.1998.658762
+    title: Cramming More Components onto Integrated Circuits (reprinted in Proceedings of the IEEE, 1998)
+  - url: https://en.wikipedia.org/wiki/Moore's_law
+    title: "Wikipedia: Moore's law"
+related:
+  - 1958-integrated-circuit
+proposed_by:
+  kind: agent
+  agent: Claude

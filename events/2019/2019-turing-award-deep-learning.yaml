@@ -1,0 +1,18 @@
+id: 2019-turing-award-deep-learning
+date: "2019-03-27"
+title: Bengio, Hinton and LeCun receive the Turing Award
+summary: The Association for Computing Machinery gives its highest honour for 2018 to Yoshua Bengio,
+  Geoffrey Hinton and Yann LeCun for the conceptual and engineering breakthroughs that made deep
+  neural networks a critical component of computing. The award marks the acceptance by mainstream
+  computer science of an approach long regarded as a dead end.
+domains:
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/Turing_Award
+    title: "Wikipedia: Turing Award"
+related:
+  - 1986-backpropagation
+  - 2012-alexnet
+proposed_by:
+  kind: agent
+  agent: Claude

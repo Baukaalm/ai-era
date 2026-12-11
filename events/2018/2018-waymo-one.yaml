@@ -1,0 +1,18 @@
+id: 2018-waymo-one
+date: "2018-12-05"
+title: Waymo starts a commercial robotaxi service
+summary: Waymo, the company that grew out of Google's self-driving project, begins charging fares
+  for rides in the suburbs of Phoenix, at first with a safety driver on board. In 2020 it opens
+  fully driverless rides to the public there, and by 2025 it provides hundreds of thousands of paid
+  rides a week in several US cities.
+domains:
+  - robotics
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Waymo
+    title: "Wikipedia: Waymo"
+related:
+  - 2005-darpa-grand-challenge
+proposed_by:
+  kind: agent
+  agent: Claude

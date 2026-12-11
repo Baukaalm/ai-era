@@ -1,0 +1,18 @@
+id: 1969-perceptrons-book
+date: "1969"
+title: Minsky and Papert's Perceptrons dampens neural network research
+summary: Marvin Minsky and Seymour Papert prove that single-layer perceptrons cannot compute some
+  simple functions, such as exclusive-or, and doubt that multilayer networks can be trained. The
+  book is widely read as a verdict on the whole approach. Funding and interest shift to symbolic AI,
+  and neural networks stay on the margins until the mid-1980s.
+domains:
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/Perceptrons_(book)
+    title: "Wikipedia: Perceptrons (book)"
+related:
+  - 1958-perceptron
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude

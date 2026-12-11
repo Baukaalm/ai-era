@@ -1,0 +1,22 @@
+id: 2022-stable-diffusion
+date: "2022-08-22"
+title: Stable Diffusion is released with open weights
+summary: Stability AI, with researchers from Munich and Heidelberg, publishes an image generator
+  that anyone can download and run on a consumer graphics card. With DALL-E 2 and Midjourney, opened
+  the same year, it makes pictures from text a mass pastime. Because it can be modified freely,
+  tools, styles and misuse multiply, and artists and Getty Images sue over the photographs used to
+  train it.
+domains:
+  - arts-media
+  - vision
+sources:
+  - url: https://arxiv.org/abs/2112.10752
+    title: High-Resolution Image Synthesis with Latent Diffusion Models (arXiv:2112.10752)
+  - url: https://en.wikipedia.org/wiki/Stable_Diffusion
+    title: "Wikipedia: Stable Diffusion"
+related:
+  - 2015-diffusion-models
+  - 2021-clip-dall-e
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2017-alphago-zero
+date: "2017-10-18"
+title: AlphaGo Zero masters Go without human games
+summary: DeepMind describes a version of AlphaGo that starts from random play, knowing only the
+  rules, and learns solely by playing itself. After three days it beats the version that defeated
+  Lee Sedol by 100 games to 0. A generalisation, AlphaZero, reaches superhuman strength in chess and
+  shogi within hours by the same method.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1038/nature24270
+    title: Mastering the game of Go without human knowledge (Nature, 2017)
+  - url: https://en.wikipedia.org/wiki/AlphaGo_Zero
+    title: "Wikipedia: AlphaGo Zero"
+related:
+  - 2016-alphago-lee-sedol
+  - 1992-td-gammon
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2014-superintelligence-book
+date: "2014-07-03"
+title: Bostrom's Superintelligence brings AI risk into public debate
+summary: The Oxford philosopher Nick Bostrom argues that a machine much smarter than humans would be
+  hard to control, and that giving it goals compatible with human survival is an unsolved problem
+  worth solving in advance. The book becomes a bestseller, is endorsed by prominent scientists and
+  businesspeople, and helps turn AI safety into a funded research field.
+domains:
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies
+    title: "Wikipedia: Superintelligence: Paths, Dangers, Strategies"
+  - url: https://en.wikipedia.org/wiki/Existential_risk_from_artificial_intelligence
+    title: "Wikipedia: Existential risk from artificial intelligence"
+related:
+  - 1965-good-intelligence-explosion
+  - 1993-vinge-singularity
+proposed_by:
+  kind: agent
+  agent: Claude

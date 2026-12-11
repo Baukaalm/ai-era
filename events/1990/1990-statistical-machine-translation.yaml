@@ -1,0 +1,20 @@
+id: 1990-statistical-machine-translation
+date: "1990"
+title: IBM researchers translate by statistics instead of rules
+summary: Peter Brown and colleagues at IBM describe a system that learns to translate French into
+  English from the aligned proceedings of the Canadian parliament, with no linguistic rules at all,
+  only probabilities of words and their alignments. The approach, at first resisted by linguists,
+  takes over machine translation and brings the data-driven method to all of language processing.
+domains:
+  - language
+sources:
+  - url: https://aclanthology.org/J90-2002/
+    title: A Statistical Approach to Machine Translation (Computational Linguistics, 1990)
+  - url: https://en.wikipedia.org/wiki/Statistical_machine_translation
+    title: "Wikipedia: Statistical machine translation"
+related:
+  - 1966-alpac-report
+  - 1957-syntactic-structures
+proposed_by:
+  kind: agent
+  agent: Claude

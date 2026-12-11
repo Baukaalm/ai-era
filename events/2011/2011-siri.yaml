@@ -1,0 +1,18 @@
+id: 2011-siri
+date: "2011-10-04"
+title: Apple builds the voice assistant Siri into the iPhone
+summary: Apple announces the iPhone 4S with Siri, an assistant that takes spoken requests to set
+  reminders, send messages or look things up. It grew out of a US defence research project at SRI
+  International. Speaking to a device becomes ordinary; Google, Amazon and Microsoft follow with
+  assistants of their own within three years.
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Siri
+    title: "Wikipedia: Siri"
+  - url: https://en.wikipedia.org/wiki/CALO
+    title: "Wikipedia: CALO"
+proposed_by:
+  kind: agent
+  agent: Claude

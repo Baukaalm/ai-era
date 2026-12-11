@@ -1,0 +1,20 @@
+id: 2023-bletchley-declaration
+date: "2023-11-01"
+title: Twenty-eight countries and the EU sign the Bletchley Declaration on AI safety
+summary: At Bletchley Park, where Turing worked during the war, the United Kingdom hosts the first
+  global summit on AI safety. Twenty-eight countries, among them the United States and China, and
+  the European Union agree that the most advanced AI poses potentially catastrophic risks that call
+  for international cooperation. Britain and the US announce AI safety institutes; later summits
+  follow in Seoul and Paris.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023
+    title: "GOV.UK: The Bletchley Declaration"
+  - url: https://en.wikipedia.org/wiki/AI_Safety_Summit
+    title: "Wikipedia: AI Safety Summit"
+related:
+  - 2023-pause-letter
+proposed_by:
+  kind: agent
+  agent: Claude

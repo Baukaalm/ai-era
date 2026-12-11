@@ -1,0 +1,19 @@
+id: 2015-openai-founded
+date: "2015-12-11"
+title: OpenAI is founded as a non-profit research laboratory
+summary: Sam Altman, Elon Musk, Greg Brockman, Ilya Sutskever and others announce a laboratory with
+  a billion dollars in pledges and the stated aim of advancing AI for the benefit of humanity, free
+  of the need for financial return. In 2019 it adds a capped-profit company and takes a
+  billion-dollar investment from Microsoft; its turn to products sets off the commercial race of the
+  2020s.
+domains:
+  - economy-work
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/OpenAI
+    title: "Wikipedia: OpenAI"
+related:
+  - 2022-chatgpt
+proposed_by:
+  kind: agent
+  agent: Claude

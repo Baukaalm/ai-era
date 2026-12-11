@@ -1,0 +1,20 @@
+id: 2023-pause-letter
+date: "2023-03-22"
+title: An open letter calls for a six-month pause on giant AI experiments
+summary: The Future of Life Institute publishes a letter asking all laboratories to pause the
+  training of systems more powerful than GPT-4 for at least six months. It gathers more than 30,000
+  signatures, among them Yoshua Bengio, Stuart Russell and Elon Musk. No pause follows, but the
+  letter and a one-sentence statement on extinction risk in May put the question before governments.
+domains:
+  - policy-safety
+sources:
+  - url: https://futureoflife.org/open-letter/pause-giant-ai-experiments/
+    title: "Future of Life Institute: Pause Giant AI Experiments: An Open Letter"
+  - url: https://en.wikipedia.org/wiki/Pause_Giant_AI_Experiments:_An_Open_Letter
+    title: "Wikipedia: Pause Giant AI Experiments: An Open Letter"
+related:
+  - 2023-gpt-4
+  - 2015-fli-open-letter
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2023-gpt-4
+date: "2023-03-14"
+title: GPT-4 is released
+summary: OpenAI's new model accepts images as well as text and scores around the top tenth of human
+  test takers on a simulated bar exam, where its predecessor was near the bottom tenth. Anthropic's
+  Claude and Google's Bard appear within the same weeks. The models are quickly built into office
+  software, search engines and programming tools.
+domains:
+  - language
+sources:
+  - url: https://arxiv.org/abs/2303.08774
+    title: GPT-4 Technical Report (arXiv:2303.08774)
+  - url: https://en.wikipedia.org/wiki/GPT-4
+    title: "Wikipedia: GPT-4"
+related:
+  - 2022-chatgpt
+  - 2020-gpt-3
+proposed_by:
+  kind: agent
+  agent: Claude

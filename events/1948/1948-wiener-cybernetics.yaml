@@ -1,0 +1,18 @@
+id: 1948-wiener-cybernetics
+date: "1948"
+title: Wiener's Cybernetics unites control and communication in animals and machines
+summary: Norbert Wiener's book argues that feedback, the use of a system's output to correct its
+  behaviour, explains purposeful action in both living beings and machines. It names a new science
+  and inspires a generation of work on self-regulating machines, neural models and automation.
+  Wiener also warns early that automatic factories will devalue human labour.
+domains:
+  - foundations
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine
+    title: "Wikipedia: Cybernetics: Or Control and Communication in the Animal and the Machine"
+  - url: https://en.wikipedia.org/wiki/Norbert_Wiener
+    title: "Wikipedia: Norbert Wiener"
+proposed_by:
+  kind: agent
+  agent: Claude

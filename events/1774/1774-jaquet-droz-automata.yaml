@@ -1,0 +1,18 @@
+id: 1774-jaquet-droz-automata
+date: "1774"
+title: The Jaquet-Droz automata write, draw and play music
+summary: Pierre Jaquet-Droz, his son Henri-Louis and Jean-Frédéric Leschot show three clockwork
+  dolls in La Chaux-de-Fonds. The Writer, made of about 6,000 parts, can be set to write any text of
+  up to 40 characters by rearranging a wheel of cams, which makes it a programmable machine. All
+  three still work and are on display in Neuchâtel.
+domains:
+  - robotics
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Jaquet-Droz_automata
+    title: "Wikipedia: Jaquet-Droz automata"
+  - url: https://en.wikipedia.org/wiki/Pierre_Jaquet-Droz
+    title: "Wikipedia: Pierre Jaquet-Droz"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2020-halicin
+date: "2020-02-20"
+title: A neural network finds a new antibiotic
+summary: Researchers at MIT led by James Collins and Regina Barzilay train a network on 2,500
+  molecules to predict antibacterial activity, then screen thousands of existing compounds. It
+  singles out a molecule, renamed halicin after HAL 9000, that kills many drug-resistant bacteria in
+  mice and works unlike existing antibiotics. The study is a proof of concept for drug discovery by
+  machine learning.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1016/j.cell.2020.01.021
+    title: A Deep Learning Approach to Antibiotic Discovery (Cell, 2020)
+  - url: https://en.wikipedia.org/wiki/Halicin
+    title: "Wikipedia: Halicin"
+related:
+  - 1968-hal-9000
+proposed_by:
+  kind: agent
+  agent: Claude

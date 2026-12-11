@@ -1,0 +1,20 @@
+id: 2024-alphafold-3
+date: "2024-05-08"
+title: AlphaFold 3 predicts how the molecules of life interact
+summary: Google DeepMind and Isomorphic Labs describe a model that predicts the joint structure of
+  proteins with DNA, RNA, small molecules and ions, the interactions on which most drugs act. It
+  uses a diffusion process like that of image generators. The code is withheld at first, which draws
+  protests from scientists, and is released for academic use in November.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41586-024-07487-w
+    title: Accurate structure prediction of biomolecular interactions with AlphaFold 3 (Nature, 2024)
+  - url: https://en.wikipedia.org/wiki/AlphaFold
+    title: "Wikipedia: AlphaFold"
+related:
+  - 2021-alphafold-database
+  - 2015-diffusion-models
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,17 @@
+id: 1713-bernoulli-ars-conjectandi
+date: "1713"
+title: Bernoulli's Ars Conjectandi proves the law of large numbers
+summary: Eight years after Jacob Bernoulli's death, his book on the art of conjecturing appears in
+  Basel. It contains the first proof that the frequency of an outcome in repeated trials converges
+  on its probability. The result gives a mathematical reason to trust conclusions drawn from data,
+  the assumption underneath all statistical learning.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Ars_Conjectandi
+    title: "Wikipedia: Ars Conjectandi"
+  - url: https://en.wikipedia.org/wiki/Law_of_large_numbers
+    title: "Wikipedia: Law of large numbers"
+proposed_by:
+  kind: agent
+  agent: Claude

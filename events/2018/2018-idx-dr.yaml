@@ -1,0 +1,21 @@
+id: 2018-idx-dr
+date: "2018-04-11"
+title: US regulators authorise the first AI that diagnoses without a doctor
+summary: The Food and Drug Administration permits the marketing of IDx-DR, software that examines
+  photographs of the retina for diabetic retinopathy and gives a result without a specialist
+  reviewing the images. It is the first autonomous diagnostic AI authorised in the United States. By
+  the mid-2020s the agency has cleared about a thousand AI-enabled medical devices, most of them in
+  radiology.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41746-018-0040-6
+    title: Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic
+      retinopathy in primary care offices (npj Digital Medicine, 2018)
+  - url: https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare
+    title: "Wikipedia: Artificial intelligence in healthcare"
+related:
+  - 2017-dermatologist-level-classification
+proposed_by:
+  kind: agent
+  agent: Claude

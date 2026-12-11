@@ -1,0 +1,18 @@
+id: 2016-machine-bias
+date: "2016-05-23"
+title: ProPublica reports racial bias in a criminal risk score
+summary: Journalists analysing 7,000 cases in Florida report that COMPAS, a program used by US
+  courts to predict reoffending, wrongly labels Black defendants as high risk almost twice as often
+  as white defendants. The vendor disputes the measure; researchers then prove that several
+  reasonable definitions of fairness cannot all hold at once. Algorithmic fairness becomes a
+  research field and a matter of law.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing
+    title: "ProPublica: Machine Bias"
+  - url: https://en.wikipedia.org/wiki/COMPAS_(software)
+    title: "Wikipedia: COMPAS (software)"
+proposed_by:
+  kind: agent
+  agent: Claude

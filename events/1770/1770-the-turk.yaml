@@ -1,0 +1,18 @@
+id: 1770-the-turk
+date: "1770"
+title: The Turk, a chess automaton, begins to tour Europe
+summary: Wolfgang von Kempelen presents at the Habsburg court a cabinet with a turbaned figure that
+  plays strong chess. For 84 years it defeats opponents, among them Napoleon and Benjamin Franklin,
+  while a hidden human master moves the pieces from inside. The hoax fixes chess in the public mind
+  as the test of a thinking machine, and its name later goes to crowd work hidden behind software.
+domains:
+  - arts-media
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/Mechanical_Turk
+    title: "Wikipedia: Mechanical Turk"
+  - url: https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen
+    title: "Wikipedia: Wolfgang von Kempelen"
+proposed_by:
+  kind: agent
+  agent: Claude

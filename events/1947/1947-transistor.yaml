@@ -1,0 +1,17 @@
+id: 1947-transistor
+date: "1947-12-23"
+title: Bell Labs demonstrates the transistor
+summary: John Bardeen and Walter Brattain, working in William Shockley's group, show their managers
+  a germanium device that amplifies a signal with no vacuum tube. The transistor is smaller, cooler
+  and more reliable than tubes, and can be shrunk almost without limit. The three share the 1956
+  Nobel Prize in Physics; every later computer is built from transistors.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/History_of_the_transistor
+    title: "Wikipedia: History of the transistor"
+  - url: https://www.nobelprize.org/prizes/physics/1956/summary/
+    title: The Nobel Prize in Physics 1956
+proposed_by:
+  kind: agent
+  agent: Claude

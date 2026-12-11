@@ -1,0 +1,17 @@
+id: 1995-support-vector-machines
+date: "1995-09"
+title: Cortes and Vapnik introduce support vector networks
+summary: Corinna Cortes and Vladimir Vapnik at Bell Labs present a classifier that separates classes
+  by the widest possible margin and tolerates mislabelled examples. Combined with the 'kernel
+  trick', support vector machines become the dominant method of machine learning for fifteen years,
+  favoured over neural networks for their solid theory and reliable training.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1007/BF00994018
+    title: Support-vector networks (Machine Learning, 1995)
+  - url: https://en.wikipedia.org/wiki/Support_vector_machine
+    title: "Wikipedia: Support vector machine"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,19 @@
+id: 1970-shrdlu
+date: "1970"
+title: SHRDLU understands English in a world of blocks
+summary: "Terry Winograd's program at MIT holds a typed conversation about a simulated table of
+  coloured blocks: it follows commands, answers questions about what it did and why, and resolves
+  references such as 'it' from context. The demonstration is dazzling but does not extend beyond its
+  tiny world, a lesson that shapes the next two decades of language research."
+domains:
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/SHRDLU
+    title: "Wikipedia: SHRDLU"
+  - url: https://en.wikipedia.org/wiki/Terry_Winograd
+    title: "Wikipedia: Terry Winograd"
+related:
+  - 1966-eliza
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,19 @@
+id: 2015-diffusion-models
+date: "2015-03"
+title: Diffusion models are proposed for generating data
+summary: Jascha Sohl-Dickstein and colleagues at Stanford, borrowing from thermodynamics, train a
+  network to reverse a process that gradually turns data into noise; running it from pure noise then
+  produces new samples. The idea draws little notice until 2020, when Jonathan Ho, Ajay Jain and
+  Pieter Abbeel show it can produce images of high quality. It then becomes the basis of image and
+  video generators.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://arxiv.org/abs/1503.03585
+    title: Deep Unsupervised Learning using Nonequilibrium Thermodynamics (arXiv:1503.03585)
+  - url: https://arxiv.org/abs/2006.11239
+    title: Denoising Diffusion Probabilistic Models (arXiv:2006.11239)
+proposed_by:
+  kind: agent
+  agent: Claude

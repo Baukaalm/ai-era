@@ -1,0 +1,21 @@
+id: 2018-gpt-1
+date: "2018-06-11"
+title: OpenAI's GPT shows the value of generative pre-training
+summary: Alec Radford and colleagues train a transformer to predict the next word across 7,000
+  unpublished books, then adapt it with little extra training to tasks such as answering questions
+  and judging whether one sentence follows from another. It beats specialised systems on 9 of 12
+  benchmarks. The recipe of pre-training once and adapting many times, scaled up, leads to GPT-2,
+  GPT-3 and ChatGPT.
+domains:
+  - language
+sources:
+  - url: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+    title: Improving Language Understanding by Generative Pre-Training (2018)
+  - url: https://en.wikipedia.org/wiki/GPT-1
+    title: "Wikipedia: GPT-1"
+related:
+  - 2017-transformer
+  - 2022-chatgpt
+proposed_by:
+  kind: agent
+  agent: Claude

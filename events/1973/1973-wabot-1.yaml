@@ -1,0 +1,15 @@
+id: 1973-wabot-1
+date: "1973"
+title: Waseda University completes WABOT-1, a full-scale humanoid robot
+summary: Ichiro Kato's laboratory in Tokyo builds a robot with two legs, two gripping hands, cameras
+  for eyes and a speech system. It walks slowly, grasps and carries objects, measures distances by
+  sight and holds a simple conversation in Japanese. WABOT-1 starts the Japanese line of humanoid
+  research that leads to Honda's ASIMO.
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/Humanoid_robot
+    title: "Wikipedia: Humanoid robot"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 2021-alphafold-database
+date: "2021-07-15"
+title: AlphaFold's method and predicted structures are made public
+summary: "DeepMind publishes the AlphaFold 2 paper and code, and with the European Bioinformatics
+  Institute opens a free database of predicted protein structures: first 350,000, including nearly
+  every human protein, and a year later over 200 million. More than two million researchers use it,
+  for work from malaria vaccines to plastic-eating enzymes."
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1038/s41586-021-03819-2
+    title: Highly accurate protein structure prediction with AlphaFold (Nature, 2021)
+  - url: https://alphafold.ebi.ac.uk/
+    title: AlphaFold Protein Structure Database
+related:
+  - 2020-alphafold-casp14
+  - 2024-nobel-prizes-ai
+proposed_by:
+  kind: agent
+  agent: Claude

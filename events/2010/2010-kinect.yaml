@@ -1,0 +1,20 @@
+id: 2010-kinect
+date: "2010-11-04"
+title: Kinect puts body tracking in the living room
+summary: Microsoft's depth camera for the Xbox 360 recognises the poses of players' bodies using a
+  random forest trained on a million synthetic images, with no controller in hand. It sells eight
+  million units in sixty days. Cheap depth sensing spreads at once to robotics laboratories, where
+  the Kinect becomes a standard sensor.
+domains:
+  - vision
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Kinect
+    title: "Wikipedia: Kinect"
+  - url: https://doi.org/10.1109/CVPR.2011.5995316
+    title: Real-time human pose recognition in parts from single depth images (CVPR, 2011)
+related:
+  - 2001-random-forests
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,21 @@
+id: 2024-alphaproof-imo
+date: "2024-07-25"
+title: AI reaches silver-medal standard at the Mathematical Olympiad
+summary: Google DeepMind's AlphaProof and AlphaGeometry 2 solve four of the six problems of the 2024
+  International Mathematical Olympiad, one point short of a gold medal. AlphaProof writes its proofs
+  in the formal language Lean, so they are checked by machine. A year later, systems from Google
+  DeepMind and OpenAI reach gold-medal scores working in plain language.
+domains:
+  - foundations
+  - science-medicine
+sources:
+  - url: https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/
+    title: "Google DeepMind: AI achieves silver-medal standard solving International Mathematical
+      Olympiad problems"
+  - url: https://en.wikipedia.org/wiki/AlphaGeometry
+    title: "Wikipedia: AlphaGeometry"
+related:
+  - 1956-logic-theorist
+proposed_by:
+  kind: agent
+  agent: Claude

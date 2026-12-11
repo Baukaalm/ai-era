@@ -1,0 +1,18 @@
+id: 1982-fifth-generation
+date: "1982"
+title: Japan launches the Fifth Generation Computer Systems project
+summary: Japan's Ministry of International Trade and Industry begins a ten-year national programme
+  to build massively parallel computers that reason in logic and converse in natural language. Fear
+  of falling behind prompts the United States, Britain and Europe to start programmes of their own.
+  The project trains a generation of researchers but its machines find no market.
+domains:
+  - policy-safety
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems
+    title: "Wikipedia: Fifth Generation Computer Systems"
+related:
+  - 1972-prolog
+proposed_by:
+  kind: agent
+  agent: Claude

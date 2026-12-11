@@ -1,0 +1,17 @@
+id: 2023-graphcast
+date: "2023-11-14"
+title: GraphCast forecasts weather better than the leading physical model
+summary: Google DeepMind's network, trained on forty years of weather records, produces a ten-day
+  global forecast in under a minute on one machine and beats the European Centre's best
+  physics-based system on 90 percent of the measures tested. The European Centre begins running
+  machine-learned forecasts alongside its traditional ones.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1126/science.adi2336
+    title: Learning skillful medium-range global weather forecasting (Science, 2023)
+  - url: https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/
+    title: "Google DeepMind: GraphCast: AI model for faster and more accurate global weather forecasting"
+proposed_by:
+  kind: agent
+  agent: Claude

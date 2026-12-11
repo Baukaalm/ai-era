@@ -1,0 +1,21 @@
+id: 2012-deep-speech-recognition
+date: "2012-11"
+title: Deep networks take over speech recognition
+summary: Researchers from the University of Toronto, Microsoft, Google and IBM jointly report that
+  deep neural networks beat the Gaussian mixture models that had dominated speech recognition for
+  thirty years, cutting errors by up to a quarter. Within a year the method runs in Android phones
+  and other products. It is deep learning's first large commercial success.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://doi.org/10.1109/MSP.2012.2205597
+    title: Deep Neural Networks for Acoustic Modeling in Speech Recognition (IEEE Signal Processing
+      Magazine, 2012)
+  - url: https://en.wikipedia.org/wiki/Speech_recognition
+    title: "Wikipedia: Speech recognition"
+related:
+  - 2006-deep-belief-nets
+proposed_by:
+  kind: agent
+  agent: Claude

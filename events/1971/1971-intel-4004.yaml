@@ -1,0 +1,20 @@
+id: 1971-intel-4004
+date: "1971-11-15"
+title: Intel announces the 4004, the first commercial microprocessor
+summary: Designed by Federico Faggin, Ted Hoff and Stanley Mazor with Masatoshi Shima of the
+  calculator maker Busicom, the 4004 puts a complete central processing unit of 2,300 transistors on
+  one chip. Computing becomes a cheap component that can be built into any product, and the
+  microprocessor starts the personal computer era.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Intel_4004
+    title: "Wikipedia: Intel 4004"
+  - url: https://en.wikipedia.org/wiki/Microprocessor
+    title: "Wikipedia: Microprocessor"
+related:
+  - 1958-integrated-circuit
+  - 1965-moores-law
+proposed_by:
+  kind: agent
+  agent: Claude

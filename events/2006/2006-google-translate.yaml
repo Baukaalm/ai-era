@@ -1,0 +1,19 @@
+id: 2006-google-translate
+date: "2006-04"
+title: Google Translate launches on statistical translation
+summary: Google opens a free translation service built on statistical models trained on United
+  Nations and European Parliament documents, beginning with Arabic. It grows to more than a hundred
+  languages and hundreds of millions of users, making machine translation an everyday tool, and
+  switches to neural networks in 2016.
+domains:
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Google_Translate
+    title: "Wikipedia: Google Translate"
+  - url: https://research.google/blog/statistical-machine-translation-live/
+    title: "Google Research: Statistical machine translation live"
+related:
+  - 1990-statistical-machine-translation
+proposed_by:
+  kind: agent
+  agent: Claude

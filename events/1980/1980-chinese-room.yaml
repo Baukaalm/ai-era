@@ -1,0 +1,19 @@
+id: 1980-chinese-room
+date: "1980"
+title: Searle's Chinese room argues that running a program is not understanding
+summary: "The philosopher John Searle imagines himself in a room, following rules to answer Chinese
+  questions without knowing a word of Chinese. A computer, he argues, is in the same position: it
+  manipulates symbols but understands nothing. The paper draws dozens of replies and remains the
+  best-known argument in the dispute over whether a machine can have a mind."
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1017/S0140525X00005756
+    title: Minds, brains, and programs (Behavioral and Brain Sciences, 1980)
+  - url: https://en.wikipedia.org/wiki/Chinese_room
+    title: "Wikipedia: Chinese room"
+related:
+  - 1950-turing-test
+proposed_by:
+  kind: agent
+  agent: Claude

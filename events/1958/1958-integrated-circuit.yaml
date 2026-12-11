@@ -1,0 +1,19 @@
+id: 1958-integrated-circuit
+date: "1958-09-12"
+title: Kilby demonstrates the integrated circuit
+summary: At Texas Instruments, Jack Kilby shows a working circuit whose components are all made from
+  one piece of germanium. Months later Robert Noyce at Fairchild devises a silicon version with flat
+  interconnections that can be mass-produced. Putting many transistors on one chip starts the
+  exponential growth in computing power on which later AI depends.
+domains:
+  - hardware
+sources:
+  - url: https://en.wikipedia.org/wiki/Integrated_circuit
+    title: "Wikipedia: Integrated circuit"
+  - url: https://www.nobelprize.org/prizes/physics/2000/kilby/facts/
+    title: "The Nobel Prize in Physics 2000: Jack S. Kilby"
+related:
+  - 1947-transistor
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 1993-vinge-singularity
+date: "1993-03"
+title: Vinge predicts a technological singularity
+summary: At a NASA symposium the mathematician and novelist Vernor Vinge argues that within thirty
+  years humans will have the means to create superhuman intelligence, and that shortly after the
+  human era will end. His essay gives the idea of an intelligence explosion its popular name and
+  makes it a subject of serious, if divided, discussion.
+domains:
+  - policy-safety
+sources:
+  - url: https://ntrs.nasa.gov/citations/19940022856
+    title: "NASA Technical Reports Server: The coming technological singularity: How to survive in the
+      post-human era"
+  - url: https://en.wikipedia.org/wiki/Technological_singularity
+    title: "Wikipedia: Technological singularity"
+related:
+  - 1965-good-intelligence-explosion
+proposed_by:
+  kind: agent
+  agent: Claude

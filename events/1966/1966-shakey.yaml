@@ -1,0 +1,18 @@
+id: 1966-shakey
+date: "1966"
+title: Work begins on Shakey, the first robot to reason about its actions
+summary: At the Stanford Research Institute, a wheeled robot with a camera and bump sensors is given
+  goals in simple English, plans a sequence of actions and carries it out in a set of rooms with
+  blocks. The project, which runs until 1972, produces the A* search algorithm, the STRIPS planner
+  and the Hough transform for vision, all still in use.
+domains:
+  - robotics
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Shakey_the_robot
+    title: "Wikipedia: Shakey the robot"
+  - url: https://en.wikipedia.org/wiki/A*_search_algorithm
+    title: "Wikipedia: A* search algorithm"
+proposed_by:
+  kind: agent
+  agent: Claude

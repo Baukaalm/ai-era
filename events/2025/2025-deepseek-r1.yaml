@@ -1,0 +1,23 @@
+id: 2025-deepseek-r1
+date: "2025-01-20"
+title: DeepSeek releases R1, an open reasoning model from China
+summary: The Hangzhou start-up DeepSeek publishes the weights of a model that reasons step by step
+  and performs close to the best American systems, saying it was trained at a fraction of their
+  cost. Its app tops download charts, and on 27 January Nvidia loses nearly 600 billion dollars of
+  market value in a day, the largest such fall on record. The release shakes the assumption that the
+  frontier belongs to whoever has the most chips.
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://arxiv.org/abs/2501.12948
+    title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning
+      (arXiv:2501.12948)"
+  - url: https://en.wikipedia.org/wiki/DeepSeek
+    title: "Wikipedia: DeepSeek"
+related:
+  - 2022-us-chip-export-controls
+  - 2023-nvidia-trillion
+proposed_by:
+  kind: agent
+  agent: Claude

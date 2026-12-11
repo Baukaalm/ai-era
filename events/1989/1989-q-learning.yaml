@@ -1,0 +1,20 @@
+id: 1989-q-learning
+date: "1989"
+title: Watkins introduces Q-learning
+summary: In his Cambridge doctoral thesis 'Learning from Delayed Rewards', Chris Watkins describes
+  how an agent can learn the long-term value of each action in each situation purely by trial and
+  error, without a model of its environment. Q-learning becomes the standard algorithm of
+  reinforcement learning and, joined to deep networks in 2013, learns to play video games from the
+  screen.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1007/BF00992698
+    title: Q-learning (Machine Learning, 1992)
+  - url: https://en.wikipedia.org/wiki/Q-learning
+    title: "Wikipedia: Q-learning"
+related:
+  - 1959-samuel-checkers
+proposed_by:
+  kind: agent
+  agent: Claude

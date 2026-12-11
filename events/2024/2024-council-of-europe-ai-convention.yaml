@@ -1,0 +1,17 @@
+id: 2024-council-of-europe-ai-convention
+date: "2024-09-05"
+title: The first binding international treaty on AI opens for signature
+summary: The Council of Europe's Framework Convention on Artificial Intelligence and Human Rights,
+  Democracy and the Rule of Law is signed in Vilnius by the European Union, the United Kingdom, the
+  United States and others. Parties must ensure that AI systems respect human rights throughout
+  their life cycle and give people a way to contest decisions made with them.
+domains:
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Framework_Convention_on_Artificial_Intelligence
+    title: "Wikipedia: Framework Convention on Artificial Intelligence"
+related:
+  - 2024-eu-ai-act
+proposed_by:
+  kind: agent
+  agent: Claude

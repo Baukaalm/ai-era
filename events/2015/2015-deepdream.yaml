@@ -1,0 +1,18 @@
+id: 2015-deepdream
+date: "2015-06"
+title: DeepDream turns a vision network into a picture generator
+summary: Google engineers led by Alexander Mordvintsev publish images made by running an image
+  classifier in reverse, amplifying whatever it faintly detects until clouds fill with dogs' faces
+  and pagodas. The hallucinatory pictures spread across the internet, give the public a first look
+  inside a neural network and start a wave of art made with them.
+domains:
+  - arts-media
+  - vision
+sources:
+  - url: https://en.wikipedia.org/wiki/DeepDream
+    title: "Wikipedia: DeepDream"
+  - url: https://research.google/blog/inceptionism-going-deeper-into-neural-networks/
+    title: "Google Research: Inceptionism: Going Deeper into Neural Networks"
+proposed_by:
+  kind: agent
+  agent: Claude

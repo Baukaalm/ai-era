@@ -1,0 +1,18 @@
+id: 1863-darwin-among-the-machines
+date: "1863-06-13"
+title: Samuel Butler's 'Darwin among the Machines' warns that machines may outgrow humans
+summary: In a letter to a New Zealand newspaper, the writer Samuel Butler applies Darwin's new
+  theory to technology. Machines, he argues, are evolving faster than any animal, and people are
+  becoming their servants. He later builds the idea into the novel Erewhon. It is among the first
+  statements of the fear that machines could one day supplant their makers.
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Darwin_among_the_Machines
+    title: "Wikipedia: Darwin among the Machines"
+  - url: https://en.wikipedia.org/wiki/Erewhon
+    title: "Wikipedia: Erewhon"
+proposed_by:
+  kind: agent
+  agent: Claude

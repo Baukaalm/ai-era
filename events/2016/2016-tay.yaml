@@ -1,0 +1,18 @@
+id: 2016-tay
+date: "2016-03-23"
+title: Microsoft's chatbot Tay is shut down within a day
+summary: Microsoft launches a chatbot on Twitter that learns from the people who talk to it. Users
+  teach it racist and abusive statements, and the company takes it offline after sixteen hours and
+  apologises. Tay becomes the standard cautionary tale about releasing systems that learn from the
+  public without safeguards.
+domains:
+  - policy-safety
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Tay_(chatbot)
+    title: "Wikipedia: Tay (chatbot)"
+related:
+  - 1966-eliza
+proposed_by:
+  kind: agent
+  agent: Claude

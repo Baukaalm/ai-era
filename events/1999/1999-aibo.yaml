@@ -1,0 +1,16 @@
+id: 1999-aibo
+date: "1999-05-11"
+title: Sony introduces AIBO, a robot dog for the home
+summary: Sony announces a four-legged entertainment robot that walks, sees, responds to its name and
+  develops a 'personality' as its owner plays with it. The first 3,000 units offered in Japan sell
+  out online in twenty minutes at 250,000 yen each. AIBO is the first consumer robot bought for
+  companionship, and its owners' attachment becomes a subject of research.
+domains:
+  - robotics
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/AIBO
+    title: "Wikipedia: AIBO"
+proposed_by:
+  kind: agent
+  agent: Claude

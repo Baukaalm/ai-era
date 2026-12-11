@@ -1,0 +1,18 @@
+id: 1811-luddites
+date: "1811-03"
+title: Luddites begin breaking machines in Nottinghamshire
+summary: English textile workers, acting in the name of the mythical Ned Ludd, start to smash the
+  stocking frames and power looms that undercut their wages. The movement spreads across the
+  Midlands and the north; Parliament makes machine breaking a capital crime in 1812 and the army
+  puts the revolt down. 'Luddite' becomes the lasting word for resistance to automation.
+domains:
+  - economy-work
+  - policy-safety
+sources:
+  - url: https://en.wikipedia.org/wiki/Luddite
+    title: "Wikipedia: Luddite"
+  - url: https://en.wikipedia.org/wiki/Destruction_of_Stocking_Frames,_etc._Act_1812
+    title: "Wikipedia: Destruction of Stocking Frames, etc. Act 1812"
+proposed_by:
+  kind: agent
+  agent: Claude

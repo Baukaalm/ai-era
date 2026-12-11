@@ -1,0 +1,21 @@
+id: 2020-gpt-3
+date: "2020-05-28"
+title: GPT-3 learns tasks from a few examples in its prompt
+summary: OpenAI describes a language model with 175 billion parameters, a hundred times more than
+  its predecessor. Given only an instruction or a handful of examples in plain text, it translates,
+  answers questions, writes code and composes essays without retraining. Offered through a paid
+  interface, it makes 'prompting' a way of programming and starts an industry of products built on
+  language models.
+domains:
+  - language
+sources:
+  - url: https://arxiv.org/abs/2005.14165
+    title: Language Models are Few-Shot Learners (arXiv:2005.14165)
+  - url: https://en.wikipedia.org/wiki/GPT-3
+    title: "Wikipedia: GPT-3"
+related:
+  - 2019-gpt-2
+  - 2022-chatgpt
+proposed_by:
+  kind: agent
+  agent: Claude

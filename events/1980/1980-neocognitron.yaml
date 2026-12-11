@@ -1,0 +1,20 @@
+id: 1980-neocognitron
+date: "1980"
+title: Fukushima's neocognitron recognises patterns regardless of position
+summary: "Kunihiko Fukushima of NHK publishes a layered network modelled on the visual cortex:
+  alternating layers detect local features and tolerate small shifts, so that a shape is recognised
+  wherever it appears. The design is the direct ancestor of convolutional neural networks."
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://doi.org/10.1007/BF00344251
+    title: "Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition
+      unaffected by shift in position (Biological Cybernetics, 1980)"
+  - url: https://en.wikipedia.org/wiki/Neocognitron
+    title: "Wikipedia: Neocognitron"
+related:
+  - 1989-lecun-zip-codes
+proposed_by:
+  kind: agent
+  agent: Claude

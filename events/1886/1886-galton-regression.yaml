@@ -1,0 +1,21 @@
+id: 1886-galton-regression
+date: "1886"
+title: Galton describes regression towards the mean
+summary: Studying the heights of parents and their grown children, Francis Galton finds that the
+  children of unusually tall or short parents tend to be closer to the average, and he draws a line
+  through the data to describe the relation. The paper gives regression its name. Two years later he
+  introduces correlation, and Karl Pearson turns both into the mathematics of prediction from data.
+domains:
+  - learning
+  - foundations
+sources:
+  - url: https://doi.org/10.2307/2841583
+    title: Regression Towards Mediocrity in Hereditary Stature (Journal of the Anthropological
+      Institute, 1886)
+  - url: https://en.wikipedia.org/wiki/Regression_toward_the_mean
+    title: "Wikipedia: Regression toward the mean"
+related:
+  - 1805-legendre-least-squares
+proposed_by:
+  kind: agent
+  agent: Claude

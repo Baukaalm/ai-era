@@ -1,0 +1,19 @@
+id: 2017-asilomar-principles
+date: "2017-01"
+title: The Asilomar conference agrees 23 principles for beneficial AI
+summary: More than a hundred researchers, economists, lawyers and philosophers meet in California at
+  the invitation of the Future of Life Institute and endorse 23 principles, from research
+  transparency to avoiding an arms race in lethal autonomous weapons. Thousands sign them. They are
+  an early attempt at shared norms that later government principles draw on.
+domains:
+  - policy-safety
+sources:
+  - url: https://futureoflife.org/open-letter/ai-principles/
+    title: "Future of Life Institute: Asilomar AI Principles"
+  - url: https://en.wikipedia.org/wiki/Asilomar_Conference_on_Beneficial_AI
+    title: "Wikipedia: Asilomar Conference on Beneficial AI"
+related:
+  - 2015-fli-open-letter
+proposed_by:
+  kind: agent
+  agent: Claude

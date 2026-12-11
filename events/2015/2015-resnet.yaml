@@ -1,0 +1,22 @@
+id: 2015-resnet
+date: "2015-12-10"
+title: Residual networks make very deep networks trainable
+summary: Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research add shortcut
+  connections that let each layer learn only a correction to its input. Networks of 152 layers
+  become trainable and win the 2015 ImageNet contest with an error of 3.57 percent, below the
+  estimated human rate. Skip connections become a part of nearly every later architecture, including
+  transformers.
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1512.03385
+    title: Deep Residual Learning for Image Recognition (arXiv:1512.03385)
+  - url: https://en.wikipedia.org/wiki/Residual_neural_network
+    title: "Wikipedia: Residual neural network"
+related:
+  - 2012-alexnet
+  - 2009-imagenet
+proposed_by:
+  kind: agent
+  agent: Claude

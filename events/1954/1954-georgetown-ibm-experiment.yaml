@@ -1,0 +1,17 @@
+id: 1954-georgetown-ibm-experiment
+date: "1954-01-07"
+title: The Georgetown-IBM experiment translates Russian by computer
+summary: In New York, an IBM 701 translates more than sixty Russian sentences into English using a
+  vocabulary of 250 words and six grammar rules. The organisers predict that machine translation
+  will be solved in three to five years. The demonstration unlocks a decade of government funding
+  and sets up the disappointment that follows.
+domains:
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment
+    title: "Wikipedia: Georgetown–IBM experiment"
+  - url: https://en.wikipedia.org/wiki/History_of_machine_translation
+    title: "Wikipedia: History of machine translation"
+proposed_by:
+  kind: agent
+  agent: Claude

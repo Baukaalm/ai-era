@@ -1,0 +1,19 @@
+id: 1965-good-intelligence-explosion
+date: "1965"
+title: I. J. Good describes an 'intelligence explosion'
+summary: The statistician Irving John Good, a wartime colleague of Turing, argues that a machine
+  surpassing humans in every intellectual activity could design still better machines, setting off a
+  runaway process. The first ultraintelligent machine, he writes, would be the last invention
+  humanity need make, provided it is docile enough to tell us how to keep it under control.
+domains:
+  - policy-safety
+sources:
+  - url: https://doi.org/10.1016/S0065-2458(08)60418-0
+    title: Speculations Concerning the First Ultraintelligent Machine (Advances in Computers, 1966)
+  - url: https://en.wikipedia.org/wiki/I._J._Good
+    title: "Wikipedia: I. J. Good"
+related:
+  - 1863-darwin-among-the-machines
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,17 @@
+id: 1965-zadeh-fuzzy-sets
+date: "1965"
+title: Zadeh introduces fuzzy sets
+summary: Lotfi Zadeh at Berkeley proposes sets to which things can belong partly, with a degree
+  between 0 and 1, to capture vague notions such as 'tall' or 'warm'. Fuzzy logic built on them lets
+  engineers write control rules in near-everyday terms. From the 1980s it runs in subway trains,
+  washing machines, cameras and car transmissions, especially in Japan.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1016/S0019-9958(65)90241-X
+    title: Fuzzy sets (Information and Control, 1965)
+  - url: https://en.wikipedia.org/wiki/Fuzzy_set
+    title: "Wikipedia: Fuzzy set"
+proposed_by:
+  kind: agent
+  agent: Claude

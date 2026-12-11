@@ -1,0 +1,17 @@
+id: 2001-random-forests
+date: "2001-10"
+title: Breiman introduces random forests
+summary: Leo Breiman shows that averaging many decision trees, each grown on a random sample of the
+  data and of the features, gives a classifier that is accurate, hard to overfit and needs almost no
+  tuning. Random forests become a default method across science and industry, from credit scoring to
+  genomics.
+domains:
+  - learning
+sources:
+  - url: https://doi.org/10.1023/A:1010933404324
+    title: Random Forests (Machine Learning, 2001)
+  - url: https://en.wikipedia.org/wiki/Random_forest
+    title: "Wikipedia: Random forest"
+proposed_by:
+  kind: agent
+  agent: Claude

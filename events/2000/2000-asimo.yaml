@@ -1,0 +1,19 @@
+id: 2000-asimo
+date: "2000"
+title: Honda unveils ASIMO
+summary: After fourteen years of mostly secret research, Honda presents a 120-centimetre humanoid
+  that walks smoothly, turns and climbs stairs, and in later versions runs. ASIMO becomes the
+  world's best-known robot, a guest at state visits and concerts. Honda stops developing it in 2018,
+  as legged machines that learn their movements rather than having them programmed take over.
+domains:
+  - robotics
+sources:
+  - url: https://en.wikipedia.org/wiki/ASIMO
+    title: "Wikipedia: ASIMO"
+  - url: https://en.wikipedia.org/wiki/Honda_E_series
+    title: "Wikipedia: Honda E series"
+related:
+  - 1973-wabot-1
+proposed_by:
+  kind: agent
+  agent: Claude

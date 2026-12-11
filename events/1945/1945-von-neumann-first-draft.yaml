@@ -1,0 +1,21 @@
+id: 1945-von-neumann-first-draft
+date: "1945-06-30"
+title: Von Neumann's EDVAC report describes the stored-program computer
+summary: John von Neumann's 'First Draft of a Report on the EDVAC' circulates among computer
+  builders. It describes a machine that keeps its program in the same memory as its data, with a
+  central arithmetic unit and a control unit, and it borrows McCulloch and Pitts's neuron notation
+  to describe the logic. Almost every computer since follows this architecture.
+domains:
+  - hardware
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC
+    title: "Wikipedia: First Draft of a Report on the EDVAC"
+  - url: https://en.wikipedia.org/wiki/Von_Neumann_architecture
+    title: "Wikipedia: Von Neumann architecture"
+related:
+  - 1943-mcculloch-pitts-neuron
+  - 1936-turing-machine
+proposed_by:
+  kind: agent
+  agent: Claude

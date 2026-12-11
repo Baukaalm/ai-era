@@ -1,0 +1,21 @@
+id: 1906-markov-chains
+date: "1906"
+title: Markov introduces chains of dependent events
+summary: "Andrey Markov studies sequences in which the probability of each step depends only on the
+  one before and proves that the law of large numbers still holds for them. In 1913 he applies the
+  idea to the letters of Pushkin's 'Eugene Onegin', counting how vowels and consonants follow one
+  another: the first statistical model of text. Markov chains later underlie speech recognition, web
+  search and reinforcement learning."
+domains:
+  - foundations
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Markov_chain
+    title: "Wikipedia: Markov chain"
+  - url: https://en.wikipedia.org/wiki/Andrey_Markov
+    title: "Wikipedia: Andrey Markov"
+related:
+  - 1713-bernoulli-ars-conjectandi
+proposed_by:
+  kind: agent
+  agent: Claude

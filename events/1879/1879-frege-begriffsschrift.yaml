@@ -1,0 +1,17 @@
+id: 1879-frege-begriffsschrift
+date: "1879"
+title: Frege's Begriffsschrift founds modern logic
+summary: Gottlob Frege publishes a 'concept script', a formal language with quantifiers and
+  variables in which a chain of reasoning can be written without gaps and checked step by step. It
+  is the first complete system of predicate logic. Symbolic AI, automated theorem proving and
+  programming language theory all descend from it.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Begriffsschrift
+    title: "Wikipedia: Begriffsschrift"
+  - url: https://plato.stanford.edu/entries/frege/
+    title: "Stanford Encyclopedia of Philosophy: Gottlob Frege"
+proposed_by:
+  kind: agent
+  agent: Claude

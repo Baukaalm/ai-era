@@ -1,0 +1,18 @@
+id: 2024-sora
+date: "2024-02-15"
+title: OpenAI shows Sora, a text-to-video model
+summary: OpenAI publishes minute-long videos generated from written prompts, with consistent
+  characters, moving cameras and plausible physics well beyond earlier systems. Tyler Perry says he
+  has paused an 800 million dollar studio expansion after seeing it. Sora is released to the public
+  in December, and Google, Runway and Chinese firms ship comparable models within the year.
+domains:
+  - arts-media
+  - vision
+sources:
+  - url: https://en.wikipedia.org/wiki/Sora_(text-to-video_model)
+    title: "Wikipedia: Sora (text-to-video model)"
+related:
+  - 2022-stable-diffusion
+proposed_by:
+  kind: agent
+  agent: Claude

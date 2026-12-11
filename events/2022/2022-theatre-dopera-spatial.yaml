@@ -1,0 +1,17 @@
+id: 2022-theatre-dopera-spatial
+date: "2022-08"
+title: An AI-generated picture wins an art prize at the Colorado State Fair
+summary: Jason Allen's 'Théâtre D'opéra Spatial', made with the image generator Midjourney and
+  retouched, takes first place in the fair's digital art category. The judges did not know how it
+  was made. The win sets off a public argument about whether prompting is art, and the US Copyright
+  Office later refuses to register the image because it lacks human authorship.
+domains:
+  - arts-media
+sources:
+  - url: https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_D'op%C3%A9ra_Spatial
+    title: "Wikipedia: Théâtre D'opéra Spatial"
+related:
+  - 2018-edmond-de-belamy
+proposed_by:
+  kind: agent
+  agent: Claude

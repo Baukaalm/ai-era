@@ -1,0 +1,21 @@
+id: 1988-pearl-bayesian-networks
+date: "1988"
+title: Pearl's book makes probability the language of uncertain reasoning
+summary: Judea Pearl's 'Probabilistic Reasoning in Intelligent Systems' shows how to represent what
+  a system believes as a network of variables linked by conditional probabilities, and how to update
+  those beliefs efficiently when evidence arrives. Bayesian networks displace ad hoc certainty
+  factors in diagnosis and decision support, and Pearl receives the 2011 Turing Award.
+domains:
+  - foundations
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/Bayesian_network
+    title: "Wikipedia: Bayesian network"
+  - url: https://en.wikipedia.org/wiki/Judea_Pearl
+    title: "Wikipedia: Judea Pearl"
+related:
+  - 1763-bayes-essay
+  - 1976-mycin
+proposed_by:
+  kind: agent
+  agent: Claude

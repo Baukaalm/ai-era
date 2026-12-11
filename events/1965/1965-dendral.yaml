@@ -1,0 +1,18 @@
+id: 1965-dendral
+date: "1965"
+title: "DENDRAL begins: the first expert system"
+summary: At Stanford, Edward Feigenbaum, Joshua Lederberg, Bruce Buchanan and Carl Djerassi start a
+  program that infers the structure of organic molecules from mass spectrometry data using the rules
+  of thumb of expert chemists. It reaches the level of specialists and shows that knowledge of a
+  narrow field, not general reasoning, is what makes a program useful.
+domains:
+  - science-medicine
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/Dendral
+    title: "Wikipedia: Dendral"
+  - url: https://en.wikipedia.org/wiki/Expert_system
+    title: "Wikipedia: Expert system"
+proposed_by:
+  kind: agent
+  agent: Claude

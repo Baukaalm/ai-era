@@ -1,0 +1,21 @@
+id: 1992-td-gammon
+date: "1992"
+title: TD-Gammon teaches itself backgammon to world-class level
+summary: Gerald Tesauro's program at IBM starts with random play and improves by playing against
+  itself, using a neural network trained by temporal-difference learning. After about 1.5 million
+  games it rivals the best human players and finds strategies that experts adopt. It is the first
+  striking success of reinforcement learning with a neural network.
+domains:
+  - learning
+  - arts-media
+sources:
+  - url: https://doi.org/10.1145/203330.203343
+    title: Temporal difference learning and TD-Gammon (Communications of the ACM, 1995)
+  - url: https://en.wikipedia.org/wiki/TD-Gammon
+    title: "Wikipedia: TD-Gammon"
+related:
+  - 1959-samuel-checkers
+  - 1979-bkg-backgammon
+proposed_by:
+  kind: agent
+  agent: Claude

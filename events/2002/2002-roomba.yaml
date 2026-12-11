@@ -1,0 +1,20 @@
+id: 2002-roomba
+date: "2002-09"
+title: iRobot's Roomba brings a robot into millions of homes
+summary: iRobot, founded by Rodney Brooks and two of his MIT students, starts selling a disc-shaped
+  vacuum cleaner that wanders a room, bounces off furniture and avoids stairs using a handful of
+  simple behaviours. Priced at 200 dollars, it sells a million units in two years and becomes the
+  first robot that most people own.
+domains:
+  - robotics
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Roomba
+    title: "Wikipedia: Roomba"
+  - url: https://en.wikipedia.org/wiki/IRobot
+    title: "Wikipedia: IRobot"
+related:
+  - 1949-grey-walter-tortoises
+proposed_by:
+  kind: agent
+  agent: Claude

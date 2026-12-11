@@ -1,0 +1,20 @@
+id: 1931-godel-incompleteness
+date: "1931"
+title: Gödel proves that formal systems have limits
+summary: Kurt Gödel shows that any consistent formal system able to express arithmetic contains true
+  statements it cannot prove, and cannot prove its own consistency. The result ends Hilbert's hope
+  of mechanising all of mathematics. His technique of encoding statements as numbers prepares the
+  ground for Turing, and the theorem later fuels arguments about whether minds can be machines.
+domains:
+  - foundations
+sources:
+  - url: https://en.wikipedia.org/wiki/G%C3%B6del's_incompleteness_theorems
+    title: "Wikipedia: Gödel's incompleteness theorems"
+  - url: https://plato.stanford.edu/entries/goedel-incompleteness/
+    title: "Stanford Encyclopedia of Philosophy: Gödel's Incompleteness Theorems"
+related:
+  - 1879-frege-begriffsschrift
+  - 1936-turing-machine
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,20 @@
+id: 1972-prolog
+date: "1972"
+title: Prolog makes logic a programming language
+summary: Alain Colmerauer and Philippe Roussel in Marseille, building on Robert Kowalski's work in
+  Edinburgh, create a language in which a program is a set of facts and rules and running it means
+  proving a query. Designed for processing French, Prolog becomes the main AI language in Europe and
+  Japan and the basis of the Fifth Generation project.
+domains:
+  - foundations
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/Prolog
+    title: "Wikipedia: Prolog"
+  - url: https://en.wikipedia.org/wiki/Logic_programming
+    title: "Wikipedia: Logic programming"
+related:
+  - 1879-frege-begriffsschrift
+proposed_by:
+  kind: agent
+  agent: Claude

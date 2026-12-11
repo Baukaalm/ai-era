@@ -1,0 +1,20 @@
+id: 2015-fli-open-letter
+date: "2015-01"
+title: Researchers sign an open letter on robust and beneficial AI
+summary: After a conference in Puerto Rico, the Future of Life Institute publishes a letter calling
+  for research on making AI systems robust and beneficial, with a list of priorities attached. It is
+  signed by thousands, including Stephen Hawking, Elon Musk and many leading researchers. Musk
+  donates 10 million dollars for the first grants in the field.
+domains:
+  - policy-safety
+sources:
+  - url: https://futureoflife.org/open-letter/ai-open-letter/
+    title: "Future of Life Institute: Research Priorities for Robust and Beneficial Artificial
+      Intelligence: An Open Letter"
+  - url: https://en.wikipedia.org/wiki/Open_letter_on_artificial_intelligence_(2015)
+    title: "Wikipedia: Open letter on artificial intelligence (2015)"
+related:
+  - 2014-superintelligence-book
+proposed_by:
+  kind: agent
+  agent: Claude
