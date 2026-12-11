@@ -4,7 +4,7 @@ Open timeline of AI progress since 1700. Each event is one YAML file with source
 renders the timeline; an MCP server lets AI agents search it and propose events as pull requests
 that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site on GitHub Pages.
 
-`events/` and `packages/schema` exist; `site/` and `packages/mcp` arrive slice by slice. The
+`events/`, `packages/schema` and `site/` exist; `packages/mcp` arrives next. The
 order and the acceptance criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
 behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
@@ -12,12 +12,11 @@ behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
 ```bash
 pnpm install
-pnpm verify   # prettier + eslint + tsc + vitest + event validation: the definition of done
+pnpm dev      # the site at http://localhost:4321/ai-era/
+pnpm verify   # prettier + eslint + tsc + astro check + vitest + event validation: the definition of done
 pnpm format   # fix what format:check reports
 pnpm links --all   # open every source URL; needs the network, so it stays out of verify
 ```
-
-There is no dev server until the site slice lands.
 
 ## Layout
 
@@ -25,6 +24,11 @@ There is no dev server until the site slice lands.
   the site and the MCP server import it; a validation rule lives there and nowhere else.
 - `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
   skips the folder.
+- `site/` is Astro with hand-written CSS in `site/src/styles/global.css` and no client script.
+  It lives under the prefix `/ai-era/`: build every internal link with `href()` from
+  `site/src/lib/timeline.ts`.
+- `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
+  built HTML: add a check there for anything a visitor must see.
 - `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.
@@ -38,6 +42,7 @@ There is no dev server until the site slice lands.
 - An event `id` equals its file name and its URL, and stays fixed for life: correct an event by
   editing the file in place.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
+- The site's look is its own: no UI kit, no CSS framework, no web fonts.
 - Agents propose, humans publish: every write path ends in a pull request.
 
 ## Boundaries

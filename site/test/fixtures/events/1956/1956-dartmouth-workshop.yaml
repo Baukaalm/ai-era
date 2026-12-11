@@ -1,0 +1,16 @@
+id: 1956-dartmouth-workshop
+date: "1956"
+title: The Dartmouth workshop names the field
+summary: A summer workshop at Dartmouth College gathers researchers under a new name, artificial intelligence.
+domains:
+  - foundations
+  - policy-safety
+sources:
+  - url: http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
+    title: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence
+    archive_url: https://web.archive.org/web/2024/http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
+  - url: https://en.wikipedia.org/wiki/Dartmouth_workshop
+    title: "Wikipedia: Dartmouth workshop"
+proposed_by:
+  kind: agent
+  agent: test-agent

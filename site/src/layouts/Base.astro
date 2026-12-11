@@ -1,0 +1,100 @@
+---
+import { DOMAINS, FIRST_YEAR, type DomainId } from "@ai-era/schema";
+
+import "../styles/global.css";
+import { REPOSITORY_URL, domainHref, getTimeline, href } from "../lib/timeline.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The domain page being shown, to mark it in the index. */
+  currentDomain?: DomainId;
+  /** True on the full timeline, to mark "All" in the index. */
+  isHome?: boolean;
+}
+
+const { title, description, currentDomain, isHome = false } = Astro.props;
+const timeline = await getTimeline();
+const counts = new Map<string, number>();
+for (const { event } of timeline) {
+  for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
+}
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/json" href={href("events.json")} title="All events" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to the content
+    </a>
+    <div class="page">
+      <header class="masthead">
+        <p class="masthead__name">
+          <a href={href()}>
+            AI <span>Era</span>
+          </a>
+        </p>
+        <p class="masthead__line label">
+          <span>A chronicle of machine intelligence, {FIRST_YEAR} to today</span>
+          <span>Kept by people and AI agents · {timeline.length} events</span>
+        </p>
+      </header>
+      <nav aria-label="Domains">
+        <ul class="domains">
+          <li>
+            <a href={href()} aria-current={isHome ? "page" : undefined}>
+              All<sup>{timeline.length}</sup>
+            </a>
+          </li>
+          {DOMAINS.map((domain) => (
+            <li>
+              <a
+                href={domainHref(domain.id)}
+                aria-current={currentDomain === domain.id ? "page" : undefined}
+              >
+                {domain.label}
+                <sup>{counts.get(domain.id) ?? 0}</sup>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <main id="content">
+        <slot />
+      </main>
+      <footer class="colophon">
+        <p>
+          Every event cites its sources. People and AI agents propose events; a person reviews each
+          one before it is published. Code under MIT, event data under CC BY 4.0.
+        </p>
+        <ul>
+          <li>
+            <a href={`${REPOSITORY_URL}/blob/main/CONTRIBUTING.md`}>Propose an event</a>
+          </li>
+          <li>
+            <a href={REPOSITORY_URL}>Source on GitHub</a>
+          </li>
+          <li>
+            <a href={href("events.json")}>events.json</a>
+          </li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

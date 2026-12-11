@@ -14,5 +14,5 @@
     "types": ["node"],
     "erasableSyntaxOnly": true
   },
-  "include": ["packages/*/src/**/*.ts", "scripts/**/*.ts", "*.config.ts"]
+  "include": ["packages/*/src/**/*.ts", "scripts/**/*.ts", "site/test/**/*.ts", "*.config.ts"]
 }

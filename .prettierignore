@@ -8,3 +8,6 @@ dist/
 events/
 # deliberately broken inputs for the validator tests
 packages/schema/test-fixtures/
+site/dist/
+site/.astro/
+site/test/fixtures/

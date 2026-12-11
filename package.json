@@ -10,17 +10,20 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && pnpm --filter @ai-era/site check",
     "test": "vitest run",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm validate",
     "validate": "node scripts/validate-events.ts",
-    "links": "node scripts/check-links.ts"
+    "links": "node scripts/check-links.ts",
+    "dev": "pnpm --filter @ai-era/site dev",
+    "build": "pnpm --filter @ai-era/site build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"

@@ -1,0 +1,19 @@
+---
+import Timeline from "../components/Timeline.astro";
+import Base from "../layouts/Base.astro";
+import { getTimeline } from "../lib/timeline.ts";
+
+const entries = await getTimeline();
+---
+
+<Base
+  title="AI Era"
+  description="An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources."
+  isHome
+>
+  <p class="lead">
+    How machines learned to calculate, to see, to speak and to act, and what that changed in
+    science, work, art and law. Three centuries, one event at a time, each with its sources.
+  </p>
+  <Timeline entries={entries} />
+</Base>

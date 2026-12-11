@@ -1,0 +1,33 @@
+---
+import { DOMAINS } from "@ai-era/schema";
+
+import Timeline from "../../components/Timeline.astro";
+import Base from "../../layouts/Base.astro";
+import { PROPOSE_URL, getTimeline } from "../../lib/timeline.ts";
+
+// one page per domain, including domains that have no events yet
+export function getStaticPaths() {
+  return DOMAINS.map((domain) => ({ params: { domain: domain.id }, props: { domain } }));
+}
+
+const { domain } = Astro.props;
+const entries = (await getTimeline()).filter(({ event }) => event.domains.includes(domain.id));
+---
+
+<Base
+  title={domain.label}
+  description={`${domain.label} on the AI Era timeline. ${domain.description}`}
+  currentDomain={domain.id}
+>
+  <p class="lead lead--domain">{domain.description}</p>
+  {entries.length === 0 ? (
+    <div class="empty" data-empty>
+      <p>No events in this domain yet.</p>
+      <p>
+        <a href={PROPOSE_URL}>Propose an event</a>
+      </p>
+    </div>
+  ) : (
+    <Timeline entries={entries} />
+  )}
+</Base>

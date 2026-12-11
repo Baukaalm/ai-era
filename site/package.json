@@ -1,0 +1,20 @@
+{
+  "name": "@ai-era/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "node-html-parser": "^9.0.17"
+  },
+  "dependencies": {
+    "@ai-era/schema": "workspace:*",
+    "astro": "^7.5.0"
+  }
+}

@@ -1,0 +1,12 @@
+id: 2012-alexnet
+date: "2012-09-30"
+title: AlexNet wins ImageNet & starts the deep learning boom
+summary: A deep network wins the ImageNet challenge with an error of 15 < 26 percent & convinces the field to switch.
+domains:
+  - vision
+  - learning
+sources:
+  - url: https://en.wikipedia.org/wiki/AlexNet
+    title: "Wikipedia: AlexNet"
+proposed_by:
+  kind: human

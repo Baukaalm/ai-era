@@ -70,7 +70,7 @@ API contract — MCP-инструменты:
 - `propose_event({event, agent_name, rationale, confirm_new?})` → `{pr_url}` | `{error: validation, field, message}` | `{error: possible_duplicate, candidates}` | `{error: no_token, yaml, how_to}`
 - `propose_edit({id, patch, agent_name, rationale})` → те же ответы
 
-Сайт: `/` лента · `/?domain=<сфера>` фильтр · `/events/<id>/` · `/events.json` (`{schema_version, generated_at, events[]}`) · 404.
+Сайт: `/` лента · `/domain/<сфера>/` фильтр (при реализации вместо `/?domain=`: страница без скриптов, индексируется, фильтр остаётся в URL) · `/events/<id>/` · `/events.json` (`{schema_version, generated_at, events[]}`) · 404.
 
 Pattern choices:
 
@@ -93,7 +93,7 @@ Canonical analogy: реестр через PR (Homebrew, DefinitelyTyped): вк�
 6. **Инъекции.** XSS: `summary` выводится как текст, URL только http(s). Инструкции для агентов в тексте события: лимит длины, простой текст, пункт в чек-листе ревьюера (сейчас).
 7. **Стабильность id.** id стоит в URL и в `related`. → CI запрещает переименование и удаление существующих файлов событий без метки мейнтейнера (сейчас).
 8. **Рост ленты.** Все события в одной странице: при 150 нормально. → при ~1 000: страницы по эпохам и поиск (Pagefind).
-9. **Версии Zod.** У Astro свой `astro/zod`, у MCP SDK — `zod/v4`. → проверить общую схему на слайсе 1; запасной путь — JSON Schema как источник.
+9. **Версии Zod.** У Astro свой `astro/zod`, у MCP SDK — `zod/v4`. → проверить общую схему на слайсе 1; запасной путь — JSON Schema как источник. Проверено на слайсе 2: Astro 7 и MCP SDK оба на Zod 4, одна схема работает везде — `docs/adr/0001-one-schema-own-loader.md`.
 
 ## 6. Rollout, migration, observability
 

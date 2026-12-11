@@ -1,0 +1,80 @@
+import { DOMAINS, type DomainId, type TimelineEvent } from "@ai-era/schema";
+import { getCollection } from "astro:content";
+
+import { eventsRoot } from "../content.config.ts";
+import {
+  describeProvenance,
+  fetchMergedPullRequests,
+  readAddLog,
+  type Provenance,
+} from "./provenance.ts";
+
+export const REPOSITORY = "Baukaalm/ai-era";
+export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
+
+export interface TimelineEntry {
+  event: TimelineEvent;
+  /** Path of the event file in the repository. */
+  file: string;
+}
+
+/** A link inside the site: respects the /ai-era/ prefix of the Pages project site. */
+export function href(path = ""): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+}
+
+export function eventHref(id: string): string {
+  return href(`events/${id}/`);
+}
+
+export function domainHref(id: DomainId): string {
+  return href(`domain/${id}/`);
+}
+
+export function domainLabel(id: DomainId): string {
+  return DOMAINS.find((domain) => domain.id === id)?.label ?? id;
+}
+
+let timeline: Promise<TimelineEntry[]> | undefined;
+
+/** Every event, oldest first. */
+export function getTimeline(): Promise<TimelineEntry[]> {
+  timeline ??= getCollection("events").then((entries) =>
+    entries
+      .map(({ data }) => ({ event: data.event, file: data.file }))
+      .sort(
+        (a, b) => a.event.date.localeCompare(b.event.date) || a.event.id.localeCompare(b.event.id),
+      ),
+  );
+  return timeline;
+}
+
+let provenance: Promise<(entry: TimelineEntry) => Provenance> | undefined;
+
+/** Who proposed an event and which human let it into the timeline. */
+export function getProvenance(): Promise<(entry: TimelineEntry) => Provenance> {
+  provenance ??= Promise.all([
+    readAddLog(eventsRoot()),
+    fetchMergedPullRequests(REPOSITORY, process.env.GITHUB_TOKEN),
+  ]).then(
+    ([commits, pullRequests]) =>
+      (entry) =>
+        describeProvenance(entry.event.proposed_by, commits.get(entry.file), pullRequests),
+  );
+  return provenance;
+}
+
+export function editUrl(file: string): string {
+  return `${REPOSITORY_URL}/edit/main/${file}`;
+}
+
+export function discussUrl(event: TimelineEvent): string {
+  const title = encodeURIComponent(`[${event.id}] ${event.title}`);
+  return `${REPOSITORY_URL}/discussions/new?category=general&title=${title}`;
+}
+
+export function discussionsSearchUrl(id: string): string {
+  return `${REPOSITORY_URL}/discussions?discussions_q=${encodeURIComponent(id)}`;
+}
+
+export const PROPOSE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md#adding-an-event`;

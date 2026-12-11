@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { PROPOSE_URL, href } from "../lib/timeline.ts";
+---
+
+<Base title="Not found" description="This page is not on the AI Era timeline.">
+  <div class="lost" data-not-found>
+    <p class="label">404</p>
+    <h1>Nothing is recorded here.</h1>
+    <p>
+      The address does not match any event on the timeline. It may never have existed, or its id was
+      mistyped.
+    </p>
+    <p>
+      <a href={href()}>Read the whole timeline</a> or
+      <a href={PROPOSE_URL}>propose the event that is missing</a>.
+    </p>
+  </div>
+</Base>

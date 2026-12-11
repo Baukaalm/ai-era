@@ -1,0 +1,299 @@
+// End-to-end checks of the published site: build it and read the files a visitor is served.
+// The site has no script, so the built HTML is exactly what the browser shows.
+import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+import { parse, type HTMLElement } from "node-html-parser";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const run = promisify(execFile);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const siteDir = path.join(here, "..");
+const repoRoot = path.join(siteDir, "..");
+const BASE = "/ai-era/";
+const REPO = "https://github.com/Baukaalm/ai-era";
+
+let fixtureSite: string;
+let realSite: string;
+
+/** The variables Vitest puts into process.env would override the site's own base path and mode. */
+function buildEnvironment(): NodeJS.ProcessEnv {
+  const inherited = Object.entries(process.env).filter(
+    ([name]) =>
+      !["BASE_URL", "MODE", "DEV", "PROD", "SSR", "NODE_ENV"].includes(name) &&
+      !name.startsWith("VITEST"),
+  );
+  return Object.fromEntries(inherited);
+}
+
+async function build(outDir: string, eventsRoot?: string): Promise<void> {
+  await run("pnpm", ["exec", "astro", "build", "--outDir", outDir], {
+    cwd: siteDir,
+    env: { ...buildEnvironment(), ...(eventsRoot ? { AI_ERA_EVENTS_ROOT: eventsRoot } : {}) },
+  });
+}
+
+async function page(site: string, route: string): Promise<HTMLElement> {
+  return parse(await readFile(path.join(site, route, "index.html"), "utf8"));
+}
+
+const text = (element: HTMLElement | null | undefined): string => element?.text.trim() ?? "";
+const ids = (root: HTMLElement): (string | undefined)[] =>
+  root.querySelectorAll(".entry").map((entry) => entry.getAttribute("data-event"));
+
+beforeAll(async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "ai-era-site-"));
+  fixtureSite = path.join(temp, "fixture");
+  realSite = path.join(temp, "real");
+  // one after the other: both builds share Astro's cache folder
+  await build(fixtureSite, path.join(here, "fixtures"));
+  await build(realSite);
+}, 180_000);
+
+afterAll(async () => {
+  await rm(path.dirname(fixtureSite), { recursive: true, force: true });
+});
+
+describe("the timeline (brief, criterion 2)", () => {
+  it("lists events oldest first", async () => {
+    const home = await page(fixtureSite, "");
+    expect(ids(home)).toEqual(["1950-turing-test", "1956-dartmouth-workshop", "2012-alexnet"]);
+  });
+
+  it("shows the date, the title, the domains and the paragraph of every event", async () => {
+    const home = await page(fixtureSite, "");
+    const shown = home.querySelectorAll(".entry").map((entry) => ({
+      date: text(entry.querySelector(".entry__date")),
+      datetime: entry.querySelector("time")?.getAttribute("datetime"),
+      title: text(entry.querySelector(".entry__title a")),
+      link: entry.querySelector(".entry__title a")?.getAttribute("href"),
+      domains: entry.querySelectorAll("[data-domain]").map((domain) => text(domain)),
+      summary: text(entry.querySelector(".entry__summary")),
+    }));
+    expect(shown).toEqual([
+      {
+        date: "October 1950",
+        datetime: "1950-10",
+        title: "Turing proposes the imitation game",
+        link: `${BASE}events/1950-turing-test/`,
+        domains: ["Foundations"],
+        summary:
+          "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
+      },
+      {
+        date: "1956",
+        datetime: "1956",
+        title: "The Dartmouth workshop names the field",
+        link: `${BASE}events/1956-dartmouth-workshop/`,
+        domains: ["Foundations", "Policy & safety"],
+        summary:
+          "A summer workshop at Dartmouth College gathers researchers under a new name, artificial intelligence.",
+      },
+      {
+        date: "30 September 2012",
+        datetime: "2012-09-30",
+        title: "AlexNet wins ImageNet & starts the deep learning boom",
+        link: `${BASE}events/2012-alexnet/`,
+        domains: ["Vision", "Learning"],
+        summary:
+          "A deep network wins the ImageNet challenge with an error of 15 < 26 percent & convinces the field to switch.",
+      },
+    ]);
+  });
+
+  it("escapes event text instead of rendering it as markup", async () => {
+    const html = await readFile(path.join(fixtureSite, "index.html"), "utf8");
+    expect(html).toContain("error of 15 &lt; 26 percent &amp; convinces");
+  });
+});
+
+describe("the domain filter (brief, criterion 3)", () => {
+  it("shows only the events of the chosen domain and keeps the choice in the URL", async () => {
+    expect(ids(await page(fixtureSite, "domain/foundations"))).toEqual([
+      "1950-turing-test",
+      "1956-dartmouth-workshop",
+    ]);
+    expect(ids(await page(fixtureSite, "domain/vision"))).toEqual(["2012-alexnet"]);
+    expect(ids(await page(fixtureSite, "domain/policy-safety"))).toEqual([
+      "1956-dartmouth-workshop",
+    ]);
+  });
+
+  it("links every domain from the index and marks the current one", async () => {
+    const home = await page(fixtureSite, "");
+    const links = home.querySelectorAll(".domains a").map((a) => a.getAttribute("href"));
+    expect(links).toContain(`${BASE}domain/foundations/`);
+    expect(links).toHaveLength(11);
+    expect(text(home.querySelector('.domains a[aria-current="page"]'))).toMatch(/^All\s*3$/);
+
+    const vision = await page(fixtureSite, "domain/vision");
+    expect(text(vision.querySelector('.domains a[aria-current="page"]'))).toMatch(/^Vision\s*1$/);
+    expect(vision.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://baukaalm.github.io/ai-era/domain/vision/",
+    );
+  });
+
+  it("says so when a domain has no events and offers to propose one", async () => {
+    const robotics = await page(fixtureSite, "domain/robotics");
+    expect(ids(robotics)).toEqual([]);
+    const empty = robotics.querySelector("[data-empty]");
+    expect(text(empty)).toContain("No events in this domain yet.");
+    const propose = empty?.querySelector("a");
+    expect(text(propose)).toBe("Propose an event");
+    expect(propose?.getAttribute("href")).toBe(`${REPO}/blob/main/CONTRIBUTING.md#adding-an-event`);
+  });
+});
+
+describe("the event page (brief, criterion 4)", () => {
+  it("shows the paragraph, the sources and the related events", async () => {
+    const event = await page(fixtureSite, "events/1950-turing-test");
+    expect(text(event.querySelector("h1"))).toBe("Turing proposes the imitation game");
+    expect(text(event.querySelector(".article__date"))).toBe("October 1950");
+    expect(text(event.querySelector(".article__summary"))).toBe(
+      "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
+    );
+    expect(
+      event.querySelectorAll("a[data-source]").map((a) => [a.getAttribute("href"), text(a)]),
+    ).toEqual([
+      ["https://doi.org/10.1093/mind/LIX.236.433", "Computing Machinery and Intelligence"],
+    ]);
+    const related = event.querySelector('a[data-related="1956-dartmouth-workshop"]');
+    expect(text(related)).toBe("The Dartmouth workshop names the field");
+    expect(related?.getAttribute("href")).toBe(`${BASE}events/1956-dartmouth-workshop/`);
+  });
+
+  it("links an archived copy of a source when the event has one", async () => {
+    const event = await page(fixtureSite, "events/1956-dartmouth-workshop");
+    expect(event.querySelectorAll("a[data-source]")).toHaveLength(2);
+    const archived = event.querySelectorAll(".sources a").find((a) => text(a) === "archived copy");
+    expect(archived?.getAttribute("href")).toBe(
+      "https://web.archive.org/web/2024/http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf",
+    );
+  });
+
+  it("says whether a person or an AI agent proposed the event", async () => {
+    const byPerson = await page(fixtureSite, "events/1950-turing-test");
+    expect(text(byPerson.querySelector("[data-proposer]"))).toBe("Proposed by a person.");
+    const byAgent = await page(fixtureSite, "events/1956-dartmouth-workshop");
+    expect(text(byAgent.querySelector("[data-proposer]"))).toBe(
+      "Proposed by the AI agent test-agent.",
+    );
+  });
+
+  it("names the human who let a real event into the timeline", async () => {
+    const event = await page(realSite, "events/1950-turing-test");
+    expect(text(event.querySelector("[data-proposer]"))).toBe("Proposed by the AI agent Claude.");
+    // committed directly, before pull requests existed: the commit author is the reviewer
+    expect(text(event.querySelector("[data-route]"))).toMatch(
+      /^Added to the timeline by .+ in commit [0-9a-f]{7}\.$/,
+    );
+  });
+
+  it("links to the discussion and to the file on GitHub", async () => {
+    const event = await page(fixtureSite, "events/1950-turing-test");
+    const discuss = event.querySelector('a[data-action="discuss"]')?.getAttribute("href");
+    expect(discuss).toBe(
+      `${REPO}/discussions/new?category=general&title=${encodeURIComponent("[1950-turing-test] Turing proposes the imitation game")}`,
+    );
+    expect(event.querySelector('a[data-action="edit"]')?.getAttribute("href")).toBe(
+      `${REPO}/edit/main/events/1950/1950-turing-test.yaml`,
+    );
+  });
+
+  it("serves a not-found page for an id that does not exist", async () => {
+    expect(existsSync(path.join(fixtureSite, "events/1900-no-such-event"))).toBe(false);
+    // GitHub Pages answers every unknown address with /404.html
+    const notFound = parse(await readFile(path.join(fixtureSite, "404.html"), "utf8"));
+    expect(text(notFound.querySelector("[data-not-found] h1"))).toBe("Nothing is recorded here.");
+    expect(notFound.querySelector("[data-not-found] a")?.getAttribute("href")).toBe(BASE);
+  });
+});
+
+describe("events.json", () => {
+  it("carries every event with its address on the site", async () => {
+    const data = JSON.parse(await readFile(path.join(fixtureSite, "events.json"), "utf8")) as {
+      schema_version: number;
+      generated_at: string;
+      count: number;
+      events: Record<string, unknown>[];
+    };
+    expect(data.schema_version).toBe(1);
+    expect(data.count).toBe(3);
+    expect(new Date(data.generated_at).getTime()).not.toBeNaN();
+    expect(data.events[0]).toEqual({
+      id: "1950-turing-test",
+      date: "1950-10",
+      title: "Turing proposes the imitation game",
+      summary:
+        "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
+      domains: ["foundations"],
+      sources: [
+        {
+          url: "https://doi.org/10.1093/mind/LIX.236.433",
+          title: "Computing Machinery and Intelligence",
+        },
+      ],
+      related: ["1956-dartmouth-workshop"],
+      proposed_by: { kind: "human" },
+      url: "https://baukaalm.github.io/ai-era/events/1950-turing-test/",
+    });
+  });
+});
+
+describe("the site as a whole", () => {
+  async function htmlFiles(directory: string): Promise<string[]> {
+    const entries = await readdir(directory, { withFileTypes: true, recursive: true });
+    return entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+      .map((entry) => path.join(entry.parentPath, entry.name));
+  }
+
+  it("has no internal link that leads nowhere", async () => {
+    const broken: string[] = [];
+    for (const site of [fixtureSite, realSite]) {
+      for (const file of await htmlFiles(site)) {
+        const root = parse(await readFile(file, "utf8"));
+        for (const element of root.querySelectorAll("a[href], link[href]")) {
+          const target = element.getAttribute("href") ?? "";
+          if (!target.startsWith("/")) continue;
+          if (!target.startsWith(BASE)) {
+            broken.push(`${file}: ${target} is outside ${BASE}`);
+            continue;
+          }
+          const relative = target.slice(BASE.length).split("#")[0] ?? "";
+          const onDisk = path.join(
+            site,
+            relative,
+            relative.endsWith("/") || relative === "" ? "index.html" : "",
+          );
+          if (!existsSync(onDisk)) broken.push(`${file}: ${target}`);
+        }
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
+  it("publishes every event of the repository", async () => {
+    const files = await readdir(path.join(repoRoot, "events"), { recursive: true });
+    const expected = files.filter((file) => file.endsWith(".yaml")).length;
+    const home = await page(realSite, "");
+    expect(ids(home)).toHaveLength(expected);
+    const data = JSON.parse(await readFile(path.join(realSite, "events.json"), "utf8")) as {
+      count: number;
+    };
+    expect(data.count).toBe(expected);
+    const dates = home.querySelectorAll(".entry time").map((time) => time.getAttribute("datetime"));
+    expect(dates).toEqual([...dates].sort());
+  });
+
+  it("ships no script", async () => {
+    for (const file of await htmlFiles(realSite)) {
+      expect(await readFile(file, "utf8"), file).not.toMatch(/<script/i);
+    }
+  });
+});
