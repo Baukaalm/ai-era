@@ -106,6 +106,34 @@ describe("the timeline (brief, criterion 2)", () => {
     ]);
   });
 
+  it("draws one stroke per event on the time strip, placed to scale", async () => {
+    const home = await page(fixtureSite, "");
+    const strokes = home.querySelectorAll("[data-strip] a").map((stroke) => ({
+      link: stroke.getAttribute("href"),
+      left: Number(/left:([\d.]+)%/.exec(stroke.getAttribute("style") ?? "")?.[1]),
+    }));
+    expect(strokes.map((stroke) => stroke.link)).toEqual([
+      `${BASE}events/1950-turing-test/`,
+      `${BASE}events/1956-dartmouth-workshop/`,
+      `${BASE}events/2012-alexnet/`,
+    ]);
+    const [turing = 0, dartmouth = 0, alexnet = 0] = strokes.map((stroke) => stroke.left);
+    // 6 years apart, then 56: the gaps on the strip keep that proportion
+    expect((alexnet - dartmouth) / (dartmouth - turing)).toBeGreaterThan(8);
+    expect(alexnet).toBeLessThan(100);
+    // the strip repeats links of the list, so it stays out of the keyboard and screen-reader path
+    expect(home.querySelector("[data-strip]")?.getAttribute("aria-hidden")).toBe("true");
+    expect(home.querySelectorAll('[data-strip] a:not([tabindex="-1"])')).toHaveLength(0);
+  });
+
+  it("lights only the strokes of the chosen domain", async () => {
+    const vision = await page(fixtureSite, "domain/vision/");
+    const lit = vision
+      .querySelectorAll("[data-strip] a:not(.strip__tick--dim)")
+      .map((stroke) => stroke.getAttribute("href"));
+    expect(lit).toEqual([`${BASE}events/2012-alexnet/`]);
+  });
+
   it("escapes event text instead of rendering it as markup", async () => {
     const html = await readFile(path.join(fixtureSite, "index.html"), "utf8");
     expect(html).toContain("error of 15 &lt; 26 percent &amp; convinces");
@@ -209,7 +237,7 @@ describe("the event page (brief, criterion 4)", () => {
     expect(existsSync(path.join(fixtureSite, "events/1900-no-such-event"))).toBe(false);
     // GitHub Pages answers every unknown address with /404.html
     const notFound = parse(await readFile(path.join(fixtureSite, "404.html"), "utf8"));
-    expect(text(notFound.querySelector("[data-not-found] h1"))).toBe("Nothing is recorded here.");
+    expect(text(notFound.querySelector("h1"))).toContain("Nothing is recorded here.");
     expect(notFound.querySelector("[data-not-found] a")?.getAttribute("href")).toBe(BASE);
   });
 });

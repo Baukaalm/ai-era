@@ -69,3 +69,15 @@ export function groupByDecade<T>(items: readonly T[], dateOf: (item: T) => strin
   }
   return groups;
 }
+
+/** A date as a fraction of a year: "1950-10" → 1950.75. Good enough to place a stroke on a scale. */
+export function decimalYear(date: string): number {
+  const [year = "0", month = "1", day = "1"] = date.split("-");
+  return Number(year) + (Number(month) - 1) / 12 + (Number(day) - 1) / 365;
+}
+
+/** Where a date falls between two years, as a percentage with two decimals. */
+export function positionOnScale(date: string, from: number, to: number): number {
+  const fraction = (decimalYear(date) - from) / (to - from);
+  return Math.round(Math.min(1, Math.max(0, fraction)) * 10000) / 100;
+}

@@ -11,7 +11,6 @@ import {
   eventHref,
   getProvenance,
   getTimeline,
-  href,
 } from "../../lib/timeline.ts";
 
 export async function getStaticPaths() {
@@ -31,20 +30,22 @@ const related = event.related.flatMap(
 const provenance = (await getProvenance())(entry);
 ---
 
-<Base title={event.title} description={event.summary}>
+<Base title={event.title} description={event.summary} currentEvent={event.id}>
   <article class="article" data-event={event.id}>
-    <p class="article__back label"><a href={href()}>← The whole timeline</a></p>
-    <time class="article__date" datetime={event.date}>{formatDate(event.date)}</time>
+    <div class="article__side">
+      <p><time class="article__date" datetime={event.date}>{formatDate(event.date)}</time></p>
+      <p class="article__domains small">
+        {
+          event.domains.map((domain) => (
+            <a href={domainHref(domain)} data-domain={domain}>
+              {domainLabel(domain)}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+    <div class="article__main">
     <h1>{event.title}</h1>
-    <p class="article__domains label">
-      {
-        event.domains.map((domain) => (
-          <a href={domainHref(domain)} data-domain={domain}>
-            {domainLabel(domain)}
-          </a>
-        ))
-      }
-    </p>
     <p class="article__summary">{event.summary}</p>
 
     <section aria-labelledby="sources">
@@ -56,7 +57,7 @@ const provenance = (await getProvenance())(entry);
               <a href={source.url} rel="noopener" data-source>
                 {source.title}
               </a>
-              <span class="label">
+              <span class="small">
                 {hostOf(source.url)}
                 {source.archive_url && (
                   <>
@@ -80,7 +81,7 @@ const provenance = (await getProvenance())(entry);
           <ul class="related">
             {related.map((other) => (
               <li>
-                <time class="label" datetime={other.date}>
+                <time class="small" datetime={other.date}>
                   {formatDate(other.date)}
                 </time>
                 <a href={eventHref(other.id)} data-related={other.id}>
@@ -124,7 +125,7 @@ const provenance = (await getProvenance())(entry);
         {
           previous && (
             <a href={eventHref(previous.event.id)} rel="prev">
-              <span class="label">← {formatDate(previous.event.date)}</span>
+              <span class="small">← {formatDate(previous.event.date)}</span>
               <span class="neighbours__title">{previous.event.title}</span>
             </a>
           )
@@ -134,12 +135,13 @@ const provenance = (await getProvenance())(entry);
         {
           next && (
             <a href={eventHref(next.event.id)} rel="next">
-              <span class="label">{formatDate(next.event.date)} →</span>
+              <span class="small">{formatDate(next.event.date)} →</span>
               <span class="neighbours__title">{next.event.title}</span>
             </a>
           )
         }
       </div>
     </nav>
+    </div>
   </article>
 </Base>

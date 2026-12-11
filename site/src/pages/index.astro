@@ -11,9 +11,9 @@ const entries = await getTimeline();
   description="An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources."
   isHome
 >
-  <p class="lead">
-    How machines learned to calculate, to see, to speak and to act, and what that changed in
-    science, work, art and law. Three centuries, one event at a time, each with its sources.
-  </p>
+  <h1 class="statement" slot="statement">
+    How machines learned to calculate, see, speak and act.{" "}
+    <span class="statement--plain">1700 to today.</span>
+  </h1>
   <Timeline entries={entries} />
 </Base>

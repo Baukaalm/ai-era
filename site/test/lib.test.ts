@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { centuryLabel, decadeOf, formatDate, groupByDecade, hostOf } from "../src/lib/format.ts";
+import {
+  centuryLabel,
+  decadeOf,
+  decimalYear,
+  formatDate,
+  groupByDecade,
+  hostOf,
+  positionOnScale,
+} from "../src/lib/format.ts";
 import {
   describeProvenance,
   fetchMergedPullRequests,
@@ -36,6 +44,22 @@ describe("grouping", () => {
       ["21st century", [2010]],
     ]);
     expect(grouped[0]?.decades[0]?.items).toEqual(["1843", "1848"]);
+  });
+});
+
+describe("the scale of the time strip", () => {
+  it("turns a date of any precision into a fraction of a year", () => {
+    expect(decimalYear("1950")).toBe(1950);
+    expect(decimalYear("1950-07")).toBe(1950.5);
+    expect(decimalYear("1950-07-01")).toBe(1950.5);
+  });
+
+  it("places a date between two years as a percentage and keeps it on the strip", () => {
+    expect(positionOnScale("1700", 1700, 2100)).toBe(0);
+    expect(positionOnScale("1900", 1700, 2100)).toBe(50);
+    expect(positionOnScale("2100", 1700, 2100)).toBe(100);
+    expect(positionOnScale("2200", 1700, 2100)).toBe(100);
+    expect(positionOnScale("1650", 1700, 2100)).toBe(0);
   });
 });
 

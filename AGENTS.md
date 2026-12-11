@@ -42,7 +42,9 @@ pnpm links --all   # open every source URL; needs the network, so it stays out o
 - An event `id` equals its file name and its URL, and stays fixed for life: correct an event by
   editing the file in place.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
-- The site's look is its own: no UI kit, no CSS framework, no web fonts.
+- The site's look is its own: black on white, one system sans-serif, no accent colour, no UI kit,
+  no CSS framework, no web fonts. Its one ornament is the time strip
+  (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
 - Agents propose, humans publish: every write path ends in a pull request.
 
 ## Boundaries

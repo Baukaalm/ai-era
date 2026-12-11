@@ -19,12 +19,13 @@ const entries = (await getTimeline()).filter(({ event }) => event.domains.includ
   description={`${domain.label} on the AI Era timeline. ${domain.description}`}
   currentDomain={domain.id}
 >
-  <p class="lead lead--domain">{domain.description}</p>
+  <h1 class="statement" slot="statement">
+    {domain.label}. <span class="statement--plain">{domain.description}</span>
+  </h1>
   {entries.length === 0 ? (
     <div class="empty" data-empty>
-      <p>No events in this domain yet.</p>
       <p>
-        <a href={PROPOSE_URL}>Propose an event</a>
+        No events in this domain yet. <a href={PROPOSE_URL}>Propose an event</a>
       </p>
     </div>
   ) : (

@@ -1,24 +1,37 @@
 ---
-import { DOMAINS, FIRST_YEAR, type DomainId } from "@ai-era/schema";
+import { DOMAINS, type DomainId } from "@ai-era/schema";
 
 import "../styles/global.css";
-import { REPOSITORY_URL, domainHref, getTimeline, href } from "../lib/timeline.ts";
+import TimeStrip from "../components/TimeStrip.astro";
+import { PROPOSE_URL, REPOSITORY_URL, domainHref, getTimeline, href } from "../lib/timeline.ts";
 
 interface Props {
   title: string;
   description: string;
-  /** The domain page being shown, to mark it in the index. */
+  /** The domain page being shown: marked in the index, its events lit on the strip. */
   currentDomain?: DomainId;
   /** True on the full timeline, to mark "All" in the index. */
   isHome?: boolean;
+  /** The event page being shown: its stroke stands out on the strip. */
+  currentEvent?: string;
 }
 
-const { title, description, currentDomain, isHome = false } = Astro.props;
+const { title, description, currentDomain, isHome = false, currentEvent } = Astro.props;
 const timeline = await getTimeline();
 const counts = new Map<string, number>();
 for (const { event } of timeline) {
   for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
 }
+const lit =
+  currentDomain === undefined
+    ? currentEvent === undefined
+      ? undefined
+      : new Set([currentEvent])
+    : new Set(
+        timeline
+          .filter(({ event }) => event.domains.includes(currentDomain))
+          .map(({ event }) => event.id),
+      );
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
 ---
@@ -44,17 +57,21 @@ const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
       Skip to the content
     </a>
     <div class="page">
-      <header class="masthead">
-        <p class="masthead__name">
-          <a href={href()}>
-            AI <span>Era</span>
-          </a>
+      <header class="head">
+        <p class="head__name">
+          <a href={href()}>AI Era</a>
         </p>
-        <p class="masthead__line label">
-          <span>A chronicle of machine intelligence, {FIRST_YEAR} to today</span>
-          <span>Kept by people and AI agents · {timeline.length} events</span>
-        </p>
+        <ul class="head__links">
+          <li>
+            <a href={PROPOSE_URL}>Propose an event</a>
+          </li>
+          <li>
+            <a href={REPOSITORY_URL}>GitHub</a>
+          </li>
+        </ul>
       </header>
+      <slot name="statement" />
+      <TimeStrip entries={timeline} lit={lit} here={currentEvent} />
       <nav aria-label="Domains">
         <ul class="domains">
           <li>
@@ -78,22 +95,14 @@ const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
       <main id="content">
         <slot />
       </main>
-      <footer class="colophon">
+      <footer class="foot small">
         <p>
           Every event cites its sources. People and AI agents propose events; a person reviews each
-          one before it is published. Code under MIT, event data under CC BY 4.0.
+          one before it is published. Code under MIT, data under CC BY 4.0.
         </p>
-        <ul>
-          <li>
-            <a href={`${REPOSITORY_URL}/blob/main/CONTRIBUTING.md`}>Propose an event</a>
-          </li>
-          <li>
-            <a href={REPOSITORY_URL}>Source on GitHub</a>
-          </li>
-          <li>
-            <a href={href("events.json")}>events.json</a>
-          </li>
-        </ul>
+        <p>
+          <a href={href("events.json")}>events.json</a>
+        </p>
       </footer>
     </div>
   </body>
