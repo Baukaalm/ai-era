@@ -1,5 +1,5 @@
 id: 2012-alexnet
-date: 2012-09-30
+date: "2012-09-30"
 title: AlexNet wins ImageNet and starts the deep learning boom
 summary: A deep convolutional network by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton wins
   the ImageNet recognition challenge with a top-5 error of 15.3 percent against 26.2 percent for the

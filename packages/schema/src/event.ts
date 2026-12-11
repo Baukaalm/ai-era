@@ -97,9 +97,12 @@ export const eventSchema = z
       .max(3)
       .refine(hasNoDuplicates, { error: "must not repeat a domain" }),
     sources: z
-      .array(sourceSchema, { error: "must list at least one source" })
+      .array(sourceSchema, {
+        // a missing key is the commonest mistake: say what is wanted instead of "expected array"
+        error: (issue) => (issue.input === undefined ? "must list at least one source" : undefined),
+      })
       .min(1, { error: "must list at least one source" })
-      .max(5),
+      .max(5, { error: "must list at most 5 sources" }),
     related: z
       .array(eventIdSchema)
       .max(8)

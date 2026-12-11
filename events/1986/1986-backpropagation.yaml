@@ -1,5 +1,5 @@
 id: 1986-backpropagation
-date: 1986-10-09
+date: "1986-10-09"
 title: Backpropagation shows how multi-layer networks can learn
 summary: David Rumelhart, Geoffrey Hinton and Ronald Williams publish 'Learning representations by
   back-propagating errors' in Nature. The method passes the error of a network's output backwards

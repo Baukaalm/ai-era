@@ -1,5 +1,5 @@
 id: 2018-bert
-date: 2018-10-11
+date: "2018-10-11"
 title: BERT makes pre-training the standard recipe for language tasks
 summary: Google researchers release BERT, a transformer trained on plain text to fill in masked
   words using context from both sides. Fine-tuned with little extra data, the same model sets

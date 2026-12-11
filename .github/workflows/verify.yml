@@ -2,6 +2,8 @@ name: verify
 
 on:
   pull_request:
+    # labeled/unlabeled: the label maintainer-approved must take effect without a new commit
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -23,14 +25,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
+      # the two checks below run even when verify fails, so a contributor sees every problem at once
       - name: Event files keep their ids
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
           BASE_REF: ${{ github.base_ref }}
           ALLOW_EVENT_MOVES: ${{ contains(github.event.pull_request.labels.*.name, 'maintainer-approved') }}
         run: node scripts/check-event-moves.ts "origin/$BASE_REF"
       - name: Sources of added and edited events open
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
           BASE_REF: ${{ github.base_ref }}
         run: node scripts/check-links.ts --changed "origin/$BASE_REF"

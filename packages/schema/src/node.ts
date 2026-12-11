@@ -29,7 +29,9 @@ async function listFiles(directory: string): Promise<string[]> {
     entries.map(async (entry) => {
       const full = path.join(directory, entry.name);
       if (entry.isDirectory()) return listFiles(full);
-      return entry.name.startsWith(".") ? [] : [full];
+      // editor and OS droppings are not events, but a hidden event file must not slip past review
+      const isHiddenJunk = entry.name.startsWith(".") && !/\.ya?ml$/.test(entry.name);
+      return isHiddenJunk ? [] : [full];
     }),
   );
   return nested.flat().sort();
@@ -52,6 +54,10 @@ export async function loadEvents(root: string): Promise<LoadResult> {
     const file = path.relative(root, full).split(path.sep).join("/");
     if (!file.endsWith(".yaml")) {
       problems.push({ file, field: "(file)", message: "event files must end with .yaml" });
+      continue;
+    }
+    if (path.basename(file).startsWith(".")) {
+      problems.push({ file, field: "(file)", message: "event files must not be hidden" });
       continue;
     }
     const result = parseEventYaml(await readFile(full, "utf8"));

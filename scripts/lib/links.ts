@@ -16,7 +16,7 @@ const USER_AGENT = "ai-era-link-check/1.0 (+https://github.com/Baukaalm/ai-era)"
 
 export function classifyStatus(status: number): LinkResult["verdict"] {
   if (status >= 200 && status < 400) return "ok";
-  if (status === 401 || status === 403 || status === 429) return "blocked";
+  if (status === 403 || status === 429) return "blocked";
   return "dead";
 }
 

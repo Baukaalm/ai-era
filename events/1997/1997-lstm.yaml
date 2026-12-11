@@ -1,5 +1,5 @@
 id: 1997-lstm
-date: 1997-11
+date: "1997-11"
 title: Long short-term memory lets networks remember over long spans
 summary: Sepp Hochreiter and Jürgen Schmidhuber publish the LSTM, a recurrent network unit with
   gates that decide what to store, keep and forget. It solves the problem of training signals fading

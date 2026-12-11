@@ -39,8 +39,9 @@ afterAll(async () => {
 describe("classifyStatus", () => {
   it("treats 2xx and 3xx as open, bot refusals as blocked, the rest as dead", () => {
     expect([200, 204, 301, 399].map(classifyStatus)).toEqual(["ok", "ok", "ok", "ok"]);
-    expect([401, 403, 429].map(classifyStatus)).toEqual(["blocked", "blocked", "blocked"]);
-    expect([400, 404, 410, 500, 503].map(classifyStatus)).toEqual([
+    expect([403, 429].map(classifyStatus)).toEqual(["blocked", "blocked"]);
+    expect([400, 401, 404, 410, 500, 503].map(classifyStatus)).toEqual([
+      "dead",
       "dead",
       "dead",
       "dead",

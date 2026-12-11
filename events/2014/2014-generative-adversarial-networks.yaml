@@ -1,5 +1,5 @@
 id: 2014-generative-adversarial-networks
-date: 2014-06-10
+date: "2014-06-10"
 title: Generative adversarial networks pit two networks against each other
 summary: Ian Goodfellow and colleagues propose training a generator that produces samples together
   with a discriminator that tries to tell them from real data. Each improves by competing with the

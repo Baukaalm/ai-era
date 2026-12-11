@@ -1,4 +1,4 @@
-import { parse, stringify } from "yaml";
+import { Document, parse, Scalar } from "yaml";
 
 import { parseEvent, type ParseResult, type TimelineEvent } from "./event.ts";
 
@@ -31,7 +31,11 @@ export function serializeEvent(event: TimelineEvent): string {
     ...(event.related.length === 0 ? {} : { related: event.related }),
     proposed_by: event.proposed_by,
   };
-  return stringify(ordered, { lineWidth: 100 });
+  const document = new Document(ordered);
+  // quoted, so that a YAML 1.1 reader does not turn "2012-09-30" into a timestamp
+  const date = document.get("date", true);
+  if (date instanceof Scalar) date.type = Scalar.QUOTE_DOUBLE;
+  return document.toString({ lineWidth: 100 });
 }
 
 /** Where an event lives in the repository, relative to its root. */

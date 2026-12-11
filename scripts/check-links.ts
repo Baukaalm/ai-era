@@ -18,7 +18,8 @@ async function filesToCheck(args: string[]): Promise<string[]> {
     if (base === undefined) throw new Error("--changed needs a git ref, e.g. origin/main");
     const output = execFileSync(
       "git",
-      ["diff", "--name-only", "--diff-filter=AM", `${base}...HEAD`, "--", "events/"],
+      // R: a renamed file is listed under its new name, and its links are as new as any other
+      ["diff", "--name-only", "--diff-filter=AMR", `${base}...HEAD`, "--", "events/"],
       { encoding: "utf8" },
     );
     return output.split("\n").filter((line) => line.endsWith(".yaml"));
@@ -43,6 +44,7 @@ const byUrl = new Map(results.map((result) => [result.url, result]));
 const annotate = process.env.GITHUB_ACTIONS === "true";
 let dead = 0;
 let blocked = 0;
+const viaRegistry = results.filter((result) => result.detail.endsWith("DOI registered")).length;
 
 for (const [file, urls] of urlsByFile) {
   for (const url of urls) {
@@ -64,6 +66,8 @@ for (const [file, urls] of urlsByFile) {
 
 console.log(
   `${String(urlsByFile.size)} event(s), ${String(results.length)} link(s): ` +
-    `${String(results.length - dead - blocked)} open, ${String(blocked)} to check by hand, ${String(dead)} dead`,
+    `${String(results.length - dead - blocked)} open ` +
+    `(${String(viaRegistry)} of them confirmed through the DOI registry), ` +
+    `${String(blocked)} to check by hand, ${String(dead)} dead`,
 );
 process.exit(dead > 0 ? 1 : 0);

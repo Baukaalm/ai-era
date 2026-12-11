@@ -1,5 +1,5 @@
 id: 2009-imagenet
-date: 2009-06
+date: "2009-06"
 title: ImageNet gives computer vision a dataset at the scale of the web
 summary: Fei-Fei Li's group at Princeton presents ImageNet, a collection of millions of photographs
   sorted by hand into thousands of categories with the help of online crowd workers. The yearly

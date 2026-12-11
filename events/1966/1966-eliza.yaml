@@ -1,5 +1,5 @@
 id: 1966-eliza
-date: 1966-01
+date: "1966-01"
 title: ELIZA holds a conversation by matching patterns
 summary: Joseph Weizenbaum at MIT describes ELIZA, a program that answers typed sentences by
   spotting keywords and turning them back into questions. Its best-known script imitates a

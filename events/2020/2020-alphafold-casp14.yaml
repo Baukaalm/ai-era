@@ -1,5 +1,5 @@
 id: 2020-alphafold-casp14
-date: 2020-11-30
+date: "2020-11-30"
 title: AlphaFold 2 predicts protein structures with near-experimental accuracy
 summary: At the CASP14 assessment, DeepMind's AlphaFold 2 predicts the three-dimensional shapes of
   proteins from their amino-acid sequences with an accuracy comparable to laboratory methods, a

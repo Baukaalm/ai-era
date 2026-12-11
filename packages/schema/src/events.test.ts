@@ -103,6 +103,40 @@ describe("other broken events", () => {
   });
 });
 
+describe("hidden files in events/", () => {
+  it("rejects a hidden event file and ignores other dotfiles", async () => {
+    const { events, problems } = await load("hidden");
+    expect(events).toEqual([]);
+    expect(problems).toEqual([
+      {
+        file: "events/1950/.1950-hidden.yaml",
+        field: "(file)",
+        message: "event files must not be hidden",
+      },
+    ]);
+  });
+});
+
+describe("an event with six sources", () => {
+  it("is told about the limit, not about a missing source", async () => {
+    const { parseEvent } = await import("./index.ts");
+    const source = { url: "https://example.org/a", title: "A" };
+    const result = parseEvent({
+      id: "1950-many-sources",
+      date: "1950",
+      title: "An event with too many sources",
+      summary: "Six sources are one more than an event may carry, and the message must say so.",
+      domains: ["foundations"],
+      sources: Array.from({ length: 6 }, () => source),
+      proposed_by: { kind: "human" },
+    });
+    expect(result).toEqual({
+      ok: false,
+      problems: [{ field: "sources", message: "must list at most 5 sources" }],
+    });
+  });
+});
+
 describe("formatProblem", () => {
   it("puts the file and the field in front of the message", () => {
     expect(
@@ -124,6 +158,8 @@ describe("serializeEvent", () => {
     const { events } = await load("valid");
     const text = serializeEvent(events[1]?.event ?? expect.fail("fixture is missing"));
     expect(text).toContain('date: "1956"');
+    const first = events[0]?.event ?? expect.fail("fixture is missing");
+    expect(serializeEvent({ ...first, date: "1950-10-01" })).toContain('date: "1950-10-01"');
     expect([...text.matchAll(/^([a-z_]+):/gm)].map((match) => match[1])).toEqual([
       "id",
       "date",
