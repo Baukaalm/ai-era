@@ -24,6 +24,7 @@ const marks = [1700, 1750, 1800, 1850, 1900, 1950, 2000].filter((year) => year >
     <a
       href={eventHref(event.id)}
       tabindex="-1"
+      data-tick={event.id}
       title={`${formatDate(event.date)}: ${event.title}`}
       style={`left:${positionOnScale(event.date, FIRST_YEAR, to)}%`}
       class:list={[

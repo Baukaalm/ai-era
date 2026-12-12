@@ -3,6 +3,8 @@
 import { DOMAINS, FEED_LICENSE, type DomainId, type TimelineEvent } from "@ai-era/schema";
 
 import { decadeOf, formatDate } from "./format.ts";
+import type { Way } from "./propose.ts";
+import type { Day } from "./recent.ts";
 
 /** Addresses the Markdown points at. `site` is the front page, ending in a slash. */
 export interface Addresses {
@@ -158,6 +160,61 @@ export function eventMarkdown(
   ].join("\n");
 }
 
+/** /recent/: the last events to join the timeline, under the day each was added. */
+export function recentMarkdown(days: readonly Day[], { site }: Addresses): string {
+  const count = days.reduce((sum, day) => sum + day.additions.length, 0);
+  return [
+    "# Recently added",
+    "",
+    count === 0
+      ? "> The history of additions is not available in this build."
+      : `> The last ${count === 1 ? "event" : `${String(count)} events`} to join the AI Era timeline, newest first, under the day each was added.`,
+    ...days.flatMap(({ day, additions }) => [
+      "",
+      `## ${formatDate(day)}`,
+      "",
+      ...additions.map(({ event }) => eventLine(event, site)),
+    ]),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${site}recent/`,
+    `- The same as a feed: ${site}feed.xml`,
+    `- ${link("The whole timeline", markdownUrl(site))}`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
+export interface ProposePage {
+  needs: readonly string[];
+  ways: readonly Way[];
+  review: string;
+}
+
+/** /propose/: what an event needs and every way to send one. */
+export function proposeMarkdown({ needs, ways, review }: ProposePage, { site }: Addresses): string {
+  return [
+    "# Propose an event",
+    "",
+    `> ${review}`,
+    "",
+    "## What an event needs",
+    "",
+    ...needs.map((need) => `- ${need}`),
+    "",
+    "## How to send it",
+    "",
+    ...ways.map((way) => `- ${way.name}: ${way.text} ${link(way.link.text, way.link.url)}`),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${site}propose/`,
+    `- ${link("The whole timeline", markdownUrl(site))}: search it first, the event may already be there under another title`,
+    "",
+  ].join("\n");
+}
+
 /** /llms.txt: where an agent should start, in the llmstxt.org form. */
 export function llmsText(
   events: readonly TimelineEvent[],
@@ -181,6 +238,7 @@ export function llmsText(
     "",
     `- ${link("The whole timeline", markdownUrl(site))}: every event, one line each, oldest first`,
     `- ${link("events.json", `${site}events.json`)}: every event with its paragraph and sources in one file`,
+    `- ${link("Recently added", markdownUrl(`${site}recent/`))}: the last events to join the timeline, newest first; the same as an Atom feed at ${site}feed.xml`,
     "",
     "## Fields",
     "",
@@ -191,7 +249,8 @@ export function llmsText(
     "",
     "## Contributing",
     "",
-    `- ${link("How to propose an event", `${repository}/blob/main/CONTRIBUTING.md`)}: what an event needs and how it is reviewed`,
+    `- ${link("Propose an event", markdownUrl(`${site}propose/`))}: what an event needs and every way to send one`,
+    `- ${link("How to write an event file", `${repository}/blob/main/CONTRIBUTING.md`)}: the YAML of an event and how a pull request is reviewed`,
     `- ${link("ai-era-mcp", `${repository}/tree/main/packages/mcp`)}: an MCP server to search the timeline from an agent`,
     `- ${link("Repository", repository)}: one YAML file per event under events/`,
     "",

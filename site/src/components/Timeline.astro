@@ -1,6 +1,12 @@
 ---
 import { formatDate, groupByDecade } from "../lib/format.ts";
-import { domainHref, domainLabel, eventHref, type TimelineEntry } from "../lib/timeline.ts";
+import {
+  domainHref,
+  domainLabel,
+  eventHref,
+  proposeHref,
+  type TimelineEntry,
+} from "../lib/timeline.ts";
 
 interface Props {
   entries: TimelineEntry[];
@@ -16,6 +22,21 @@ const decadeId = (decade: number): string => `${String(decade)}s`;
 const railRows = centuries.reduce((rows, group) => rows + group.decades.length + 0.5, 1);
 ---
 
+{/* Shown by the script that runs it (Base.astro): without script the list is whole, with no field */}
+<form class="find" role="search" data-find hidden>
+  <label class="vh" for="find">
+    Search these events
+  </label>
+  <input
+    id="find"
+    type="search"
+    name="q"
+    placeholder={`Search ${String(entries.length)} ${entries.length === 1 ? "event" : "events"}`}
+    autocomplete="off"
+    spellcheck="false"
+  />
+  <p class="find__count small" data-find-count aria-live="polite"></p>
+</form>
 <div class="timeline">
   <nav class="years" aria-label="Decades" style={`--rows:${String(railRows)}`}>
     <div class="years__rail">
@@ -66,4 +87,9 @@ const railRows = centuries.reduce((rows, group) => rows + group.decades.length +
       ))}
     </section>
   ))}
+</div>
+<div class="empty find__none" data-find-empty hidden>
+  <p>
+    No event matches these words. <a href={proposeHref()}>Propose the one that is missing</a>
+  </p>
 </div>

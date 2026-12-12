@@ -236,6 +236,13 @@ a:focus-visible {
   font-size: 0.9375rem;
 }
 
+.strip__note a,
+.guide a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 /* Domains: a row of words */
 
 .domains {
@@ -282,9 +289,63 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+/* The search field above the list. It has no frame: the rule that opens the list is its line.
+   The script that runs it removes `hidden`; without script the field is absent. */
+
+.find {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 3.5rem 0 0;
+}
+
+.find[hidden],
+.decade[hidden] {
+  display: none;
+}
+
+.find input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  appearance: none;
+}
+
+.find input::placeholder {
+  color: var(--mid);
+  opacity: 1;
+}
+
+/* the browser's own cross: the field is cleared like any other text */
+.find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* the field in use: its line grows heavier */
+.find:focus-within {
+  box-shadow: inset 0 -1px 0 var(--fg);
+}
+
+.find__count {
+  flex: none;
+  margin: 0;
+}
+
 .timeline {
   margin: 3.5rem 0 0;
   border-bottom: 1px solid var(--fg);
+}
+
+.find:not([hidden]) + .timeline {
+  margin-top: 0;
 }
 
 /*
@@ -350,6 +411,9 @@ a:focus-visible {
   .years ol {
     position: relative;
     display: flex;
+    /* the first link keeps its padding for a thumb and still starts at the edge of the text,
+       whichever decade a search has left first */
+    margin-left: -0.5rem;
     /* room for the last decade to come out from under the fade */
     padding: 0 2.5rem 0 0;
     overflow-x: auto;
@@ -373,10 +437,6 @@ a:focus-visible {
     /* tall enough for a thumb */
     padding: 0 0.5rem;
     line-height: var(--bar);
-  }
-
-  .years li:first-child a {
-    padding-left: 0;
   }
 
   /* a jump lands below the line, not under it */
@@ -486,7 +546,8 @@ a:focus-visible {
   padding: 1.1rem 0 1.4rem;
 }
 
-.entry + .entry {
+/* a line between two entries on screen: a search hides some, and the first one left has none */
+.entry:not([hidden]) ~ .entry:not([hidden]) {
   border-top: 1px solid var(--line);
 }
 
@@ -541,6 +602,89 @@ a:focus-visible {
   text-underline-offset: 0.2em;
 }
 
+/* a search that found nothing: the block takes the place of the list, right under the field */
+.find__none {
+  margin-top: 0;
+}
+
+/* Recently added: the day on the left, the events that joined the timeline on it on the right */
+
+.recent {
+  margin: 3.5rem 0 0;
+  border-bottom: 1px solid var(--fg);
+}
+
+.day {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  border-top: 1px solid var(--fg);
+}
+
+.day__date {
+  margin: 0;
+  padding: 0.65rem 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.day ul,
+.guide ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day ul {
+  max-width: var(--measure);
+}
+
+.day li,
+.ways li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+}
+
+.day li {
+  /* wider than a row of related events: here a full date, "30 December 1958", is common */
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  padding: 0.65rem 0;
+}
+
+.day li + li {
+  border-top: 1px solid var(--line);
+}
+
+.day li time,
+.ways .small {
+  line-height: 1.85;
+}
+
+/* How to propose an event: a page of plain text */
+
+.guide {
+  max-width: var(--measure);
+  margin: 3.5rem 0 0;
+}
+
+.guide section:first-child h2 {
+  margin-top: 0;
+}
+
+.guide li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.ways p {
+  margin: 0;
+}
+
+.guide__after {
+  margin: 1.5rem 0 0;
+  color: var(--text);
+}
+
 /* One event */
 
 .article {
@@ -583,7 +727,8 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
-.article h2 {
+.article h2,
+.guide h2 {
   margin: 3rem 0 0;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--fg);
@@ -791,6 +936,7 @@ a:focus-visible {
   }
 
   .decade,
+  .day,
   .article {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -799,6 +945,11 @@ a:focus-visible {
     position: static;
     padding: 0.9rem 0 0;
     font-size: 1.4rem;
+  }
+
+  /* the date of an event above its title: side by side the title is left half the screen */
+  .day li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .article__side {
@@ -831,6 +982,7 @@ a:focus-visible {
 @media print {
   .strip,
   .strip__scale,
+  .find,
   .years,
   .theme,
   .domains,

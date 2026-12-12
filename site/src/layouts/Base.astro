@@ -6,11 +6,13 @@ import TimeStrip from "../components/TimeStrip.astro";
 import {
   DISCUSSIONS_URL,
   FEEDBACK_EMAIL,
-  PROPOSE_URL,
   REPOSITORY_URL,
   domainHref,
+  feedHref,
   getTimeline,
   href,
+  proposeHref,
+  recentHref,
   relatedTo,
 } from "../lib/timeline.ts";
 
@@ -23,6 +25,8 @@ interface Props {
   isHome?: boolean;
   /** The event page being shown: its stroke stands out on the strip. */
   currentEvent?: string;
+  /** Events to light on the strip of a page that is neither a domain nor an event. */
+  litEvents?: readonly string[];
   /** The 404 page: it has no address of its own and stays out of search engines. */
   notFound?: boolean;
 }
@@ -36,6 +40,7 @@ const {
   currentDomain,
   isHome = false,
   currentEvent,
+  litEvents,
   notFound = false,
 } = Astro.props;
 const timeline = await getTimeline();
@@ -49,7 +54,7 @@ const thread = here === undefined ? [] : relatedTo(timeline, here);
 const lit =
   currentDomain === undefined
     ? currentEvent === undefined
-      ? undefined
+      ? litEvents && new Set(litEvents)
       : new Set([currentEvent, ...thread.map((event) => event.id)])
     : new Set(
         timeline
@@ -102,6 +107,12 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
     )}
     <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/json" href={href("events.json")} title="All events" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href={feedHref()}
+      title="AI Era: new events"
+    />
     {!notFound && (
       <link rel="alternate" type="text/markdown" href={`${Astro.url.pathname}index.md`} />
     )}
@@ -121,8 +132,9 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     {isHome && <script type="application/ld+json" is:inline set:html={datasetJson} />}
-    {/* The site's only script: it applies the chosen theme before the first paint, runs the switch
-        and marks the decade on screen in the jump list. The page works without it. */}
+    {/* The site's only script: it applies the chosen theme before the first paint, runs the switch,
+        marks the decade on screen in the jump list and runs the search field above a list of
+        events. The page works without it. */}
     <script is:inline>
       {
         const root = document.documentElement;
@@ -192,6 +204,85 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           );
           for (const decade of document.querySelectorAll(".decade")) watch.observe(decade);
         });
+        // The search field above a list of events. It hides what does not match, with the decades
+        // left empty, and dims the same strokes on the strip. This script shows the field: without
+        // it there is no search, and the list is whole.
+        addEventListener("DOMContentLoaded", () => {
+          const form = document.querySelector("[data-find]");
+          if (!form) return;
+          const input = form.querySelector("input");
+          const count = form.querySelector("[data-find-count]");
+          const list = document.querySelector(".timeline");
+          const none = document.querySelector("[data-find-empty]");
+          const strip = document.querySelector("[data-strip]");
+          // words alone, without accents, case or punctuation: "godel" finds Gödel, "gpt 3" GPT-3
+          const plain = (text) =>
+            text
+              .normalize("NFD")
+              .replace(/\p{M}/gu, "")
+              .toLowerCase()
+              .replace(/[^\p{L}\p{N}]+/gu, " ");
+          const entries = [...list.querySelectorAll(".entry")].map((node) => ({
+            node,
+            id: node.dataset.event,
+            text: ` ${plain(node.textContent)}`,
+          }));
+          const decades = [...list.querySelectorAll(".decade")].map((node) => ({
+            node,
+            jump: list.querySelector(`.years a[href="#${node.id}"]`)?.parentElement,
+          }));
+          const centuries = [...list.children].filter((node) => node.matches("section"));
+          // on a domain's page the strokes of other domains are dim already, and stay so
+          const lit = strip?.classList.contains("strip--filtered") ?? false;
+          const ticks = [...(strip?.querySelectorAll("[data-tick]") ?? [])].map((node) => ({
+            node,
+            id: node.dataset.tick,
+            dim: node.classList.contains("strip__tick--dim"),
+          }));
+          const apply = () => {
+            const words = plain(input.value).split(" ").filter(Boolean);
+            const found = new Set();
+            for (const entry of entries) {
+              // from the start of a word: "turing" is not found inside "manufacturing"
+              const match = words.every((word) => entry.text.includes(` ${word}`));
+              entry.node.hidden = !match;
+              if (match) found.add(entry.id);
+            }
+            const shown = (node) => node.querySelector(".entry:not([hidden])") !== null;
+            for (const { node, jump } of decades) {
+              node.hidden = !shown(node);
+              if (jump) jump.hidden = node.hidden;
+            }
+            for (const century of centuries) century.hidden = !shown(century);
+            strip?.classList.toggle("strip--filtered", lit || words.length > 0);
+            for (const tick of ticks) {
+              tick.node.classList.toggle("strip__tick--dim", tick.dim || !found.has(tick.id));
+            }
+            count.textContent = words.length > 0 ? `${found.size} of ${entries.length}` : "";
+            list.hidden = found.size === 0;
+            none.hidden = found.size > 0;
+          };
+          // the words stay in the address, so a search can be sent to someone and survives "back"
+          const remember = () => {
+            const address = new URL(location.href);
+            const words = input.value.trim();
+            if (words === "") address.searchParams.delete("q");
+            else address.searchParams.set("q", words);
+            try {
+              history.replaceState(history.state, "", address);
+            } catch {}
+          };
+          input.addEventListener("input", apply);
+          input.addEventListener("change", remember);
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            remember();
+          });
+          const asked = new URLSearchParams(location.search).get("q");
+          if (asked) input.value = asked;
+          form.hidden = false;
+          apply();
+        });
       }
     </script>
     {/* Visit counter: GoatCounter, no cookies, no personal data; the page works without it. */}
@@ -213,7 +304,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
         </p>
         <ul class="head__links">
           <li>
-            <a href={PROPOSE_URL}>Propose an event</a>
+            <a href={proposeHref()}>Propose an event</a>
           </li>
           <li>
             <a href={REPOSITORY_URL}>GitHub</a>
@@ -270,8 +361,10 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           <a href={`mailto:${FEEDBACK_EMAIL}?subject=AI%20Era`} data-feedback>
             Feedback
           </a>
+          <a href={recentHref()}>Recently added</a>
           <a href={DISCUSSIONS_URL}>Discussions</a>
           <a href={href("events.json")}>events.json</a>
+          <a href={feedHref()}>feed.xml</a>
           <a href={href("llms.txt")}>llms.txt</a>
         </p>
       </footer>

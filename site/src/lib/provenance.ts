@@ -7,6 +7,8 @@ import type { ProposedBy } from "@ai-era/schema";
 export interface AddingCommit {
   sha: string;
   author: string;
+  /** When the commit landed, as git wrote it: "2026-12-13T01:35:39+05:00". */
+  date: string;
   /** The pull request a squash merge names in its subject, e.g. "Add X (#12)". */
   pullRequest?: number;
 }
@@ -29,7 +31,7 @@ export interface Provenance {
 const HEADER = "\u0000";
 
 /**
- * Reads `git log --diff-filter=A --name-only --format=%x00%H%x09%an%x09%s -- events`.
+ * Reads `git log --diff-filter=A --name-only --format=%x00%H%x09%an%x09%cI%x09%s -- events`.
  * A file added more than once keeps its first (oldest) commit: that is when it joined the timeline.
  */
 export function parseAddLog(log: string): Map<string, AddingCommit> {
@@ -37,9 +39,9 @@ export function parseAddLog(log: string): Map<string, AddingCommit> {
   let current: AddingCommit | undefined;
   for (const line of log.split("\n")) {
     if (line.startsWith(HEADER)) {
-      const [sha = "", author = "", subject = ""] = line.slice(1).split("\t");
-      const match = /\(#(\d+)\)\s*$/.exec(subject);
-      current = { sha, author, ...(match?.[1] ? { pullRequest: Number(match[1]) } : {}) };
+      const [sha = "", author = "", date = "", ...subject] = line.slice(1).split("\t");
+      const match = /\(#(\d+)\)\s*$/.exec(subject.join("\t"));
+      current = { sha, author, date, ...(match?.[1] ? { pullRequest: Number(match[1]) } : {}) };
     } else if (line.trim() !== "" && current) {
       // the log runs newest first, so a later line for the same file is the older commit
       byFile.set(line.trim(), current);
@@ -88,7 +90,14 @@ export async function readAddLog(root: string): Promise<Map<string, AddingCommit
   try {
     const { stdout } = await run(
       "git",
-      ["log", "--diff-filter=A", "--name-only", "--format=%x00%H%x09%an%x09%s", "--", "events"],
+      [
+        "log",
+        "--diff-filter=A",
+        "--name-only",
+        "--format=%x00%H%x09%an%x09%cI%x09%s",
+        "--",
+        "events",
+      ],
       { cwd: root, maxBuffer: 64 * 1024 * 1024 },
     );
     return parseAddLog(stdout);

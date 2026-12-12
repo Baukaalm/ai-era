@@ -62,6 +62,9 @@ kind of talk has its place:
 - **[Q&A](https://github.com/Baukaalm/ai-era/discussions/categories/q-a)**: how to contribute, read
   the data or connect an agent.
 
+No GitHub account? https://eraofai.org/propose/ opens a letter with the same questions as the
+"Missing events" form.
+
 A discussion settles what should change; the change itself is still a pull request with a source.
 Bugs in the code go to [issues](https://github.com/Baukaalm/ai-era/issues).
 

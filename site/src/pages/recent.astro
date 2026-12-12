@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatDate } from "../lib/format.ts";
+import { groupByDay } from "../lib/recent.ts";
+import { eventHref, feedHref, getRecent } from "../lib/timeline.ts";
+
+const additions = await getRecent();
+const days = groupByDay(additions);
+const count = additions.length === 1 ? "event" : `${String(additions.length)} events`;
+---
+
+<Base
+  title="Recently added"
+  description="The last events to join the AI Era timeline, newest first, under the day each was added."
+  litEvents={additions.map(({ event }) => event.id)}
+>
+  <h1 class="statement" slot="statement">
+    Recently added.{" "}
+    <span class="statement--plain">
+      {additions.length === 0 ? "Nothing to show." : `The last ${count} to join the timeline.`}
+    </span>
+  </h1>
+  <p class="strip__note" slot="strip-note">
+    New events also come as a feed: <a href={feedHref()}>feed.xml</a>
+  </p>
+  {days.length === 0 ? (
+    <div class="empty" data-empty>
+      <p>The history of additions is not available in this build.</p>
+    </div>
+  ) : (
+    <div class="recent" data-recent>
+      {days.map(({ day, additions: added }) => (
+        <section class="day">
+          <h2 class="day__date">
+            <time datetime={day}>{formatDate(day)}</time>
+          </h2>
+          <ul>
+            {added.map(({ event }) => (
+              <li data-added={event.id}>
+                <time class="small" datetime={event.date}>
+                  {formatDate(event.date)}
+                </time>
+                <a href={eventHref(event.id)}>{event.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
+</Base>

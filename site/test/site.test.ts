@@ -228,7 +228,205 @@ describe("the domain filter (brief, criterion 3)", () => {
     expect(text(empty)).toContain("No events in this domain yet.");
     const propose = empty?.querySelector("a");
     expect(text(propose)).toBe("Propose an event");
-    expect(propose?.getAttribute("href")).toBe(`${REPO}/discussions/new?category=missing-events`);
+    expect(propose?.getAttribute("href")).toBe(`${BASE}propose/`);
+  });
+});
+
+describe("the search field above a list of events", () => {
+  it("waits, hidden, for the script that runs it, on the timeline and on a domain", async () => {
+    for (const [route, placeholder] of [
+      ["", "Search 3 events"],
+      ["domain/vision", "Search 1 event"],
+    ] as const) {
+      const document = await page(fixtureSite, route);
+      const form = document.querySelector("form[data-find]");
+      // without script the list is whole and there is no field to mislead a reader
+      expect(form?.hasAttribute("hidden"), route).toBe(true);
+      expect(form?.getAttribute("role"), route).toBe("search");
+      const input = form?.querySelector('input[type="search"]');
+      expect(input?.getAttribute("placeholder"), route).toBe(placeholder);
+      expect(text(form?.querySelector(`label[for="${input?.id ?? ""}"]`)), route).toBe(
+        "Search these events",
+      );
+      // the field stands right above the list it searches
+      expect(form?.nextElementSibling?.classList.contains("timeline"), route).toBe(true);
+    }
+  });
+
+  it("offers to propose the event when nothing matches", async () => {
+    const home = await page(fixtureSite, "");
+    const none = home.querySelector("[data-find-empty]");
+    expect(none?.hasAttribute("hidden")).toBe(true);
+    expect(text(none)).toContain("No event matches these words.");
+    expect(none?.querySelector("a")?.getAttribute("href")).toBe(`${BASE}propose/`);
+  });
+
+  it("is absent where there is no list to search", async () => {
+    for (const route of ["events/1950-turing-test", "domain/robotics", "recent", "propose"]) {
+      const document = await page(fixtureSite, route);
+      expect(document.querySelector("[data-find]"), route).toBeNull();
+      expect(document.querySelector("[data-find-empty]"), route).toBeNull();
+    }
+  });
+
+  it("gives the script the id of every stroke and of every entry, to dim one with the other", async () => {
+    const home = await page(realSite, "");
+    const strokes = home
+      .querySelectorAll("[data-strip] a")
+      .map((stroke) => stroke.getAttribute("data-tick"));
+    expect(strokes).toEqual(ids(home));
+    const script = text(home.querySelector("head script:not([src]):not([type])"));
+    expect(script).toContain("[data-find]");
+    expect(script).toContain("[data-tick]");
+  });
+});
+
+describe("what joined the timeline lately", () => {
+  const read = (site: string, file: string): Promise<string> =>
+    readFile(path.join(site, file), "utf8");
+
+  it("lists the last additions under the day each was added, newest first", async () => {
+    const recent = await page(realSite, "recent");
+    expect(text(recent.querySelector("main h1"))).toMatch(
+      /^Recently added\.\s+The last 30 events to join the timeline\.$/,
+    );
+    const days = recent
+      .querySelectorAll("[data-recent] .day__date time")
+      .map((day) => day.getAttribute("datetime") ?? "");
+    expect(days.length).toBeGreaterThan(0);
+    expect(days.every((day) => /^\d{4}-\d{2}-\d{2}$/.test(day))).toBe(true);
+    expect(days).toEqual([...new Set(days)].sort().reverse());
+    const rows = recent.querySelectorAll("[data-recent] li[data-added]");
+    expect(rows).toHaveLength(30);
+    const home = await page(realSite, "");
+    const known = new Set(ids(home));
+    for (const row of rows) {
+      const id = row.getAttribute("data-added") ?? "";
+      expect(known.has(id), id).toBe(true);
+      expect(row.querySelector("a")?.getAttribute("href")).toBe(`${BASE}events/${id}/`);
+      // the date in a row is the date of the event, not of its addition
+      expect(row.querySelector("time")?.getAttribute("datetime")).toBe(
+        home.querySelector(`.entry[data-event="${id}"] time`)?.getAttribute("datetime"),
+      );
+    }
+    // the strip shows where in three centuries the additions fell
+    expect(recent.querySelectorAll("[data-strip] a:not(.strip__tick--dim)")).toHaveLength(30);
+    expect(recent.querySelector(".strip__note a")?.getAttribute("href")).toBe(`${BASE}feed.xml`);
+  });
+
+  it("says so where the build has no history to read", async () => {
+    const recent = await page(fixtureSite, "recent");
+    expect(text(recent.querySelector("[data-empty]"))).toBe(
+      "The history of additions is not available in this build.",
+    );
+    expect(recent.querySelector("[data-recent]")).toBeNull();
+    expect(await read(fixtureSite, "recent/index.md")).toContain(
+      "> The history of additions is not available in this build.",
+    );
+    // and the front page does not name a day it does not know
+    expect((await page(fixtureSite, "")).querySelector("[data-last-added]")).toBeNull();
+  });
+
+  it("serves the same additions as an Atom feed that every page announces", async () => {
+    const feed = parse(await read(realSite, "feed.xml"));
+    expect(feed.querySelector("feed")?.getAttribute("xmlns")).toBe("http://www.w3.org/2005/Atom");
+    expect(feed.querySelector('feed > link[rel="self"]')?.getAttribute("href")).toBe(
+      "https://eraofai.org/feed.xml",
+    );
+    const entries = feed.querySelectorAll("entry");
+    const recent = await page(realSite, "recent");
+    expect(entries.map((entry) => text(entry.querySelector("id")))).toEqual(
+      recent
+        .querySelectorAll("li[data-added]")
+        .map((row) => `https://eraofai.org/events/${row.getAttribute("data-added") ?? ""}/`),
+    );
+    const stamps = entries.map((entry) => text(entry.querySelector("updated")));
+    expect(
+      stamps.every((stamp) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(stamp)),
+    ).toBe(true);
+    expect(stamps).toEqual([...stamps].sort().reverse());
+    expect(text(feed.querySelector("feed > updated"))).toBe(stamps[0]);
+    for (const route of ["", "events/1950-turing-test", "recent", "propose"]) {
+      const announced = (await page(realSite, route)).querySelector(
+        'head link[rel="alternate"][type="application/atom+xml"]',
+      );
+      expect(announced?.getAttribute("href"), route).toBe(`${BASE}feed.xml`);
+    }
+    // a feed with nothing in it is still a feed
+    const empty = parse(await read(fixtureSite, "feed.xml"));
+    expect(empty.querySelectorAll("entry")).toHaveLength(0);
+    expect(text(empty.querySelector("feed > updated"))).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
+
+  it("names the day of the last addition on the front page and links the list from every foot", async () => {
+    const home = await page(realSite, "");
+    const last = home.querySelector(".strip__note a[data-last-added]");
+    expect(last?.getAttribute("href")).toBe(`${BASE}recent/`);
+    const day = (await page(realSite, "recent")).querySelector(".day__date time");
+    expect(text(last)).toBe(`Last added on ${text(day)}`);
+    for (const route of ["", "events/1950-turing-test", "propose"]) {
+      const foot = (await page(realSite, route)).querySelectorAll(".foot__links a");
+      expect(foot.map((link) => [text(link), link.getAttribute("href")])).toEqual(
+        expect.arrayContaining([
+          ["Recently added", `${BASE}recent/`],
+          ["feed.xml", `${BASE}feed.xml`],
+        ]),
+      );
+    }
+  });
+});
+
+describe("proposing an event", () => {
+  it("opens the site's own page from the head of every page", async () => {
+    for (const route of ["", "events/1950-turing-test", "domain/vision", "recent"]) {
+      const link = (await page(fixtureSite, route)).querySelector(".head__links a");
+      expect(text(link), route).toBe("Propose an event");
+      expect(link?.getAttribute("href"), route).toBe(`${BASE}propose/`);
+    }
+  });
+
+  it("says what an event needs and offers four ways to send one, one of them without GitHub", async () => {
+    const propose = await page(fixtureSite, "propose");
+    expect(text(propose.querySelector("main h1"))).toContain("Propose an event.");
+    expect(propose.querySelectorAll("[data-propose] section:first-child li")).toHaveLength(3);
+    const ways = Object.fromEntries(
+      propose
+        .querySelectorAll("[data-way]")
+        .map((way) => [way.getAttribute("data-way"), way.querySelector("a")]),
+    );
+    expect(Object.keys(ways)).toEqual(["form", "email", "pull-request", "agent"]);
+    expect(ways.form?.getAttribute("href")).toBe(`${REPO}/discussions/new?category=missing-events`);
+    expect(ways["pull-request"]?.getAttribute("href")).toBe(
+      `${REPO}/blob/main/CONTRIBUTING.md#adding-an-event`,
+    );
+    expect(ways.agent?.getAttribute("href")).toBe(`${REPO}/tree/main/packages/mcp`);
+    // the letter opens with the questions of the form, and the address is there to copy
+    expect(text(ways.email)).toBe("Write to baur3dn@gmail.com");
+    const letter = new URL(ways.email?.getAttribute("href") ?? "");
+    expect(letter.protocol).toBe("mailto:");
+    expect(letter.pathname).toBe("baur3dn@gmail.com");
+    expect(letter.searchParams.get("subject")).toBe("AI Era: a missing event");
+    expect(letter.searchParams.get("body")?.split("\r\n").filter(Boolean)).toEqual([
+      "When it happened (a year, a month or a day, 1700 or later):",
+      "What happened and why it belongs on the timeline (two or three sentences):",
+      "Sources (links that open):",
+    ]);
+    expect(text(propose.querySelector(".guide__after"))).toContain(
+      "A person reads every proposal and opens its sources before anything is published.",
+    );
+    expect(propose.querySelector(".guide__after a")?.getAttribute("href")).toBe(BASE);
+  });
+
+  it("says the same in Markdown", async () => {
+    const twin = await readFile(path.join(fixtureSite, "propose/index.md"), "utf8");
+    expect(twin.startsWith("# Propose an event\n")).toBe(true);
+    expect(twin).toContain("- A date: a year, a month or a day, 1700 or later.");
+    expect(twin).toContain(`[Open the form](${REPO}/discussions/new?category=missing-events)`);
+    // no bare bracket in the address of the letter: it would end the Markdown link early
+    expect(twin).toMatch(
+      /\[Write to baur3dn@gmail\.com\]\(mailto:baur3dn@gmail\.com\?[^()\s]+\)\n/,
+    );
+    expect(twin).toContain("- This page in HTML: https://eraofai.org/propose/");
   });
 });
 
@@ -393,7 +591,7 @@ describe("what an AI agent reads", () => {
     readFile(path.join(site, file), "utf8");
 
   it("offers every page in Markdown at the same address plus index.md", async () => {
-    for (const address of ["", "domain/vision/", "events/2012-alexnet/"]) {
+    for (const address of ["", "domain/vision/", "events/2012-alexnet/", "recent/", "propose/"]) {
       const document = await page(fixtureSite, address);
       const alternate = document.querySelector('head link[rel="alternate"][type="text/markdown"]');
       expect(alternate?.getAttribute("href")).toBe(`${BASE}${address}index.md`);
@@ -443,6 +641,9 @@ describe("what an AI agent reads", () => {
     expect(llms.startsWith("# AI Era\n\n> ")).toBe(true);
     expect(llms).toContain("- [The whole timeline](https://eraofai.org/index.md)");
     expect(llms).toContain("- [events.json](https://eraofai.org/events.json)");
+    expect(llms).toContain("- [Recently added](https://eraofai.org/recent/index.md)");
+    expect(llms).toContain("https://eraofai.org/feed.xml");
+    expect(llms).toContain("- [Propose an event](https://eraofai.org/propose/index.md)");
     // the signal belongs to a group that has a rule, or parsers merge it away
     expect(await read(fixtureSite, "robots.txt")).toBe(
       [
@@ -458,6 +659,8 @@ describe("what an AI agent reads", () => {
     expect(sitemap).toContain("<loc>https://eraofai.org/</loc>");
     expect(sitemap).toContain("<loc>https://eraofai.org/domain/vision/</loc>");
     expect(sitemap).toContain("<loc>https://eraofai.org/events/2012-alexnet/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/recent/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/propose/</loc>");
   });
 });
 
@@ -542,7 +745,7 @@ describe("the site as a whole", () => {
   });
 
   it("keeps the heading of every page inside its main landmark", async () => {
-    for (const address of ["", "domain/vision", "events/1950-turing-test"]) {
+    for (const address of ["", "domain/vision", "events/1950-turing-test", "recent", "propose"]) {
       const document = await page(fixtureSite, address);
       expect(document.querySelectorAll("main")).toHaveLength(1);
       expect(document.querySelectorAll("main h1")).toHaveLength(1);
@@ -569,7 +772,11 @@ describe("the site as a whole", () => {
     const before1800 = years.filter((year) => year < 1800).length;
     const since2000 = years.filter((year) => year >= 2000).length;
     const note = home.querySelector(".strip__scale + p.strip__note");
-    expect(text(note)).toBe(`${before1800} events before 1800. ${since2000} events since 2000.`);
+    expect(text(note).replace(/\s+/g, " ")).toMatch(
+      new RegExp(
+        `^${String(before1800)} events before 1800\\. ${String(since2000)} events since 2000\\. Last added on \\d{1,2} \\w+ \\d{4} ?\\.$`,
+      ),
+    );
     const event = await page(realSite, "/events/1950-turing-test/");
     expect(event.querySelector(".strip__note")).toBeNull();
   });
@@ -678,7 +885,7 @@ describe("the site as a whole", () => {
     expect(event.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
   });
 
-  it("ships one inline script, for the theme switch and the decade on screen, and loads only the visit counter", async () => {
+  it("ships one inline script, for the theme switch, the decade on screen and the search, and loads only the visit counter", async () => {
     for (const file of await htmlFiles(realSite)) {
       const document = parse(await readFile(file, "utf8"));
       // a description of the data for search engines is not a program
