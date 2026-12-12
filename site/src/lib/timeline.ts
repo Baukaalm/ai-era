@@ -78,13 +78,20 @@ export function editUrl(file: string): string {
   return `${REPOSITORY_URL}/edit/main/${file}`;
 }
 
-export function discussUrl(event: TimelineEvent): string {
-  const title = encodeURIComponent(`[${event.id}] ${event.title}`);
-  return `${REPOSITORY_URL}/discussions/new?category=general&title=${title}`;
+export const DISCUSSIONS_URL = `${REPOSITORY_URL}/discussions`;
+
+/** A new discussion about one event, in the category kept for that; its form takes the address. */
+export function discussUrl(event: TimelineEvent, page: string): string {
+  const query = new URLSearchParams({
+    category: "events",
+    title: `[${event.id}] ${event.title}`,
+    event: page,
+  });
+  return `${DISCUSSIONS_URL}/new?${query.toString()}`;
 }
 
 export function discussionsSearchUrl(id: string): string {
-  return `${REPOSITORY_URL}/discussions?discussions_q=${encodeURIComponent(id)}`;
+  return `${DISCUSSIONS_URL}?discussions_q=${encodeURIComponent(id)}`;
 }
 
 export const PROPOSE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md#adding-an-event`;

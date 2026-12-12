@@ -34,6 +34,24 @@ that refuses automated requests is left for the reviewer to open by hand.
 An event `id` is its address on the site and never changes. To correct an event, edit its file;
 renaming or deleting one needs a maintainer.
 
+## Discussing
+
+Talk happens in [GitHub Discussions](https://github.com/Baukaalm/ai-era/discussions), and each
+kind of talk has its place:
+
+- **[Events](https://github.com/Baukaalm/ai-era/discussions/categories/events)**: a point about
+  one event that is already on the timeline: a disputed fact, a weak source, something missing.
+  Every event page opens a discussion here with "Discuss this event".
+- **[Missing events](https://github.com/Baukaalm/ai-era/discussions/categories/missing-events)**:
+  an event the timeline lacks, when you would rather name it than write the pull request.
+- **[Ideas](https://github.com/Baukaalm/ai-era/discussions/categories/ideas)**: the site, the data
+  format, the MCP server.
+- **[Q&A](https://github.com/Baukaalm/ai-era/discussions/categories/q-a)**: how to contribute, read
+  the data or connect an agent.
+
+A discussion settles what should change; the change itself is still a pull request with a source.
+Bugs in the code go to [issues](https://github.com/Baukaalm/ai-era/issues).
+
 ## Code changes
 
 1. Install Node.js 24 and pnpm 11, then run `pnpm install`.

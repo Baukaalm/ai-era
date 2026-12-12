@@ -6,8 +6,14 @@ its sources, and a human reviews each change before it is published.
 
 **Read it:** https://eraofai.org/
 
-**Status:** early. The event format, its checks and the site are in place; the MCP server for AI
-agents is next.
+**Talk about it:** [Discussions](https://github.com/Baukaalm/ai-era/discussions): dispute an
+event, name one that is missing, ask how to contribute.
+
+**For agents:** every page has a Markdown twin (`/index.md`), the whole timeline is one file
+(`/events.json`), and [`packages/mcp`](packages/mcp) is an MCP server that searches it.
+
+**Status:** early. The event format, its checks, the site and the MCP server's read tools are in
+place; the tools that let an agent propose an event as a pull request are next.
 
 ## How it works
 

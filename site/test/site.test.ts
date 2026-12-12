@@ -246,9 +246,14 @@ describe("the event page (brief, criterion 4)", () => {
   it("links to the discussion and to the file on GitHub", async () => {
     const event = await page(fixtureSite, "events/1950-turing-test");
     const discuss = event.querySelector('a[data-action="discuss"]')?.getAttribute("href");
-    expect(discuss).toBe(
-      `${REPO}/discussions/new?category=general&title=${encodeURIComponent("[1950-turing-test] Turing proposes the imitation game")}`,
-    );
+    // the discussion opens in the category for events, with its form already pointing at the page
+    const target = new URL(discuss ?? "");
+    expect(`${target.origin}${target.pathname}`).toBe(`${REPO}/discussions/new`);
+    expect(Object.fromEntries(target.searchParams)).toEqual({
+      category: "events",
+      title: "[1950-turing-test] Turing proposes the imitation game",
+      event: "https://eraofai.org/events/1950-turing-test/",
+    });
     expect(event.querySelector('a[data-action="edit"]')?.getAttribute("href")).toBe(
       `${REPO}/edit/main/events/1950/1950-turing-test.yaml`,
     );

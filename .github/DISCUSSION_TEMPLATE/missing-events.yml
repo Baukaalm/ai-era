@@ -1,0 +1,44 @@
+title: "Missing: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way to add an event is a pull request: [how to write one](https://github.com/Baukaalm/ai-era/blob/main/CONTRIBUTING.md#adding-an-event). Use this form when you would rather name the event and leave the writing to someone else. Search the [timeline](https://eraofai.org/) first: it may already be there under another title.
+  - type: input
+    id: date
+    attributes:
+      label: When it happened
+      description: A year, a month or a day, 1700 or later.
+      placeholder: "1966-11"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and why it belongs on the timeline
+      description: Two or three sentences. What changed because of it?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: A primary source, or two independent secondary ones. An event without a source cannot be published.
+    validations:
+      required: true
+  - type: dropdown
+    id: fields
+    attributes:
+      label: Fields
+      multiple: true
+      options:
+        - Foundations
+        - Hardware
+        - Learning
+        - Language
+        - Vision
+        - Robotics
+        - Science & medicine
+        - Arts & media
+        - Economy & work
+        - Policy & safety

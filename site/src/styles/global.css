@@ -577,6 +577,12 @@ a:focus-visible {
   max-width: 36rem;
 }
 
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
 /* Not found */
 
 .lost {

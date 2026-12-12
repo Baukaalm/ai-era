@@ -3,7 +3,14 @@ import { DOMAINS, type DomainId } from "@ai-era/schema";
 
 import "../styles/global.css";
 import TimeStrip from "../components/TimeStrip.astro";
-import { PROPOSE_URL, REPOSITORY_URL, domainHref, getTimeline, href } from "../lib/timeline.ts";
+import {
+  DISCUSSIONS_URL,
+  PROPOSE_URL,
+  REPOSITORY_URL,
+  domainHref,
+  getTimeline,
+  href,
+} from "../lib/timeline.ts";
 
 interface Props {
   title: string;
@@ -177,8 +184,10 @@ const shareTitle = isHome ? "The timeline of artificial intelligence since 1700"
           Every event cites its sources. People and AI agents propose events; a person reviews each
           one before it is published. Code under MIT, data under CC BY 4.0.
         </p>
-        <p>
+        <p class="foot__links">
+          <a href={DISCUSSIONS_URL}>Discussions</a>
           <a href={href("events.json")}>events.json</a>
+          <a href={href("llms.txt")}>llms.txt</a>
         </p>
       </footer>
     </div>

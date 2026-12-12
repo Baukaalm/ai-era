@@ -28,6 +28,7 @@ const related = event.related.flatMap(
   (id) => timeline.find((other) => other.event.id === id)?.event ?? [],
 );
 const provenance = (await getProvenance())(entry);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <Base title={event.title} description={event.summary} currentEvent={event.id}>
@@ -115,7 +116,7 @@ const provenance = (await getProvenance())(entry);
     </section>
 
     <p class="actions">
-      <a href={discussUrl(event)} data-action="discuss">Discuss this event</a>
+      <a href={discussUrl(event, canonical)} data-action="discuss">Discuss this event</a>
       <a href={discussionsSearchUrl(event.id)}>Existing discussions</a>
       <a href={editUrl(file)} data-action="edit">Correct or extend it on GitHub</a>
     </p>

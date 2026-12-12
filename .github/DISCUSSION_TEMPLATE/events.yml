@@ -1,0 +1,38 @@
+title: "[event id] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One discussion per point about one event. If you already know the fix, you can make it yourself: every event page links to its file under "Correct or extend it on GitHub".
+  - type: input
+    id: event
+    attributes:
+      label: Event
+      description: The address of its page on the timeline.
+      placeholder: https://eraofai.org/events/1950-turing-test/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about
+      options:
+        - A fact is wrong or disputed
+        - Something important is missing
+        - A source is weak, dead or misread
+        - How the event should be read
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: point
+    attributes:
+      label: Your point
+      description: What should change, or what you want others to weigh in on.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links that support it. A correction is merged only with a source that a reviewer can open.
