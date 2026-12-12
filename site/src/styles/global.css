@@ -309,15 +309,20 @@ a:focus-visible {
   color: var(--mid);
 }
 
-/* the script marks the decade on screen with aria-current; :target-current does it without one */
+/* The script marks the decade on screen with aria-current; :target-current does it without one.
+   The two stay in separate rules: a browser that does not know :target-current (Safari) drops
+   every selector listed with it, and the mark would vanish there. */
 .years a:hover,
-.years a:target-current,
 .years a[aria-current] {
   color: var(--fg);
 }
 
-.years a:target-current,
 .years a[aria-current] {
+  font-weight: 700;
+}
+
+.years a:target-current {
+  color: var(--fg);
   font-weight: 700;
 }
 

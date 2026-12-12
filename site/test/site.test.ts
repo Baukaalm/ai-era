@@ -518,6 +518,22 @@ describe("the site as a whole", () => {
     );
   });
 
+  it("keeps selectors Safari does not know in rules of their own", async () => {
+    // one unknown selector in a list makes a browser drop the whole rule
+    const assets = path.join(realSite, "_astro");
+    const css = (
+      await Promise.all(
+        (await readdir(assets))
+          .filter((name) => name.endsWith(".css"))
+          .map((name) => readFile(path.join(assets, name), "utf8")),
+      )
+    ).join("\n");
+    const lists = [...css.matchAll(/([^{}]+)\{/g)].map((match) => match[1] ?? "");
+    const mixed = lists.filter((list) => list.includes(":target-current") && list.includes(","));
+    expect(mixed).toEqual([]);
+    expect(css).toContain(".years a[aria-current]");
+  });
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
     const home = await page(realSite, "/");
     const blocks = home.querySelectorAll('script[type="application/ld+json"]');
