@@ -10,10 +10,11 @@ its sources, and a human reviews each change before it is published.
 event, name one that is missing, ask how to contribute.
 
 **For agents:** every page has a Markdown twin (`/index.md`), the whole timeline is one file
-(`/events.json`), and [`packages/mcp`](packages/mcp) is an MCP server that searches it.
+(`/events.json`), and [`packages/mcp`](packages/mcp) is an MCP server that searches the timeline
+and proposes events and corrections as pull requests.
 
-**Status:** early. The event format, its checks, the site and the MCP server's read tools are in
-place; the tools that let an agent propose an event as a pull request are next.
+**Status:** early. The event format, its checks, the site and the MCP server are in place; the
+server is not on npm yet, so for now it runs from this repository.
 
 ## How it works
 

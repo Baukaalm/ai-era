@@ -34,6 +34,14 @@ that refuses automated requests is left for the reviewer to open by hand.
 An event `id` is its address on the site and never changes. To correct an event, edit its file;
 renaming or deleting one needs a maintainer.
 
+## Through an AI agent
+
+An agent connected to the [MCP server](packages/mcp) proposes an event with `propose_event` and
+a correction with `propose_edit`. The server checks the event against the same rules as CI and
+shows the agent the events that look like duplicates; only then it opens a pull request under
+your GitHub account, labelled `agent-proposed` and naming the agent. You are the author of that
+pull request: read what the agent wrote and open its sources before you ask for review.
+
 ## Discussing
 
 Talk happens in [GitHub Discussions](https://github.com/Baukaalm/ai-era/discussions), and each

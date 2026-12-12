@@ -5,10 +5,9 @@ renders the timeline; an MCP server lets AI agents search it and propose events 
 that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site https://eraofai.org on
 GitHub Pages.
 
-`events/`, `packages/schema`, `site/` and the read tools of `packages/mcp` exist; the tools that
-propose events arrive next. The order and the acceptance criteria are in
-`docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
-behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
+`events/`, `packages/schema`, `site/` and `packages/mcp` exist. The order and the acceptance
+criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons behind the architecture
+in `docs/design/2026-12-12-ai-era-timeline.md`.
 
 ## Commands
 
@@ -37,8 +36,13 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
   built HTML: add a check there for anything a visitor must see.
 - `packages/mcp` is the npm package `ai-era-mcp`: a stdio MCP server that reads the site's
-  `events.json` (shape in `packages/schema/src/feed.ts`). Its tests drive it through a real MCP
-  client, in memory and over stdio; `build.ts` bundles it, with the schema inlined, into `dist/`.
+  `events.json` (shape in `packages/schema/src/feed.ts`) and proposes events through the GitHub
+  REST API (`src/github.ts`, plain `fetch`). Its tests drive it through a real MCP client, in
+  memory and over stdio, with GitHub played by a fake in `src/propose.test.ts`; `build.ts`
+  bundles it, with the schema inlined, into `dist/`.
+- A pull request opened by the server carries `AGENT_MARKER` (`packages/mcp/src/propose.ts`) in
+  its description; `.github/workflows/label-agent-pr.yml` reads that line and adds the label
+  `agent-proposed`. Change the marker in both places at once.
 - `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.

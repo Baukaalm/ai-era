@@ -1,0 +1,30 @@
+name: label agent pull requests
+
+# Runs with the repository's own token even for pull requests from forks, which is why it must
+# never check out or run anything from the pull request: it reads the description and nothing else.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add agent-proposed when the description carries the marker of ai-era-mcp
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          # passed through the environment, never pasted into the script: the text is the author's
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -qF -- '<!-- ai-era:agent-proposed -->'; then
+            gh api --method POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=agent-proposed" --silent
+            echo "labelled #$NUMBER"
+          else
+            echo "no marker in #$NUMBER"
+          fi
