@@ -1,0 +1,26 @@
+id: 1987-vamors-autobahn
+date: "1987"
+title: A van steers itself along an empty autobahn by camera at 96 km/h
+summary: VaMoRs, a five-ton Mercedes van fitted with cameras and computers by Ernst Dickmanns's
+  group at the Bundeswehr University Munich, drives itself along an empty stretch of Bavarian
+  autobahn not yet open to traffic, reaching 96 kilometres per hour. Computers of the time are far
+  too slow to study whole images, so the system keeps a model of the road in space and time and
+  attends only to the details that matter most. The runs bring Daimler and the European Prometheus
+  programme behind the work, and in 1994 the group's cars drive in ordinary traffic near Paris.
+domains:
+  - robotics
+  - vision
+sources:
+  - url: https://dyna-vision.de/home/review-2020/firsts-in-real-time-vision-with-the-test-vehicle-vamors-1986-to-2003/
+    title: "Ernst D. Dickmanns: Firsts in real-time vision with the test vehicle VaMoRs, 1986 to 2003"
+  - url: https://www.politico.eu/article/delf-driving-car-born-1986-ernst-dickmanns-mercedes/
+    title: "Politico: The man who invented the self-driving car (in 1986)"
+  - url: https://en.wikipedia.org/wiki/Ernst_Dickmanns
+    title: "Wikipedia: Ernst Dickmanns"
+related:
+  - 1979-stanford-cart
+  - 1989-alvinn
+  - 1995-no-hands-across-america
+proposed_by:
+  kind: agent
+  agent: Claude
