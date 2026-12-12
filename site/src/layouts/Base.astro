@@ -281,15 +281,6 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
             remember();
             input.focus();
           });
-          // a word under the field fills it in place, without loading the page again
-          for (const example of form.querySelectorAll("[data-find-try]")) {
-            example.addEventListener("click", (event) => {
-              event.preventDefault();
-              input.value = example.dataset.findTry;
-              apply();
-              remember();
-            });
-          }
           input.addEventListener("change", remember);
           form.addEventListener("submit", (event) => {
             event.preventDefault();

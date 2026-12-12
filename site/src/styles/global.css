@@ -293,21 +293,10 @@ a:focus-visible {
    The script that runs it removes `hidden`; without script the field is absent. */
 
 .find {
-  margin: 3.5rem 0 0;
-}
-
-.find__label {
-  display: block;
-  margin: 0 0 0.5rem;
-}
-
-/* A plain frame, like the button to the top: it reads as a field at first sight */
-.find__box {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0 1rem;
-  border: 1px solid var(--fg);
+  margin: 3.5rem 0 0;
 }
 
 .find__clear {
@@ -329,24 +318,9 @@ a:focus-visible {
   display: none;
 }
 
-.find__try {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.9rem;
-  margin: 0.6rem 0 0;
-}
-
-.find__try a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
 /* no double-tap zoom on the field and its buttons */
 .find input,
-.find__clear,
-.find__try a {
+.find__clear {
   touch-action: manipulation;
 }
 
@@ -382,9 +356,9 @@ a:focus-visible {
   display: none;
 }
 
-/* the field in use: its frame grows heavier */
-.find__box:focus-within {
-  box-shadow: inset 0 0 0 1px var(--fg);
+/* the field in use: its line, the top of the list, grows heavier */
+.find:focus-within {
+  box-shadow: inset 0 -1px 0 var(--fg);
 }
 
 .find__count {
@@ -398,7 +372,7 @@ a:focus-visible {
 }
 
 .find:not([hidden]) + .timeline {
-  margin-top: 2rem;
+  margin-top: 0;
 }
 
 /*
@@ -657,7 +631,7 @@ a:focus-visible {
 
 /* a search that found nothing: the block takes the place of the list, right under the field */
 .find__none {
-  margin-top: 2rem;
+  margin-top: 0;
 }
 
 /* Recently added: the day on the left, the events that joined the timeline on it on the right */
