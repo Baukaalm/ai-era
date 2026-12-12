@@ -680,6 +680,12 @@ a:focus-visible {
   margin: 0;
 }
 
+/* the way in on a line of its own, under what it is */
+.ways a {
+  display: table;
+  margin-top: 0.2rem;
+}
+
 .guide__after {
   margin: 1.5rem 0 0;
   color: var(--text);
