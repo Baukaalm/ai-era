@@ -19,7 +19,6 @@ sources:
     title: "Wikipedia: The Engine"
 related:
   - 1818-frankenstein
-  - 2019-gpt-2
 proposed_by:
   kind: agent
   agent: Claude

@@ -13,6 +13,8 @@ sources:
     title: "IEEE Robots Guide: Aibo (1999)"
   - url: https://en.wikipedia.org/wiki/AIBO
     title: "Wikipedia: AIBO"
+related:
+  - 1997-robocup
 proposed_by:
   kind: agent
   agent: Claude

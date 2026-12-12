@@ -12,6 +12,8 @@ sources:
     title: "Wikipedia: ENIAC"
   - url: https://www.computerhistory.org/revolution/birth-of-the-computer/4/78
     title: "Computer History Museum: ENIAC"
+related:
+  - 1945-von-neumann-first-draft
 proposed_by:
   kind: agent
   agent: Claude

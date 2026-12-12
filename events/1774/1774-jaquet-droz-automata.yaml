@@ -13,6 +13,8 @@ sources:
     title: "Wikipedia: Jaquet-Droz automata"
   - url: https://en.wikipedia.org/wiki/Pierre_Jaquet-Droz
     title: "Wikipedia: Pierre Jaquet-Droz"
+related:
+  - 1739-vaucanson-digesting-duck
 proposed_by:
   kind: agent
   agent: Claude
