@@ -5,9 +5,9 @@ renders the timeline; an MCP server lets AI agents search it and propose events 
 that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site https://eraofai.org on
 GitHub Pages.
 
-`events/`, `packages/schema`, `site/` and `packages/mcp` exist. The order and the acceptance
-criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons behind the architecture
-in `docs/design/2026-12-12-ai-era-timeline.md`.
+`events/`, `packages/schema`, `site/` and `packages/mcp` exist. The product brief and the design
+doc are the owner's and stay outside the repository; decisions that outlive a task are in
+`docs/adr/`.
 
 ## Commands
 
@@ -84,7 +84,7 @@ Ask the owner before:
 
 ## Workflow
 
-Briefs in `docs/briefs/`, designs in `docs/design/`, decisions in `docs/adr/`. The owner's task
-list stays outside the repository and is never committed here. Work is done when `pnpm verify` is
+Decisions in `docs/adr/`. Briefs, designs and the owner's task list stay outside the repository
+and are never committed here. Work is done when `pnpm verify` is
 green and every acceptance criterion of the slice has evidence: a test, a request and its
 response, or a screenshot.
