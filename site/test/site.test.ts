@@ -278,6 +278,113 @@ describe("events.json", () => {
   });
 });
 
+describe("what an AI agent reads", () => {
+  const read = (site: string, file: string): Promise<string> =>
+    readFile(path.join(site, file), "utf8");
+
+  it("offers every page in Markdown at the same address plus index.md", async () => {
+    for (const address of ["", "domain/vision/", "events/2012-alexnet/"]) {
+      const document = await page(fixtureSite, address);
+      const alternate = document.querySelector('head link[rel="alternate"][type="text/markdown"]');
+      expect(alternate?.getAttribute("href")).toBe(`${BASE}${address}index.md`);
+      expect(existsSync(path.join(fixtureSite, address, "index.md"))).toBe(true);
+    }
+    const notFound = parse(await read(fixtureSite, "404.html"));
+    expect(notFound.querySelector('link[type="text/markdown"]')).toBeNull();
+  });
+
+  it("lists every event of the timeline in one line of Markdown", async () => {
+    const home = await read(fixtureSite, "index.md");
+    expect(home.startsWith("# AI Era\n")).toBe(true);
+    expect(home).toContain("3 events, 1950 to 2012.");
+    expect(
+      home.split("\n").filter((line) => line.startsWith("- ") && line.includes("/events/")),
+    ).toEqual([
+      "- October 1950: [Turing proposes the imitation game](https://eraofai.org/events/1950-turing-test/index.md) (Foundations)",
+      "- 1956: [The Dartmouth workshop names the field](https://eraofai.org/events/1956-dartmouth-workshop/index.md) (Foundations, Policy & safety)",
+      "- 30 September 2012: [AlexNet wins ImageNet & starts the deep learning boom](https://eraofai.org/events/2012-alexnet/index.md) (Vision, Learning)",
+    ]);
+    const vision = await read(fixtureSite, "domain/vision/index.md");
+    expect(vision).toContain("1 event, 2012 to 2012.");
+    expect(vision).not.toContain("1950-turing-test");
+  });
+
+  it("gives an event's paragraph, sources and related events in Markdown", async () => {
+    const event = await read(fixtureSite, "events/1950-turing-test/index.md");
+    expect(event.startsWith("# Turing proposes the imitation game\n")).toBe(true);
+    expect(event).toContain("- Date: October 1950");
+    expect(event).toContain(
+      "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
+    );
+    expect(event).toContain(
+      "1. [Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433)",
+    );
+    expect(event).toContain(
+      "- 1956: [The Dartmouth workshop names the field](https://eraofai.org/events/1956-dartmouth-workshop/index.md) (Foundations, Policy & safety)",
+    );
+    expect(event).toContain("- This page in HTML: https://eraofai.org/events/1950-turing-test/");
+    // event text is plain text in Markdown too
+    const escaped = await read(fixtureSite, "events/2012-alexnet/index.md");
+    expect(escaped).toContain("an error of 15 \\< 26 percent");
+  });
+
+  it("serves llms.txt, robots.txt and a sitemap", async () => {
+    const llms = await read(fixtureSite, "llms.txt");
+    expect(llms.startsWith("# AI Era\n\n> ")).toBe(true);
+    expect(llms).toContain("- [The whole timeline](https://eraofai.org/index.md)");
+    expect(llms).toContain("- [events.json](https://eraofai.org/events.json)");
+    // the signal belongs to a group that has a rule, or parsers merge it away
+    expect(await read(fixtureSite, "robots.txt")).toBe(
+      [
+        "User-agent: *",
+        "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
+        "Allow: /",
+        "",
+        "Sitemap: https://eraofai.org/sitemap.xml",
+        "",
+      ].join("\n"),
+    );
+    const sitemap = await read(fixtureSite, "sitemap.xml");
+    expect(sitemap).toContain("<loc>https://eraofai.org/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/domain/vision/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/events/2012-alexnet/</loc>");
+  });
+});
+
+describe("a link to the site shared elsewhere", () => {
+  const meta = (document: HTMLElement, property: string): string | undefined =>
+    document.querySelector(`meta[property="${property}"]`)?.getAttribute("content");
+
+  it("unfolds into a card with the page's own title and paragraph", async () => {
+    const home = await page(fixtureSite, "");
+    expect(meta(home, "og:site_name")).toBe("AI Era");
+    expect(meta(home, "og:title")).toBe("The timeline of artificial intelligence since 1700");
+    expect(meta(home, "og:type")).toBe("website");
+    expect(meta(home, "og:url")).toBe("https://eraofai.org/");
+    expect(home.querySelector('meta[name="twitter:card"]')?.getAttribute("content")).toBe(
+      "summary_large_image",
+    );
+
+    const event = await page(fixtureSite, "events/1950-turing-test");
+    expect(meta(event, "og:title")).toBe("Turing proposes the imitation game");
+    expect(meta(event, "og:description")).toBe(
+      "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
+    );
+    expect(meta(event, "og:type")).toBe("article");
+    expect(meta(event, "og:url")).toBe("https://eraofai.org/events/1950-turing-test/");
+  });
+
+  it("carries a picture of the size it declares", async () => {
+    const home = await page(fixtureSite, "");
+    expect(meta(home, "og:image")).toBe("https://eraofai.org/og.png");
+    const picture = await readFile(path.join(fixtureSite, "og.png"));
+    // a PNG states its width and height at bytes 16 and 20
+    expect(picture.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect(String(picture.readUInt32BE(16))).toBe(meta(home, "og:image:width"));
+    expect(String(picture.readUInt32BE(20))).toBe(meta(home, "og:image:height"));
+  });
+});
+
 describe("the site as a whole", () => {
   async function htmlFiles(directory: string): Promise<string[]> {
     const entries = await readdir(directory, { withFileTypes: true, recursive: true });

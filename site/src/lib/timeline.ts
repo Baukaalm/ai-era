@@ -2,6 +2,7 @@ import { DOMAINS, type DomainId, type TimelineEvent } from "@ai-era/schema";
 import { getCollection } from "astro:content";
 
 import { eventsRoot } from "../content.config.ts";
+import type { Addresses } from "./markdown.ts";
 import {
   describeProvenance,
   fetchMergedPullRequests,
@@ -12,6 +13,10 @@ import {
 export const REPOSITORY = "Baukaalm/ai-era";
 export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 
+/** The site in one sentence: the front page, llms.txt and link previews all say this. */
+export const SITE_DESCRIPTION =
+  "An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources.";
+
 export interface TimelineEntry {
   event: TimelineEvent;
   /** Path of the event file in the repository. */
@@ -21,6 +26,11 @@ export interface TimelineEntry {
 /** A link inside the site: follows the base path, so the site survives a move under a prefix. */
 export function href(path = ""): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+}
+
+/** Absolute addresses for what is read away from the site: Markdown, llms.txt, the sitemap. */
+export function addresses(site: URL | undefined): Addresses {
+  return { site: new URL(import.meta.env.BASE_URL, site).href, repository: REPOSITORY_URL };
 }
 
 export function eventHref(id: string): string {

@@ -15,6 +15,7 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm validate",
     "validate": "node scripts/validate-events.ts",
     "links": "node scripts/check-links.ts",
+    "og": "node scripts/og-image.ts",
     "dev": "pnpm --filter @ai-era/site dev",
     "build": "pnpm --filter @ai-era/site build"
   },

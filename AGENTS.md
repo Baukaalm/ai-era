@@ -18,6 +18,7 @@ pnpm dev      # the site at http://localhost:4321/
 pnpm verify   # prettier + eslint + tsc + astro check + vitest + event validation: the definition of done
 pnpm format   # fix what format:check reports
 pnpm links --all   # open every source URL; needs the network, so it stays out of verify
+pnpm og       # redraw site/public/og.png, the link preview card, after a batch of events; needs Chrome
 ```
 
 ## Layout
@@ -29,6 +30,9 @@ pnpm links --all   # open every source URL; needs the network, so it stays out o
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css` and no client script.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
+- Every page has a Markdown twin at its address plus `index.md`, written by
+  `site/src/lib/markdown.ts` from the same events; `llms.txt`, `robots.txt` and `sitemap.xml` are
+  endpoints in `site/src/pages`. A new kind of page gets its twin in the same change.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
   built HTML: add a check there for anything a visitor must see.
 - `packages/mcp` is the npm package `ai-era-mcp`: a stdio MCP server that reads the site's

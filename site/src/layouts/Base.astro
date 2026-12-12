@@ -18,6 +18,9 @@ interface Props {
   notFound?: boolean;
 }
 
+/** The card a link to the site unfolds into; `scripts/og-image.ts` draws it. */
+const CARD = { file: "og.png", width: 1200, height: 630 };
+
 const {
   title,
   description,
@@ -42,7 +45,10 @@ const lit =
           .map(({ event }) => event.id),
       );
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const card = new URL(href(CARD.file), Astro.site).href;
 const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
+// in a link preview the site's name is shown beside the title, so the title does not repeat it
+const shareTitle = isHome ? "The timeline of artificial intelligence since 1700" : title;
 ---
 
 <!doctype html>
@@ -59,10 +65,23 @@ const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
     )}
     <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/json" href={href("events.json")} title="All events" />
-    <meta property="og:title" content={pageTitle} />
+    {!notFound && (
+      <link rel="alternate" type="text/markdown" href={`${Astro.url.pathname}index.md`} />
+    )}
+    <meta property="og:site_name" content="AI Era" />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={currentEvent === undefined ? "website" : "article"} />
     {!notFound && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={card} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(CARD.width)} />
+    <meta property="og:image:height" content={String(CARD.height)} />
+    <meta
+      property="og:image:alt"
+      content="AI Era: the years 1700 to today as a line, one stroke per event."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
   </head>
   <body>

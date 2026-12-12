@@ -1,0 +1,199 @@
+// The Markdown twin of every page: what an AI agent reads instead of the HTML. Built from the same
+// events as the pages, so the two cannot drift apart.
+import { DOMAINS, FEED_LICENSE, type DomainId, type TimelineEvent } from "@ai-era/schema";
+
+import { decadeOf, formatDate } from "./format.ts";
+
+/** Addresses the Markdown points at. `site` is the front page, ending in a slash. */
+export interface Addresses {
+  site: string;
+  repository: string;
+}
+
+/** The Markdown twin of a page whose address ends in a slash. */
+export function markdownUrl(pageUrl: string): string {
+  return `${pageUrl}index.md`;
+}
+
+function eventUrl(site: string, id: string): string {
+  return `${site}events/${id}/`;
+}
+
+function domainUrl(site: string, id: DomainId): string {
+  return `${site}domain/${id}/`;
+}
+
+function labelOf(id: DomainId): string {
+  return DOMAINS.find((domain) => domain.id === id)?.label ?? id;
+}
+
+/** Event text is plain text: keep it from being read as Markdown. */
+export function escapeMarkdown(text: string): string {
+  return text.replace(/([\\`*_[\]<>])/g, "\\$1");
+}
+
+function link(text: string, url: string): string {
+  return `[${escapeMarkdown(text)}](${url})`;
+}
+
+function eventLine(event: TimelineEvent, site: string): string {
+  const fields = event.domains.map(labelOf).join(", ");
+  const page = markdownUrl(eventUrl(site, event.id));
+  return `- ${formatDate(event.date)}: ${link(event.title, page)} (${fields})`;
+}
+
+function span(events: readonly TimelineEvent[]): string {
+  const first = events[0];
+  const last = events.at(-1);
+  if (first === undefined || last === undefined) return "No events yet.";
+  const count = events.length === 1 ? "1 event" : `${String(events.length)} events`;
+  return `${count}, ${first.date.slice(0, 4)} to ${last.date.slice(0, 4)}.`;
+}
+
+function byDecade(events: readonly TimelineEvent[], site: string): string[] {
+  const lines: string[] = [];
+  let current: number | undefined;
+  for (const event of events) {
+    const decade = decadeOf(event.date);
+    if (decade !== current) {
+      lines.push("", `## ${String(decade)}s`, "");
+      current = decade;
+    }
+    lines.push(eventLine(event, site));
+  }
+  return lines;
+}
+
+export interface ListPage {
+  title: string;
+  description: string;
+  /** Address of the HTML page this Markdown stands for. */
+  page: string;
+  /** Events of the page, oldest first. */
+  events: readonly TimelineEvent[];
+  /** The domain of the page; omit on the whole timeline. */
+  domain?: DomainId;
+}
+
+/** The whole timeline or one domain of it: one line per event. */
+export function listMarkdown(list: ListPage, { site }: Addresses): string {
+  const fields = DOMAINS.filter((domain) => domain.id !== list.domain)
+    .map((domain) => link(domain.label, markdownUrl(domainUrl(site, domain.id))))
+    .join(", ");
+  return [
+    `# ${escapeMarkdown(list.title)}`,
+    "",
+    `> ${list.description}`,
+    "",
+    `${span(list.events)} Every line links to the event in Markdown, with its paragraph and its sources.`,
+    "",
+    list.domain === undefined
+      ? `By field: ${fields}.`
+      : `${link("The whole timeline", markdownUrl(site))}. Other fields: ${fields}.`,
+    ...byDecade(list.events, site),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${list.page}`,
+    `- Every event as JSON: ${site}events.json`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
+export interface EventPage {
+  event: TimelineEvent;
+  /** Path of the event file in the repository. */
+  file: string;
+  /** The events this one names as related, in the order it names them. */
+  related: readonly TimelineEvent[];
+  previous?: TimelineEvent | undefined;
+  next?: TimelineEvent | undefined;
+}
+
+/** One event: its paragraph, sources and neighbours. */
+export function eventMarkdown(
+  { event, file, related, previous, next }: EventPage,
+  { site, repository }: Addresses,
+): string {
+  const fields = event.domains
+    .map((domain) => link(labelOf(domain), markdownUrl(domainUrl(site, domain))))
+    .join(", ");
+  const sources = event.sources.map((source, index) => {
+    const archived = source.archive_url ? `, archived copy: ${source.archive_url}` : "";
+    return `${String(index + 1)}. ${link(source.title, source.url)}${archived}`;
+  });
+  const neighbours = [
+    previous && `- Before: ${eventLine(previous, site).slice(2)}`,
+    next && `- After: ${eventLine(next, site).slice(2)}`,
+  ].filter((line) => line !== undefined);
+  const proposer =
+    event.proposed_by.kind === "agent"
+      ? `an AI agent${event.proposed_by.agent ? ` (${event.proposed_by.agent})` : ""}`
+      : "a person";
+  return [
+    `# ${escapeMarkdown(event.title)}`,
+    "",
+    `- Date: ${formatDate(event.date)}`,
+    `- Fields: ${fields}`,
+    "",
+    escapeMarkdown(event.summary),
+    "",
+    "## Sources",
+    "",
+    ...sources,
+    ...(related.length > 0
+      ? ["", "## Related events", "", ...related.map((other) => eventLine(other, site))]
+      : []),
+    ...(neighbours.length > 0 ? ["", "## On the timeline", "", ...neighbours] : []),
+    "",
+    "---",
+    "",
+    `- Proposed by ${proposer}, reviewed by a person before publication.`,
+    `- This page in HTML: ${eventUrl(site, event.id)}`,
+    `- Correct or extend it: ${repository}/edit/main/${file}`,
+    `- ${link("The whole timeline", markdownUrl(site))}`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
+/** /llms.txt: where an agent should start, in the llmstxt.org form. */
+export function llmsText(
+  events: readonly TimelineEvent[],
+  description: string,
+  { site, repository }: Addresses,
+): string {
+  const counts = new Map<DomainId, number>();
+  for (const event of events) {
+    for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
+  }
+  return [
+    "# AI Era",
+    "",
+    `> ${description}`,
+    "",
+    `${span(events)} Each event has a date, a title, a paragraph, the fields it belongs to and its sources. People and AI agents propose events as pull requests; a person reviews each one before it is published. Data under ${FEED_LICENSE}.`,
+    "",
+    `Every page has a Markdown twin at the same address plus \`index.md\`: ${eventUrl(site, "<id>")}index.md for an event, ${site}domain/<field>/index.md for a field.`,
+    "",
+    "## Timeline",
+    "",
+    `- ${link("The whole timeline", markdownUrl(site))}: every event, one line each, oldest first`,
+    `- ${link("events.json", `${site}events.json`)}: every event with its paragraph and sources in one file`,
+    "",
+    "## Fields",
+    "",
+    ...DOMAINS.map(
+      (domain) =>
+        `- ${link(domain.label, markdownUrl(domainUrl(site, domain.id)))}: ${domain.description} ${String(counts.get(domain.id) ?? 0)} events`,
+    ),
+    "",
+    "## Contributing",
+    "",
+    `- ${link("How to propose an event", `${repository}/blob/main/CONTRIBUTING.md`)}: what an event needs and how it is reviewed`,
+    `- ${link("ai-era-mcp", `${repository}/tree/main/packages/mcp`)}: an MCP server to search the timeline from an agent`,
+    `- ${link("Repository", repository)}: one YAML file per event under events/`,
+    "",
+  ].join("\n");
+}
