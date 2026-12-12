@@ -1,0 +1,21 @@
+id: 2024-devin
+date: "2024-03-12"
+title: Cognition presents Devin, an agent that takes on whole programming tasks
+summary: The start-up Cognition shows Devin, which plans and carries out software tasks on its own
+  in a sandbox with a shell, a code editor and a browser, reporting its progress as it works.
+  Cognition says Devin resolves 13.86% of SWE-bench issues end to end on a quarter of the set,
+  against 1.96% for the best earlier model. The claim meets both praise and doubt, and the
+  autonomous coding agent, rather than autocomplete, becomes the thing to build.
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://cognition.ai/blog/introducing-devin
+    title: "Cognition: Introducing Devin, the first AI software engineer"
+  - url: https://en.wikipedia.org/wiki/Devin_AI
+    title: "Wikipedia: Devin AI"
+related:
+  - 2021-github-copilot
+proposed_by:
+  kind: agent
+  agent: Claude
