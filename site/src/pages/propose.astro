@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { NEEDS, REVIEW, waysToPropose } from "../lib/propose.ts";
+import { FEEDBACK_EMAIL, PROPOSE_URL, REPOSITORY_URL, href } from "../lib/timeline.ts";
+
+const ways = waysToPropose({
+  form: PROPOSE_URL,
+  repository: REPOSITORY_URL,
+  email: FEEDBACK_EMAIL,
+});
+---
+
+<Base
+  title="Propose an event"
+  description="What an event on the AI Era timeline needs and how to send one: a form, an email, a pull request or an AI agent."
+>
+  <h1 class="statement" slot="statement">
+    Propose an event.{" "}
+    <span class="statement--plain">A date, what happened and a source are enough.</span>
+  </h1>
+  <div class="guide" data-propose>
+    <section aria-labelledby="needs">
+      <h2 id="needs">What an event needs</h2>
+      <ul>
+        {NEEDS.map((need) => (
+          <li>{need}</li>
+        ))}
+      </ul>
+    </section>
+    <section aria-labelledby="ways">
+      <h2 id="ways">How to send it</h2>
+      <ul class="ways">
+        {ways.map((way) => (
+          <li data-way={way.id}>
+            <span class="small">{way.name}</span>
+            <p>
+              {way.text} <a href={way.link.url}>{way.link.text}</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <p class="guide__after">
+      {REVIEW} <a href={href()}>Search the timeline</a> first: the event may already be there under
+      another title.
+    </p>
+  </div>
+</Base>

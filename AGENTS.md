@@ -27,14 +27,18 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
-  is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen);
-  every page works without it. The one loaded script is the GoatCounter visit counter
+  is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen,
+  the search field above a list of events, which that script also unhides); every page works
+  without it. The one loaded script is the GoatCounter visit counter
   (`eraai.goatcounter.com`, no cookies); dashboard access is the owner's.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
 - Every page has a Markdown twin at its address plus `index.md`, written by
   `site/src/lib/markdown.ts` from the same events; `llms.txt`, `robots.txt` and `sitemap.xml` are
   endpoints in `site/src/pages`. A new kind of page gets its twin in the same change.
+- `/recent/` and `/feed.xml` (Atom) list the last 30 events by the commit that added each file
+  (`site/src/lib/recent.ts`, dates from `readAddLog`): they need the full git history, and say so
+  in a build without it. `/propose/` and its twin are written from `site/src/lib/propose.ts`.
 - `site/public/96266e5abd77b68820d4e10758c3e026.txt` is the site's IndexNow key: search engines read it to accept the
   list of changed addresses sent to `api.indexnow.org`. Keep the file and its name.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the

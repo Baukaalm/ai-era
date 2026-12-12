@@ -8,6 +8,8 @@ export const GET: APIRoute = async ({ site }) => {
   const front = addresses(site).site;
   const pages = [
     front,
+    `${front}recent/`,
+    `${front}propose/`,
     ...DOMAINS.map((domain) => `${front}domain/${domain.id}/`),
     ...timeline.map(({ event }) => `${front}events/${event.id}/`),
   ];

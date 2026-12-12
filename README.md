@@ -6,6 +6,12 @@ its sources, and a human reviews each change before it is published.
 
 **Read it:** https://eraofai.org/
 
+**Follow it:** new events are listed at https://eraofai.org/recent/ and come as an Atom feed,
+https://eraofai.org/feed.xml.
+
+**Add to it:** https://eraofai.org/propose/ says what an event needs and how to send one, with or
+without a GitHub account.
+
 **Talk about it:** [Discussions](https://github.com/Baukaalm/ai-era/discussions): dispute an
 event, name one that is missing, ask how to contribute.
 

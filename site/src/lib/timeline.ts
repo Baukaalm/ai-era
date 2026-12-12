@@ -7,8 +7,10 @@ import {
   describeProvenance,
   fetchMergedPullRequests,
   readAddLog,
+  type AddingCommit,
   type Provenance,
 } from "./provenance.ts";
+import { recentlyAdded, type Addition } from "./recent.ts";
 
 export const REPOSITORY = "Baukaalm/ai-era";
 export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
@@ -76,12 +78,34 @@ export function relatedTo(
     );
 }
 
+let addLog: Promise<Map<string, AddingCommit>> | undefined;
+
+/** The commit that added each event file; read from git once for the whole build. */
+function getAddLog(): Promise<Map<string, AddingCommit>> {
+  addLog ??= readAddLog(eventsRoot());
+  return addLog;
+}
+
+/** The last events to join the timeline, newest first; none where the build has no git history. */
+export async function getRecent(): Promise<Addition[]> {
+  return recentlyAdded(await getTimeline(), await getAddLog());
+}
+
+export function recentHref(): string {
+  return href("recent/");
+}
+
+/** The feed of added events, for a feed reader. */
+export function feedHref(): string {
+  return href("feed.xml");
+}
+
 let provenance: Promise<(entry: TimelineEntry) => Provenance> | undefined;
 
 /** Who proposed an event and which human let it into the timeline. */
 export function getProvenance(): Promise<(entry: TimelineEntry) => Provenance> {
   provenance ??= Promise.all([
-    readAddLog(eventsRoot()),
+    getAddLog(),
     fetchMergedPullRequests(REPOSITORY, process.env.GITHUB_TOKEN),
   ]).then(
     ([commits, pullRequests]) =>
@@ -116,3 +140,8 @@ export function discussionsSearchUrl(id: string): string {
 
 /** The "Missing events" form: four fields, no YAML; its first line points writers to a pull request. */
 export const PROPOSE_URL = `${DISCUSSIONS_URL}/new?category=missing-events`;
+
+/** The site's own page on proposing an event: every way to send one, with and without GitHub. */
+export function proposeHref(): string {
+  return href("propose/");
+}

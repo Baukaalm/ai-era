@@ -1,3 +1,4 @@
+import type { TimelineEvent } from "@ai-era/schema";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -15,6 +16,7 @@ import {
   parseAddLog,
   type MergedPullRequest,
 } from "../src/lib/provenance.ts";
+import { atomFeed, groupByDay, recentlyAdded } from "../src/lib/recent.ts";
 
 describe("formatDate", () => {
   it("follows the precision of the date", () => {
@@ -71,14 +73,14 @@ describe("hostOf", () => {
 });
 
 const log = [
-  "\u0000ccc3333333\tGitHub User\tAdd the transformer paper (#12)",
+  "\u0000ccc3333333\tGitHub User\t2026-12-12T10:00:00Z\tAdd the transformer paper (#12)",
   "",
   "events/2017/2017-transformer.yaml",
-  "\u0000bbb2222222\tBauyrzhan\tfeat: first 30 events",
+  "\u0000bbb2222222\tBauyrzhan\t2026-12-01T09:00:00+05:00\tfeat: first 30 events",
   "",
   "events/1950/1950-turing-test.yaml",
   "events/2017/2017-transformer.yaml",
-  "\u0000aaa1111111\tSomeone\tAdd an event (#7)",
+  "\u0000aaa1111111\tSomeone\t2026-12-05T23:30:00+05:00\tAdd an event (#7)",
   "",
   "events/1966/1966-eliza.yaml",
   "",
@@ -90,13 +92,75 @@ describe("parseAddLog", () => {
     expect(commits.get("events/1950/1950-turing-test.yaml")).toEqual({
       sha: "bbb2222222",
       author: "Bauyrzhan",
+      date: "2026-12-01T09:00:00+05:00",
     });
     expect(commits.get("events/2017/2017-transformer.yaml")?.sha).toBe("bbb2222222");
     expect(commits.get("events/1966/1966-eliza.yaml")).toEqual({
       sha: "aaa1111111",
       author: "Someone",
+      date: "2026-12-05T23:30:00+05:00",
       pullRequest: 7,
     });
+  });
+});
+
+describe("what joined the timeline lately", () => {
+  const event = (id: string, date: string): TimelineEvent => ({
+    id,
+    date,
+    title: `Title of ${id} & <co>`,
+    summary: 'A summary long enough to stand in for a real one, with a "quote".',
+    domains: ["learning", "science-medicine"],
+    sources: [{ url: "https://example.org/", title: "A source" }],
+    related: [],
+    proposed_by: { kind: "human" },
+  });
+  const timeline = [
+    { event: event("1950-turing-test", "1950-10"), file: "events/1950/1950-turing-test.yaml" },
+    { event: event("1966-eliza", "1966"), file: "events/1966/1966-eliza.yaml" },
+    { event: event("1997-deep-blue", "1997-05-11"), file: "events/1997/1997-deep-blue.yaml" },
+    { event: event("2017-transformer", "2017-06"), file: "events/2017/2017-transformer.yaml" },
+  ];
+  const commits = parseAddLog(log);
+
+  it("puts the newest addition first and leaves out an event with no history", () => {
+    const recent = recentlyAdded(timeline, commits);
+    // the transformer joined with the first 30 events, not with the later commit that re-added it
+    expect(recent.map(({ event: added }) => added.id)).toEqual([
+      "1966-eliza",
+      "1950-turing-test",
+      "2017-transformer",
+    ]);
+    expect(recentlyAdded(timeline, commits, 1).map(({ event: added }) => added.id)).toEqual([
+      "1966-eliza",
+    ]);
+    expect(recentlyAdded(timeline, new Map())).toEqual([]);
+  });
+
+  it("gathers additions by the day they landed where they were committed", () => {
+    const days = groupByDay(recentlyAdded(timeline, commits));
+    expect(
+      days.map(({ day, additions }) => [day, additions.map((added) => added.event.id)]),
+    ).toEqual([
+      // 23:30 at +05:00: the fifth there, though the sixth has not begun in UTC either
+      ["2026-12-05", ["1966-eliza"]],
+      ["2026-12-01", ["1950-turing-test", "2017-transformer"]],
+    ]);
+  });
+
+  it("writes an Atom feed with the event's own date in the title and its text escaped", () => {
+    const to = { site: "https://eraofai.org/", repository: "https://github.com/Baukaalm/ai-era" };
+    const feed = atomFeed(recentlyAdded(timeline, commits, 1), to, "2026-01-01T00:00:00.000Z");
+    expect(feed.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns=')).toBe(true);
+    expect(feed).toContain("<updated>2026-12-05T18:30:00.000Z</updated>");
+    expect(feed).toContain("<id>https://eraofai.org/events/1966-eliza/</id>");
+    expect(feed).toContain("<title>1966: Title of 1966-eliza &amp; &lt;co&gt;</title>");
+    expect(feed).toContain("with a &quot;quote&quot;.</summary>");
+    expect(feed).toContain('<category term="science-medicine" label="Science &amp; medicine"/>');
+    // nothing added yet: the feed is dated by its build
+    const empty = atomFeed([], to, "2026-01-01T00:00:00.000Z");
+    expect(empty).toContain("<updated>2026-01-01T00:00:00.000Z</updated>");
+    expect(empty).not.toContain("<entry>");
   });
 });
 
