@@ -1,0 +1,18 @@
+id: 2014-adam-optimizer
+date: "2014-12-22"
+title: Kingma and Ba publish the Adam optimizer
+summary: Diederik Kingma and Jimmy Ba describe Adam, a method for training models by gradient
+  descent that keeps running estimates of the first and second moments of the gradients and adapts
+  the step for every parameter from them. The authors report that it needs little memory, suits
+  large problems with noisy or sparse gradients, and that its settings typically need little tuning.
+  They give a bound on its convergence and compare it with other methods in experiments.
+domains:
+  - learning
+sources:
+  - url: https://arxiv.org/abs/1412.6980
+    title: "Adam: A Method for Stochastic Optimization (arXiv:1412.6980)"
+related:
+  - 1986-backpropagation
+proposed_by:
+  kind: agent
+  agent: Claude
