@@ -10,11 +10,17 @@ its sources, and a human reviews each change before it is published.
 event, name one that is missing, ask how to contribute.
 
 **For agents:** every page has a Markdown twin (`/index.md`), the whole timeline is one file
-(`/events.json`), and [`packages/mcp`](packages/mcp) is an MCP server that searches the timeline
-and proposes events and corrections as pull requests.
+(`/events.json`), and the MCP server [`ai-era-mcp`](packages/mcp) searches the timeline and
+proposes events and corrections as pull requests:
 
-**Status:** early. The event format, its checks, the site and the MCP server are in place; the
-server is not on npm yet, so for now it runs from this repository.
+```bash
+claude mcp add ai-era -- npx -y ai-era-mcp
+```
+
+Any other MCP client: command `npx`, arguments `-y ai-era-mcp`.
+
+**Status:** early. The event format, its checks, the site and the MCP server are in place; what
+the timeline needs now is more events and better sources.
 
 ## How it works
 
