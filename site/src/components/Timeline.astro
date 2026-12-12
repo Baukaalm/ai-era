@@ -10,19 +10,31 @@ const { entries } = Astro.props;
 const centuries = groupByDecade(entries, (entry) => entry.event.date);
 /** The anchor of a decade: eraofai.org/#1950s. */
 const decadeId = (decade: number): string => `${String(decade)}s`;
+// The rail of decades counted in rows: every decade, the way back to the top, and half a row of
+// air between centuries and above that last row. The stylesheet divides the height of a low
+// window by this number.
+const railRows = centuries.reduce((rows, group) => rows + group.decades.length + 0.5, 1);
 ---
 
 <div class="timeline">
-  <nav class="years" aria-label="Decades">
-    <ol>
-      {centuries.map((group) =>
-        group.decades.map(({ decade }, index) => (
-          <li class:list={{ years__turn: index === 0 }}>
-            <a href={`#${decadeId(decade)}`}>{decade}s</a>
-          </li>
-        )),
-      )}
-    </ol>
+  <nav class="years" aria-label="Decades" style={`--rows:${String(railRows)}`}>
+    <div class="years__rail">
+      <ol>
+        {centuries.map((group) =>
+          group.decades.map(({ decade }, index) => (
+            <li class:list={{ years__turn: index === 0 }}>
+              <a href={`#${decadeId(decade)}`}>{decade}s</a>
+            </li>
+          )),
+        )}
+      </ol>
+      {/* On a wide screen with a mouse the rail is in view all the way down, so the way back to
+          the top is its last row; everywhere else the button in the corner does that
+          (Base.astro). */}
+      <a class="years__top" href="#top">
+        Top ↑
+      </a>
+    </div>
   </nav>
   {centuries.map((group) => (
     <section>

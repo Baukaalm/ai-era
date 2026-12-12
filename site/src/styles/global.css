@@ -309,6 +309,13 @@ a:focus-visible {
   color: var(--mid);
 }
 
+/* The way back to the top as the last row of the rail: only where the whole rail is on screen
+   and a mouse points at it (below). Everywhere else the button in the corner does that. Two
+   classes, so that the rule for the links of the line on a phone does not bring the row back. */
+.years .years__top {
+  display: none;
+}
+
 /* The script marks the decade on screen with aria-current; :target-current does it without one.
    The two stay in separate rules: a browser that does not know :target-current (Safari) drops
    every selector listed with it, and the mark would vanish there. */
@@ -392,23 +399,56 @@ a:focus-visible {
     margin-right: 1.25rem;
   }
 
-  .years ol {
+  /* the rail stays in view while the list scrolls */
+  .years__rail {
+    /* The height of one row. In a low window the rows draw closer, so that the whole rail is
+       still on screen: --rows is the rail counted in rows (Timeline.astro), 2.5rem its padding
+       with a little to spare. They stop at what fits a window 32rem high: in a lower one the
+       rail scrolls by itself. */
+    --row: min(1.1625rem, (max(100vh, 32rem) - 2.5rem) / var(--rows));
     position: sticky;
     top: 0;
     max-height: 100vh;
     padding: 1.15rem 0;
     overflow-y: auto;
+    scrollbar-width: none;
   }
 
+  .years__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .years ol {
+    padding: 0;
+  }
+
+  .years__top,
   .years li {
     font-size: 0.75rem;
-    line-height: 1.55;
+    line-height: var(--row);
     text-align: right;
   }
 
   /* a breath between centuries */
   .years li + .years__turn {
-    margin-top: 0.55rem;
+    margin-top: calc(var(--row) / 2);
+  }
+}
+
+/* A wide window high enough for the whole rail, the same 32rem as above, and a mouse: the row is
+   too small for a finger. There the last row of the rail leads back to the top. Last, not first:
+   at the end of the page the rail leaves upwards with the list, and the end of the page is where
+   this row is wanted most. */
+@media (min-width: 76rem) and (min-height: 32rem) and (pointer: fine) {
+  .years .years__top {
+    display: block;
+    margin-top: calc(var(--row) / 2);
+  }
+
+  /* the button in the corner would say the same thing twice. A rule of its own: a browser that
+     does not know :has() drops it and keeps the button. */
+  body:has(.years) .to-top {
+    display: none;
   }
 }
 
@@ -649,7 +689,9 @@ a:focus-visible {
   text-align: right;
 }
 
-/* Back to the top: fixed in the corner, shown once the first screen has scrolled away */
+/* Back to the top: fixed in the corner, shown once the first screen has scrolled away. On a wide
+   screen with a mouse a page with the rail of decades hides it: the rail's last row does the
+   same. */
 
 .to-top {
   position: fixed;

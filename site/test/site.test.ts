@@ -42,6 +42,15 @@ async function page(site: string, route: string): Promise<HTMLElement> {
   return parse(await readFile(path.join(site, route, "index.html"), "utf8"));
 }
 
+/** Every stylesheet of a built site, as the browser is served them. */
+async function styles(site: string): Promise<string> {
+  const assets = path.join(site, "_astro");
+  const sheets = (await readdir(assets)).filter((name) => name.endsWith(".css"));
+  return (await Promise.all(sheets.map((name) => readFile(path.join(assets, name), "utf8")))).join(
+    "\n",
+  );
+}
+
 const text = (element: HTMLElement | null | undefined): string => element?.text.trim() ?? "";
 const ids = (root: HTMLElement): (string | undefined)[] =>
   root.querySelectorAll(".entry").map((entry) => entry.getAttribute("data-event"));
@@ -108,7 +117,7 @@ describe("the timeline (brief, criterion 2)", () => {
 
   it("offers a jump to every decade of the list", async () => {
     const home = await page(fixtureSite, "");
-    const jumps = home.querySelectorAll("nav.years a").map((link) => ({
+    const jumps = home.querySelectorAll("nav.years ol a").map((link) => ({
       href: link.getAttribute("href"),
       label: text(link),
     }));
@@ -122,7 +131,7 @@ describe("the timeline (brief, criterion 2)", () => {
     ]);
     // a domain page lists only the decades it has events in
     const vision = await page(fixtureSite, "domain/vision");
-    expect(vision.querySelectorAll("nav.years a").map((link) => text(link))).toEqual(["2010s"]);
+    expect(vision.querySelectorAll("nav.years ol a").map((link) => text(link))).toEqual(["2010s"]);
   });
 
   it("draws one stroke per event on the time strip, placed to scale", async () => {
@@ -498,6 +507,53 @@ describe("the site as a whole", () => {
     }
   });
 
+  it("ends the rail of decades with the way back to the top", async () => {
+    for (const address of ["/", "/domain/vision/"]) {
+      const document = await page(realSite, address);
+      const links = document.querySelectorAll("nav.years .years__rail a");
+      const last = links.at(-1);
+      // after every decade, and outside their list: the mark of the decade on screen skips it
+      expect(last?.getAttribute("class"), address).toBe("years__top");
+      expect(last?.getAttribute("href"), address).toBe("#top");
+      expect(text(last), address).toBe("Top ↑");
+      expect(document.querySelectorAll("nav.years ol .years__top"), address).toHaveLength(0);
+      expect(document.querySelectorAll(".years__top"), address).toHaveLength(1);
+    }
+    // a page without the rail keeps only the button in the corner
+    const event = await page(realSite, "/events/1950-turing-test/");
+    expect(event.querySelector(".years__top")).toBeNull();
+    const css = await styles(realSite);
+    // off by default: on a phone the button in the corner leads back to the top
+    expect(css).toContain(".years .years__top{display:none}");
+    // on in a wide window, high enough for the whole rail, with a mouse: there the button in the
+    // corner goes. The minifier may write the sizes either way.
+    const desktop =
+      /@media \((?:min-width:|width>=)76rem\) and \((?:min-height:|height>=)32rem\) and \(pointer:fine\)\{((?:[^{}]*\{[^{}]*\})*)\}/.exec(
+        css,
+      )?.[1];
+    expect(desktop).toMatch(/\.years \.years__top\{[^}]*display:block/);
+    expect(desktop).toContain("body:has(.years) .to-top{display:none}");
+    // and nowhere else
+    expect(css.split("body:has(.years) .to-top")).toHaveLength(2);
+  });
+
+  it("tells the stylesheet how many rows the rail holds, to fit it into a low window", async () => {
+    for (const address of ["/", "/domain/vision/"]) {
+      const nav = (await page(realSite, address)).querySelector("nav.years");
+      const decades = nav?.querySelectorAll("ol a").length ?? 0;
+      const centuries = nav?.querySelectorAll(".years__turn").length ?? 0;
+      expect(decades, address).toBeGreaterThan(0);
+      // every decade, the way back to the top, half a row of air for each century
+      expect(nav?.getAttribute("style"), address).toBe(
+        `--rows:${String(1 + decades + centuries / 2)}`,
+      );
+    }
+    const css = await styles(realSite);
+    // the rows shrink with the window down to the height where the row to the top switches off
+    expect(css).toMatch(/--row:min\([^;{}]*max\(100vh, ?32rem\)[^;{}]*var\(--rows\)/);
+    expect(css).toContain("line-height:var(--row)");
+  });
+
   it("turns the verbs of the statement into doors to their threads", async () => {
     const home = await page(realSite, "/");
     const doors = home
@@ -518,18 +574,13 @@ describe("the site as a whole", () => {
     );
   });
 
-  it("keeps selectors Safari does not know in rules of their own", async () => {
+  it("keeps selectors a browser may not know in rules of their own", async () => {
     // one unknown selector in a list makes a browser drop the whole rule
-    const assets = path.join(realSite, "_astro");
-    const css = (
-      await Promise.all(
-        (await readdir(assets))
-          .filter((name) => name.endsWith(".css"))
-          .map((name) => readFile(path.join(assets, name), "utf8")),
-      )
-    ).join("\n");
+    const css = await styles(realSite);
     const lists = [...css.matchAll(/([^{}]+)\{/g)].map((match) => match[1] ?? "");
-    const mixed = lists.filter((list) => list.includes(":target-current") && list.includes(","));
+    const mixed = lists.filter(
+      (list) => (list.includes(":target-current") || list.includes(":has(")) && list.includes(","),
+    );
     expect(mixed).toEqual([]);
     expect(css).toContain(".years a[aria-current]");
   });
