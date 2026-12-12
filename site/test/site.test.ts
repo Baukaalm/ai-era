@@ -781,6 +781,15 @@ describe("the site as a whole", () => {
     expect(event.querySelector(".strip__note")).toBeNull();
   });
 
+  it("keeps a phone from zooming the page in", async () => {
+    for (const route of ["", "events/1950-turing-test", "propose"]) {
+      const viewport = (await page(fixtureSite, route)).querySelector('meta[name="viewport"]');
+      expect(viewport?.getAttribute("content"), route).toBe(
+        "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
+      );
+    }
+  });
+
   it("links every page back to its top with a plain link", async () => {
     for (const address of ["/", "/domain/vision/", "/events/1950-turing-test/"]) {
       const document = await page(realSite, address);

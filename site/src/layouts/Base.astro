@@ -97,7 +97,12 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* No zoom on a phone: the page is laid out for its width, and a touch on the search field
+        must not leave it enlarged and cut at the sides */}
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {notFound ? (
