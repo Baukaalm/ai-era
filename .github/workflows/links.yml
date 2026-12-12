@@ -1,0 +1,60 @@
+name: links
+
+# Once a week every source of every event is opened. Dead ones are listed in an issue labelled
+# dead-source; the issue is updated while they stay dead and closed when all of them open again.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: Check scripts/fixtures/dead-source.yaml instead of the timeline, to see the issue appear
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Open every source and report the dead ones in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ inputs.fixture && 'scripts/fixtures/dead-source.yaml' || '--all' }}
+          TITLE: ${{ inputs.fixture && 'Dead source links (fixture run, close me)' || 'Dead source links' }}
+        run: |
+          set +e
+          node scripts/check-links.ts "$TARGET" --report dead-links.md
+          status=$?
+          set -e
+          open=$(gh issue list --label dead-source --state open --json number --jq '.[0].number // empty')
+          if [ -s dead-links.md ]; then
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file dead-links.md
+              gh issue comment "$open" --body "Checked again on $(date -u +%F): the list above is current."
+            else
+              gh issue create --title "$TITLE" --label dead-source --body-file dead-links.md
+            fi
+          elif [ "$status" -eq 0 ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "Checked on $(date -u +%F): every source opens again."
+            fi
+          else
+            # the check itself broke: fail loudly and leave the issue as it is
+            exit "$status"
+          fi

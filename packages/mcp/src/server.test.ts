@@ -307,4 +307,17 @@ describe("the ai-era-mcp process", () => {
     };
     expect(VERSION).toBe(manifest.version);
   });
+
+  it("is described to the MCP registry under the name and version the package carries", async () => {
+    const read = async (file: string) =>
+      JSON.parse(await readFile(path.join(here, "..", file), "utf8")) as Record<string, unknown>;
+    const manifest = await read("package.json");
+    const listing = await read("server.json");
+    expect(listing.name).toBe(manifest.mcpName);
+    expect(listing.version).toBe(manifest.version);
+    expect(String(listing.description).length).toBeLessThanOrEqual(100);
+    expect(listing.packages).toMatchObject([
+      { registryType: "npm", identifier: manifest.name, version: manifest.version },
+    ]);
+  });
 });

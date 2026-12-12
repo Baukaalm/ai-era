@@ -47,6 +47,12 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   `agent-proposed`. Change the marker in both places at once. The workflow starts on
   `workflow_run` because GitHub blocks `pull_request_target` in public repositories by default.
 - `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
+- Workflows that write to pull requests or issues (`label-agent-pr`, `limit-pull-requests`,
+  `links`) run the main branch's code only. `limit-pull-requests` closes a contributor's fourth
+  open pull request (`scripts/lib/pull-limit.ts`); `links` opens every source once a week and
+  keeps one issue labelled `dead-source`; start it by hand with `fixture` to see the issue appear.
+- `packages/mcp/server.json` is the listing for the MCP registry; a test keeps its name and
+  version equal to `package.json`.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.
 

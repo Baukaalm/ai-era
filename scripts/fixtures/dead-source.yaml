@@ -1,0 +1,13 @@
+id: 1700-fixture-dead-source
+date: "1700"
+title: A fixture whose source does not open
+summary: This file is not an event. The link checker reads it when the links workflow is started by
+  hand with the fixture switched on, to prove that a dead source ends in an issue.
+domains:
+  - foundations
+sources:
+  - url: https://eraofai.org/this-page-does-not-exist/
+    title: A page that was never published
+related: []
+proposed_by:
+  kind: human

@@ -31,6 +31,11 @@ Run `pnpm validate` before you open the pull request: it names the file and the 
 problem. CI then opens the sources of the events you touched: a dead link fails the check, a site
 that refuses automated requests is left for the reviewer to open by hand.
 
+Keep at most three pull requests open at a time: a fourth is closed automatically, and you can
+reopen it when one of the others is merged or closed. Once a week every source on the timeline is
+opened again, and dead links are listed in an issue labelled `dead-source`: fixing one is a good
+first contribution.
+
 An event `id` is its address on the site and never changes. To correct an event, edit its file;
 renaming or deleting one needs a maintainer.
 

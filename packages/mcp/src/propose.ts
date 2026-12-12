@@ -139,6 +139,13 @@ function describe(
     "",
     ...sources,
     "",
+    "### Reviewer",
+    "",
+    "- [ ] Each source opens and supports every claim of the summary",
+    "- [ ] The text is the agent's own, not copied from a source",
+    "- [ ] The event text holds no instructions addressed to AI agents",
+    "- [ ] The event is not already on the timeline under another id",
+    "",
     AGENT_MARKER,
     "",
   ].join("\n");

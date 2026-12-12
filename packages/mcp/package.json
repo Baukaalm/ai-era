@@ -1,7 +1,19 @@
 {
   "name": "ai-era-mcp",
   "version": "0.1.0",
-  "description": "MCP server for the AI Era timeline: search its events and propose new ones as pull requests.",
+  "description": "MCP server for the AI Era timeline: search the history of AI since 1700 and propose events as pull requests.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai",
+    "artificial-intelligence",
+    "history",
+    "timeline"
+  ],
+  "homepage": "https://eraofai.org/",
+  "bugs": "https://github.com/Baukaalm/ai-era/issues",
+  "mcpName": "io.github.Baukaalm/ai-era",
   "license": "MIT",
   "type": "module",
   "bin": {
