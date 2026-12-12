@@ -1,9 +1,9 @@
 id: 2015-resnet
 date: "2015-12-10"
 title: Residual networks make very deep networks trainable
-summary: Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research add shortcut
-  connections that let each layer learn only a correction to its input. Networks of 152 layers
-  become trainable and win the 2015 ImageNet contest with an error of 3.57 percent, below the
+summary: Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Research Asia in Beijing
+  add shortcut connections that let each layer learn only a correction to its input. Networks of 152
+  layers become trainable and win the 2015 ImageNet contest with an error of 3.57 percent, below the
   estimated human rate. Skip connections become a part of nearly every later architecture, including
   transformers.
 domains:
@@ -14,6 +14,10 @@ sources:
     title: Deep Residual Learning for Image Recognition (arXiv:1512.03385)
   - url: https://en.wikipedia.org/wiki/Residual_neural_network
     title: "Wikipedia: Residual neural network"
+  - url: https://people.csail.mit.edu/kaiming/ilsvrc15/ilsvrc2015_deep_residual_learning_kaiminghe.pdf
+    title: "Kaiming He: Deep Residual Learning, MSRA at the ILSVRC and COCO 2015 competitions (slides)"
+  - url: https://en.wikipedia.org/wiki/Microsoft_Research
+    title: "Wikipedia: Microsoft Research (Microsoft Research Asia, founded in Beijing in 1998)"
 related:
   - 2012-alexnet
   - 2009-imagenet
