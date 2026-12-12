@@ -166,7 +166,7 @@ describe("the timeline (brief, criterion 2)", () => {
     for (const route of ["", "events/1950-turing-test", "domain/vision"]) {
       const feedback = (await page(fixtureSite, route)).querySelector(".foot a[data-feedback]");
       expect(feedback?.getAttribute("href")).toBe("mailto:baur3dn@gmail.com?subject=AI%20Era");
-      expect(text(feedback)).toBe("baur3dn@gmail.com");
+      expect(text(feedback)).toBe("Feedback");
     }
   });
 
