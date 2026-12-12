@@ -14,6 +14,8 @@ sources:
     title: "IBM: Deep Blue"
   - url: https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov
     title: "Wikipedia: Deep Blue versus Garry Kasparov"
+related:
+  - 1950-shannon-chess
 proposed_by:
   kind: agent
   agent: Claude
