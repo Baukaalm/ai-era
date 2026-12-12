@@ -83,6 +83,36 @@ const shareTitle = isHome ? "The timeline of artificial intelligence since 1700"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
+    {/* The site's only script: it applies the chosen theme before the first paint and runs the switch. */}
+    <script is:inline>
+      {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+        } catch {}
+        const shown = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
+        addEventListener("DOMContentLoaded", () => {
+          const button = document.querySelector("[data-theme-switch]");
+          if (!button) return;
+          const label = () => {
+            button.textContent = shown() === "dark" ? "Light" : "Dark";
+            button.setAttribute("aria-label", `${button.textContent} theme`);
+          };
+          button.addEventListener("click", () => {
+            root.dataset.theme = shown() === "dark" ? "light" : "dark";
+            try {
+              localStorage.setItem("theme", root.dataset.theme);
+            } catch {}
+            label();
+          });
+          system.addEventListener("change", label);
+          label();
+          button.hidden = false;
+        });
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#content">
@@ -99,6 +129,12 @@ const shareTitle = isHome ? "The timeline of artificial intelligence since 1700"
           </li>
           <li>
             <a href={REPOSITORY_URL}>GitHub</a>
+          </li>
+          <li>
+            {/* shown by the script: without it the page follows the system and needs no switch */}
+            <button type="button" class="theme" data-theme-switch hidden>
+              Dark
+            </button>
           </li>
         </ul>
       </header>

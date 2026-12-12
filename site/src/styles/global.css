@@ -4,11 +4,14 @@
 */
 
 :root {
-  --bg: #ffffff;
-  --fg: #000000;
-  --text: #2b2b2b;
-  --mid: #757575;
-  --line: #e3e3e3;
+  /* follows the system until the reader picks a theme with the switch in the head */
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #000000);
+  --fg: light-dark(#000000, #ffffff);
+  --text: light-dark(#2b2b2b, #d6d6d6);
+  --mid: light-dark(#757575, #8f8f8f);
+  --line: light-dark(#e3e3e3, #262626);
 
   --sans: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
 
@@ -16,14 +19,12 @@
   --measure: 40rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --fg: #ffffff;
-    --text: #d6d6d6;
-    --mid: #8f8f8f;
-    --line: #262626;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -111,6 +112,28 @@ a:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* The theme switch reads as one more link of the head */
+
+.theme {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.theme:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
 /* The statement */
@@ -237,6 +260,74 @@ a:focus-visible {
 .timeline {
   margin: 3.5rem 0 0;
   border-bottom: 1px solid var(--fg);
+}
+
+/*
+  The rail of decades: a jump list in the left margin that travels with the list. It needs the
+  margin, so it shows only where the window is wider than the page.
+*/
+
+.years {
+  display: none;
+}
+
+@media (min-width: 76rem) {
+  .timeline {
+    position: relative;
+  }
+
+  .years {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: 3.5rem;
+    margin-right: 1.25rem;
+  }
+
+  .years ol {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    margin: 0;
+    padding: 1.15rem 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    list-style: none;
+    /* where the browser can tell which decade is on screen, it marks that link */
+    scroll-target-group: auto;
+  }
+
+  .years li {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    text-align: right;
+  }
+
+  /* a breath between centuries */
+  .years li + .years__turn {
+    margin-top: 0.55rem;
+  }
+
+  .years a {
+    color: var(--mid);
+  }
+
+  .years a:hover,
+  .years a:target-current {
+    color: var(--fg);
+  }
+
+  .years a:target-current {
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .decade {
@@ -547,6 +638,8 @@ a:focus-visible {
 @media print {
   .strip,
   .strip__scale,
+  .years,
+  .theme,
   .domains,
   .actions,
   .head__links,

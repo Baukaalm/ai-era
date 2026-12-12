@@ -8,14 +8,27 @@ interface Props {
 
 const { entries } = Astro.props;
 const centuries = groupByDecade(entries, (entry) => entry.event.date);
+/** The anchor of a decade: eraofai.org/#1950s. */
+const decadeId = (decade: number): string => `${String(decade)}s`;
 ---
 
 <div class="timeline">
+  <nav class="years" aria-label="Decades">
+    <ol>
+      {centuries.map((group) =>
+        group.decades.map(({ decade }, index) => (
+          <li class:list={{ years__turn: index === 0 }}>
+            <a href={`#${decadeId(decade)}`}>{decade}s</a>
+          </li>
+        )),
+      )}
+    </ol>
+  </nav>
   {centuries.map((group) => (
     <section>
       <h2 class="century">{group.century}</h2>
       {group.decades.map(({ decade, items }) => (
-        <section class="decade">
+        <section class="decade" id={decadeId(decade)}>
           <h3 class="decade__year">{decade}s</h3>
           <ol class="decade__events">
             {items.map(({ event }) => (

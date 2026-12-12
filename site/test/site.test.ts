@@ -106,6 +106,25 @@ describe("the timeline (brief, criterion 2)", () => {
     ]);
   });
 
+  it("offers a jump to every decade of the list", async () => {
+    const home = await page(fixtureSite, "");
+    const jumps = home.querySelectorAll("nav.years a").map((link) => ({
+      href: link.getAttribute("href"),
+      label: text(link),
+    }));
+    expect(jumps).toEqual([
+      { href: "#1950s", label: "1950s" },
+      { href: "#2010s", label: "2010s" },
+    ]);
+    expect(home.querySelectorAll(".decade").map((decade) => decade.getAttribute("id"))).toEqual([
+      "1950s",
+      "2010s",
+    ]);
+    // a domain page lists only the decades it has events in
+    const vision = await page(fixtureSite, "domain/vision");
+    expect(vision.querySelectorAll("nav.years a").map((link) => text(link))).toEqual(["2010s"]);
+  });
+
   it("draws one stroke per event on the time strip, placed to scale", async () => {
     const home = await page(fixtureSite, "");
     const strokes = home.querySelectorAll("[data-strip] a").map((stroke) => ({
@@ -442,9 +461,18 @@ describe("the site as a whole", () => {
     }
   });
 
-  it("ships no script", async () => {
+  it("ships one script, the theme switch, and loads none", async () => {
     for (const file of await htmlFiles(realSite)) {
-      expect(await readFile(file, "utf8"), file).not.toMatch(/<script/i);
+      const document = parse(await readFile(file, "utf8"));
+      const scripts = document.querySelectorAll("script");
+      expect(scripts, file).toHaveLength(1);
+      expect(scripts[0]?.getAttribute("src"), file).toBeUndefined();
+      expect(scripts[0]?.text, file).toContain("data-theme-switch");
+      // the switch stays hidden until the script that runs it has loaded
+      expect(
+        document.querySelector("button[data-theme-switch]")?.hasAttribute("hidden"),
+        file,
+      ).toBe(true);
     }
   });
 });

@@ -27,7 +27,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   the site and the MCP server import it; a validation rule lives there and nowhere else.
 - `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
   skips the folder.
-- `site/` is Astro with hand-written CSS in `site/src/styles/global.css` and no client script.
+- `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
+  is the inline theme switch in `site/src/layouts/Base.astro`; everything else works without one.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
 - Every page has a Markdown twin at its address plus `index.md`, written by
