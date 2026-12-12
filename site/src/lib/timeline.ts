@@ -94,4 +94,5 @@ export function discussionsSearchUrl(id: string): string {
   return `${DISCUSSIONS_URL}?discussions_q=${encodeURIComponent(id)}`;
 }
 
-export const PROPOSE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md#adding-an-event`;
+/** The "Missing events" form: four fields, no YAML; its first line points writers to a pull request. */
+export const PROPOSE_URL = `${DISCUSSIONS_URL}/new?category=missing-events`;

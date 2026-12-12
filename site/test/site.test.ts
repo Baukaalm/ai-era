@@ -194,7 +194,7 @@ describe("the domain filter (brief, criterion 3)", () => {
     expect(text(empty)).toContain("No events in this domain yet.");
     const propose = empty?.querySelector("a");
     expect(text(propose)).toBe("Propose an event");
-    expect(propose?.getAttribute("href")).toBe(`${REPO}/blob/main/CONTRIBUTING.md#adding-an-event`);
+    expect(propose?.getAttribute("href")).toBe(`${REPO}/discussions/new?category=missing-events`);
   });
 });
 
