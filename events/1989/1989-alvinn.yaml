@@ -15,6 +15,7 @@ sources:
     title: "Wikipedia: History of self-driving cars"
 related:
   - 1986-backpropagation
+  - 1987-vamors-autobahn
 proposed_by:
   kind: agent
   agent: Claude
