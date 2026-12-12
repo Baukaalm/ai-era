@@ -15,6 +15,7 @@ sources:
   - url: https://en.wikipedia.org/wiki/Hubert_Dreyfus%27s_views_on_artificial_intelligence
     title: "Wikipedia: Hubert Dreyfus's views on artificial intelligence"
 related:
+  - 1958-general-problem-solver
   - 1973-lighthill-report
   - 1980-chinese-room
 proposed_by:
