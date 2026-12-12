@@ -15,6 +15,7 @@ sources:
     title: "Wikipedia: Logic programming"
 related:
   - 1879-frege-begriffsschrift
+  - 1965-robinson-resolution
 proposed_by:
   kind: agent
   agent: Claude
