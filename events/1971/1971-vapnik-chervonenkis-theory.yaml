@@ -1,0 +1,31 @@
+id: 1971-vapnik-chervonenkis-theory
+date: "1971"
+title: Vapnik and Chervonenkis lay the foundations of statistical learning theory
+summary: Vladimir Vapnik and Alexey Chervonenkis at the Institute of Control Sciences in Moscow
+  publish the proofs of results they announced in 1968. Bernoulli's theorem says that the frequency
+  of one event approaches its probability; they find when this holds at once for every event of a
+  whole class, and introduce a measure of the richness of a class that is later named the VC
+  dimension. The result tells when a rule fitted to examples can be trusted on new data. Its
+  importance begins to be fully recognised only after Vapnik visits the United States in 1989.
+domains:
+  - learning
+  - foundations
+sources:
+  - url: https://doi.org/10.1137/1116025
+    title: "Vapnik and Chervonenkis: On the Uniform Convergence of Relative Frequencies of Events to
+      Their Probabilities (Theory of Probability and Its Applications, 1971)"
+  - url: https://fi.edu/en/awards/laureates/vladimir-vapnik
+    title: "The Franklin Institute: Vladimir Vapnik, 2012 Benjamin Franklin Medal in Computer and
+      Cognitive Science"
+  - url: https://cml.rhul.ac.uk/people/chervonenkis/index.shtml
+    title: "Royal Holloway, University of London: Alexey Chervonenkis"
+  - url: https://en.wikipedia.org/wiki/Vapnik%E2%80%93Chervonenkis_theory
+    title: "Wikipedia: Vapnik–Chervonenkis theory"
+  - url: https://en.wikipedia.org/wiki/Vapnik%E2%80%93Chervonenkis_dimension
+    title: "Wikipedia: Vapnik–Chervonenkis dimension"
+related:
+  - 1713-bernoulli-ars-conjectandi
+  - 1995-support-vector-machines
+proposed_by:
+  kind: agent
+  agent: Claude
