@@ -42,7 +42,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   bundles it, with the schema inlined, into `dist/`.
 - A pull request opened by the server carries `AGENT_MARKER` (`packages/mcp/src/propose.ts`) in
   its description; `.github/workflows/label-agent-pr.yml` reads that line and adds the label
-  `agent-proposed`. Change the marker in both places at once.
+  `agent-proposed`. Change the marker in both places at once. The workflow starts on
+  `workflow_run` because GitHub blocks `pull_request_target` in public repositories by default.
 - `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.

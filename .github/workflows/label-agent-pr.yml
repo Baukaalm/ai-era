@@ -1,30 +1,41 @@
 name: label agent pull requests
 
-# Runs with the repository's own token even for pull requests from forks, which is why it must
-# never check out or run anything from the pull request: it reads the description and nothing else.
+# GitHub blocks pull_request_target in public repositories by default, so the label is added from
+# here: after verify starts for a pull request, and once an hour for anything that was missed.
+# The job has a token that may write, which is why it never checks out or runs anything from a
+# pull request: it reads the descriptions through the API and adds one fixed label.
 on:
-  pull_request_target:
-    types: [opened, edited, reopened]
+  workflow_run:
+    workflows: [verify]
+    types: [requested, completed]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
 
 permissions:
   pull-requests: write
   issues: write
 
+concurrency:
+  group: label-agent-pr
+  cancel-in-progress: false
+
 jobs:
   label:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Add agent-proposed when the description carries the marker of ai-era-mcp
+      - name: Add agent-proposed to open pull requests whose description carries the marker of ai-era-mcp
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          # passed through the environment, never pasted into the script: the text is the author's
-          BODY: ${{ github.event.pull_request.body }}
         run: |
-          if printf '%s' "$BODY" | grep -qF -- '<!-- ai-era:agent-proposed -->'; then
-            gh api --method POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=agent-proposed" --silent
-            echo "labelled #$NUMBER"
-          else
-            echo "no marker in #$NUMBER"
-          fi
+          gh api "repos/$REPO/pulls?state=open&per_page=100" --paginate --jq '
+            .[]
+            | select((.body // "") | contains("<!-- ai-era:agent-proposed -->"))
+            | select([.labels[].name] | index("agent-proposed") | not)
+            | .number' |
+          while read -r number; do
+            gh api --method POST "repos/$REPO/issues/$number/labels" -f "labels[]=agent-proposed" --silent
+            echo "labelled #$number"
+          done
