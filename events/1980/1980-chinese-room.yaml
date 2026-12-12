@@ -14,6 +14,7 @@ sources:
     title: "Wikipedia: Chinese room"
 related:
   - 1950-turing-test
+  - 1972-dreyfus-what-computers-cant-do
 proposed_by:
   kind: agent
   agent: Claude
