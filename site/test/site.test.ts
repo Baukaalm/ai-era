@@ -466,10 +466,27 @@ describe("the site as a whole", () => {
     }
   });
 
+  it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
+    const home = await page(realSite, "/");
+    const blocks = home.querySelectorAll('script[type="application/ld+json"]');
+    expect(blocks).toHaveLength(1);
+    const dataset = JSON.parse(blocks[0]?.text ?? "") as Record<string, unknown>;
+    expect(dataset).toMatchObject({
+      "@type": "Dataset",
+      url: "https://eraofai.org/",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      distribution: { contentUrl: "https://eraofai.org/events.json" },
+    });
+    expect(String(dataset.temporalCoverage)).toMatch(/^1700\/\d{4}$/);
+    const event = await page(realSite, "/events/1950-turing-test/");
+    expect(event.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
+  });
+
   it("ships one script, the theme switch, and loads none", async () => {
     for (const file of await htmlFiles(realSite)) {
       const document = parse(await readFile(file, "utf8"));
-      const scripts = document.querySelectorAll("script");
+      // a description of the data for search engines is not a program
+      const scripts = document.querySelectorAll('script:not([type="application/ld+json"])');
       expect(scripts, file).toHaveLength(1);
       expect(scripts[0]?.getAttribute("src"), file).toBeUndefined();
       expect(scripts[0]?.text, file).toContain("data-theme-switch");

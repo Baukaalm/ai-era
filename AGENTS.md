@@ -33,6 +33,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - Every page has a Markdown twin at its address plus `index.md`, written by
   `site/src/lib/markdown.ts` from the same events; `llms.txt`, `robots.txt` and `sitemap.xml` are
   endpoints in `site/src/pages`. A new kind of page gets its twin in the same change.
+- `site/public/96266e5abd77b68820d4e10758c3e026.txt` is the site's IndexNow key: search engines read it to accept the
+  list of changed addresses sent to `api.indexnow.org`. Keep the file and its name.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
   built HTML: add a check there for anything a visitor must see.
 - `packages/mcp` is the npm package `ai-era-mcp`: a stdio MCP server that reads the site's

@@ -56,6 +56,31 @@ const card = new URL(href(CARD.file), Astro.site).href;
 const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
 // in a link preview the site's name is shown beside the title, so the title does not repeat it
 const shareTitle = isHome ? "The timeline of artificial intelligence since 1700" : title;
+// What search engines for datasets read: the timeline is one openly licensed file.
+const dataset = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "AI Era: a timeline of artificial intelligence since 1700",
+  description,
+  url: canonical,
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  isAccessibleForFree: true,
+  temporalCoverage: `1700/${String(new Date().getUTCFullYear())}`,
+  keywords: [
+    "artificial intelligence",
+    "history",
+    "timeline",
+    ...DOMAINS.map(({ label }) => label),
+  ],
+  creator: { "@type": "Organization", name: "AI Era contributors", url: REPOSITORY_URL },
+  distribution: {
+    "@type": "DataDownload",
+    encodingFormat: "application/json",
+    contentUrl: new URL(href("events.json"), Astro.site).href,
+  },
+};
+// "<" never appears as such, so no text of the page can close the element early
+const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -90,6 +115,7 @@ const shareTitle = isHome ? "The timeline of artificial intelligence since 1700"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
+    {isHome && <script type="application/ld+json" is:inline set:html={datasetJson} />}
     {/* The site's only script: it applies the chosen theme before the first paint and runs the switch. */}
     <script is:inline>
       {
