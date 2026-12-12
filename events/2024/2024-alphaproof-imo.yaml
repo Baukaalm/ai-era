@@ -16,6 +16,7 @@ sources:
     title: "Wikipedia: AlphaGeometry"
 related:
   - 1956-logic-theorist
+  - 1977-wu-method
 proposed_by:
   kind: agent
   agent: Claude
