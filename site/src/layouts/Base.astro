@@ -212,6 +212,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           if (!form) return;
           const input = form.querySelector("input");
           const count = form.querySelector("[data-find-count]");
+          const clear = form.querySelector("[data-find-clear]");
           const list = document.querySelector(".timeline");
           const none = document.querySelector("[data-find-empty]");
           const strip = document.querySelector("[data-strip]");
@@ -259,6 +260,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
               tick.node.classList.toggle("strip__tick--dim", tick.dim || !found.has(tick.id));
             }
             count.textContent = words.length > 0 ? `${found.size} of ${entries.length}` : "";
+            clear.hidden = input.value === "";
             list.hidden = found.size === 0;
             none.hidden = found.size > 0;
           };
@@ -273,6 +275,21 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
             } catch {}
           };
           input.addEventListener("input", apply);
+          clear.addEventListener("click", () => {
+            input.value = "";
+            apply();
+            remember();
+            input.focus();
+          });
+          // a word under the field fills it in place, without loading the page again
+          for (const example of form.querySelectorAll("[data-find-try]")) {
+            example.addEventListener("click", (event) => {
+              event.preventDefault();
+              input.value = example.dataset.findTry;
+              apply();
+              remember();
+            });
+          }
           input.addEventListener("change", remember);
           form.addEventListener("submit", (event) => {
             event.preventDefault();

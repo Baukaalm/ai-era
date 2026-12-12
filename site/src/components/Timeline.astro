@@ -20,22 +20,57 @@ const decadeId = (decade: number): string => `${String(decade)}s`;
 // air between centuries and above that last row. The stylesheet divides the height of a low
 // window by this number.
 const railRows = centuries.reduce((rows, group) => rows + group.decades.length + 0.5, 1);
+// Words to try under the search field: a reader sees what the field takes, a subject, a name, a
+// year. Only words that find something in this list, matched the way the script matches them.
+const plain = (text: string): string =>
+  ` ${text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")}`;
+const texts = entries.map(({ event }) => plain(`${event.date} ${event.title} ${event.summary}`));
+const examples = ["chess", "Turing", "1956", "neural network", "translation", "law", "robot"]
+  .filter((word) =>
+    texts.some((entry) =>
+      plain(word)
+        .trim()
+        .split(" ")
+        .every((part) => entry.includes(` ${part}`)),
+    ),
+  )
+  .slice(0, 4);
 ---
 
 {/* Shown by the script that runs it (Base.astro): without script the list is whole, with no field */}
 <form class="find" role="search" data-find hidden>
-  <label class="vh" for="find">
-    Search these events
+  <label class="find__label small" for="find">
+    Search {entries.length} {entries.length === 1 ? "event" : "events"}
   </label>
-  <input
-    id="find"
-    type="search"
-    name="q"
-    placeholder={`Search ${String(entries.length)} ${entries.length === 1 ? "event" : "events"}`}
-    autocomplete="off"
-    spellcheck="false"
-  />
-  <p class="find__count small" data-find-count aria-live="polite"></p>
+  <div class="find__box">
+    <input
+      id="find"
+      type="search"
+      name="q"
+      placeholder="A word, a name or a year"
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="search"
+    />
+    <p class="find__count small" data-find-count aria-live="polite"></p>
+    <button type="button" class="find__clear small" data-find-clear hidden>
+      Clear
+    </button>
+  </div>
+  {examples.length > 0 && (
+    <p class="find__try small">
+      Try{" "}
+      {examples.map((word) => (
+        <a href={`?q=${encodeURIComponent(word)}`} data-find-try={word}>
+          {word}
+        </a>
+      ))}
+    </p>
+  )}
 </form>
 <div class="timeline">
   <nav class="years" aria-label="Decades" style={`--rows:${String(railRows)}`}>

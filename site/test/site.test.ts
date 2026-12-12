@@ -234,9 +234,9 @@ describe("the domain filter (brief, criterion 3)", () => {
 
 describe("the search field above a list of events", () => {
   it("waits, hidden, for the script that runs it, on the timeline and on a domain", async () => {
-    for (const [route, placeholder] of [
-      ["", "Search 3 events"],
-      ["domain/vision", "Search 1 event"],
+    for (const [route, label, examples] of [
+      ["", "Search 3 events", ["Turing", "1956"]],
+      ["domain/vision", "Search 1 event", []],
     ] as const) {
       const document = await page(fixtureSite, route);
       const form = document.querySelector("form[data-find]");
@@ -244,10 +244,21 @@ describe("the search field above a list of events", () => {
       expect(form?.hasAttribute("hidden"), route).toBe(true);
       expect(form?.getAttribute("role"), route).toBe("search");
       const input = form?.querySelector('input[type="search"]');
-      expect(input?.getAttribute("placeholder"), route).toBe(placeholder);
-      expect(text(form?.querySelector(`label[for="${input?.id ?? ""}"]`)), route).toBe(
-        "Search these events",
-      );
+      expect(input?.getAttribute("placeholder"), route).toBe("A word, a name or a year");
+      // the label is on screen: a reader sees at once what the frame below it is for
+      const shown = form?.querySelector(`label[for="${input?.id ?? ""}"]`);
+      expect(text(shown).replace(/\s+/g, " "), route).toBe(label);
+      expect(shown?.classList.contains("vh"), route).toBe(false);
+      // words to try, only ones that find something in this list
+      expect(
+        form?.querySelectorAll("[data-find-try]").map((word) => word.getAttribute("data-find-try")),
+        route,
+      ).toEqual(examples);
+      for (const word of form?.querySelectorAll("[data-find-try]") ?? []) {
+        expect(word.getAttribute("href")).toBe(
+          `?q=${encodeURIComponent(word.getAttribute("data-find-try") ?? "")}`,
+        );
+      }
       // the field stands right above the list it searches
       expect(form?.nextElementSibling?.classList.contains("timeline"), route).toBe(true);
     }
