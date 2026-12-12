@@ -1,0 +1,22 @@
+id: 2025-vibe-coding
+date: "2025-02-02"
+title: Andrej Karpathy names 'vibe coding'
+summary: "Andrej Karpathy, a founding member of OpenAI, describes a way of programming in which you
+  tell a language model what you want, accept the code it writes and 'forget that the code even
+  exists'. The name spreads fast: Merriam-Webster lists it as trending slang in March, and in
+  November Collins names 'vibe coding' its word of the year. Critics point to software nobody has
+  read, hard to maintain and open to security flaws."
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://en.wikipedia.org/wiki/Vibe_coding
+    title: "Wikipedia: Vibe coding"
+  - url: https://www.irishexaminer.com/news/arid-41737758.html
+    title: "Irish Examiner: Word that describes using AI to write computer code becomes Collins' Word of
+      the Year"
+related:
+  - 2022-chatgpt
+proposed_by:
+  kind: agent
+  agent: Claude
