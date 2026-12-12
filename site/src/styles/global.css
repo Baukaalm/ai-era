@@ -1,5 +1,6 @@
 /*
-  AI Era. Black on white, one typeface, no accent colour.
+  AI Era. Graphite on off-white, no accent colour. Two faces: Space Grotesk for the words,
+  Geist Mono for the years.
   The only ornament is the time strip: three centuries drawn to scale, one stroke per event.
 */
 
@@ -7,13 +8,14 @@
   /* follows the system until the reader picks a theme with the switch in the head */
   color-scheme: light dark;
 
-  --bg: light-dark(#ffffff, #000000);
-  --fg: light-dark(#000000, #ffffff);
-  --text: light-dark(#2b2b2b, #d6d6d6);
-  --mid: light-dark(#757575, #8f8f8f);
-  --line: light-dark(#e3e3e3, #262626);
+  --bg: light-dark(#fafafa, #121212);
+  --fg: light-dark(#111111, #f0f0f0);
+  --text: light-dark(#2f2f2f, #cdcdcd);
+  --mid: light-dark(#737373, #8a8a8a);
+  --line: light-dark(#e6e6e6, #272727);
 
-  --sans: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+  --sans: "Space Grotesk Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --side: 11rem;
   --measure: 40rem;
@@ -958,6 +960,24 @@ a:focus-visible {
 
 .lost p {
   color: var(--text);
+}
+
+/* When it happened is set in Geist Mono */
+
+.decade__year,
+.entry__date,
+.years a,
+.years__top,
+.strip__scale span,
+.day__date,
+.day li time,
+.related time,
+.article__date,
+.sources li::before,
+.neighbours .small {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 @media (max-width: 44rem) {

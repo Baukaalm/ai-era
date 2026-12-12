@@ -73,8 +73,11 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - `related` reads both ways on the site (`relatedTo` in `site/src/lib/timeline.ts`): a page lists
   the events it names and the events that name it. Write a link once, in the newer event.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
-- The site's look is its own: black on white, one system sans-serif, no accent colour, no UI kit,
-  no CSS framework, no web fonts. Its one ornament is the time strip
+- The site's look is its own: graphite on off-white (`#111` on `#fafafa`, dark `#f0f0f0` on
+  `#121212`), no accent colour, no UI kit, no CSS framework. Two self-hosted faces from
+  `@fontsource-variable`: Space Grotesk for all text, Geist Mono for years and dates;
+  `scripts/og-image.ts` and `site/public/favicon.svg` use the same. Its one ornament is the time
+  strip
   (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
 - Agents propose, humans publish: every write path ends in a pull request.
 

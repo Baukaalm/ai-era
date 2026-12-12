@@ -19,6 +19,10 @@ const out = path.join(root, "site/public/og.png");
 const chrome =
   process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
+const fonts = path.join(root, "site/node_modules/@fontsource-variable");
+const face = (family: string, file: string) =>
+  `@font-face { font-family: "${family}"; font-weight: 200 800; src: url("${pathToFileURL(path.join(fonts, file)).href}"); }`;
+
 const WIDTH = 1200;
 const HEIGHT = 630;
 
@@ -42,16 +46,18 @@ const marks = [1700, 1800, 1900]
 const html = `<!doctype html>
 <meta charset="utf-8">
 <style>
+  ${face("Space Grotesk", "space-grotesk/files/space-grotesk-latin-wght-normal.woff2")}
+  ${face("Geist Mono", "geist-mono/files/geist-mono-latin-wght-normal.woff2")}
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: ${String(WIDTH)}px; height: ${String(HEIGHT)}px; background: #fff; color: #000; }
+  html, body { width: ${String(WIDTH)}px; height: ${String(HEIGHT)}px; background: #fafafa; color: #111; }
   body {
     position: relative;
     padding: 64px 72px;
-    font-family: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .name { display: flex; justify-content: space-between; font-size: 26px; font-weight: 500; }
-  .name span { color: #757575; font-weight: 400; }
+  .name span { color: #737373; font-weight: 400; }
   h1 {
     max-width: 960px;
     margin-top: 64px;
@@ -60,10 +66,10 @@ const html = `<!doctype html>
     line-height: 1.02;
     letter-spacing: -0.035em;
   }
-  h1 span { color: #757575; }
-  .strip { position: absolute; left: 72px; right: 72px; bottom: 110px; height: 64px; border-bottom: 2px solid #000; }
-  .strip i { position: absolute; bottom: 0; width: 2px; height: 40px; background: #000; opacity: 0.6; }
-  .scale { position: absolute; left: 72px; right: 72px; bottom: 64px; height: 30px; font-size: 22px; color: #757575; }
+  h1 span { color: #737373; }
+  .strip { position: absolute; left: 72px; right: 72px; bottom: 110px; height: 64px; border-bottom: 2px solid #111; }
+  .strip i { position: absolute; bottom: 0; width: 2px; height: 40px; background: #111; opacity: 0.6; }
+  .scale { position: absolute; left: 72px; right: 72px; bottom: 64px; height: 30px; font-family: "Geist Mono", monospace; font-size: 22px; color: #737373; }
   .scale span { position: absolute; top: 0; transform: translateX(-50%); }
   .scale span:first-child { transform: none; }
   .scale span:last-child { transform: translateX(-100%); }
