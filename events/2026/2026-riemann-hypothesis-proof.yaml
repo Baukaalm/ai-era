@@ -1,0 +1,27 @@
+id: 2026-riemann-hypothesis-proof
+date: "2026-11-20"
+title: A proof of the Riemann hypothesis, found with Claude, passes formal verification
+summary: Levent Alpöge, a mathematician at Anthropic, releases a proof of the Riemann hypothesis,
+  open since 1859, that he found working with Claude. It is 17 million lines of code for the Lean
+  proof checker, with a four-page sketch and no account that mathematicians can follow yet. A day
+  later the Lean FRO and the Mathlib Initiative certify that the statement and the proof are
+  correct. Hours after the release a rival proof by Alessandro Masullo, written without AI, is
+  posted and awaits checking.
+domains:
+  - foundations
+  - science-medicine
+sources:
+  - url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+    title: "Lean community blog: Lean verification of the Riemann Hypothesis"
+  - url: https://www.nature.com/articles/d41586-026-03812-7
+    title: "Nature: Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis"
+  - url: https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/
+    title: "TechCrunch: AI claimed a solution to the 167-year-old Riemann hypothesis — and a human did,
+      too"
+related:
+  - 2026-navier-stokes-proof-claim
+  - 2026-anthropic-ipo
+  - 2025-imo-gold-medal
+proposed_by:
+  kind: agent
+  agent: Claude
