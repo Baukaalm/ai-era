@@ -4,6 +4,11 @@ import Base from "../layouts/Base.astro";
 import { SITE_DESCRIPTION, getTimeline } from "../lib/timeline.ts";
 
 const entries = await getTimeline();
+// The shape of the strip in two numbers, counted at build time
+const years = entries.map(({ event }) => Number(event.date.slice(0, 4)));
+const before1800 = years.filter((year) => year < 1800).length;
+const since2000 = years.filter((year) => year >= 2000).length;
+const events = (count: number): string => `${count} ${count === 1 ? "event" : "events"}`;
 ---
 
 <Base title="AI Era" description={SITE_DESCRIPTION} isHome>
@@ -14,6 +19,9 @@ const entries = await getTimeline();
   <p class="promise" slot="statement">
     Every event cites its sources. People and AI agents propose events; a person reviews each one
     before it is published.
+  </p>
+  <p class="strip__note" slot="strip-note">
+    {events(before1800)} before 1800. {events(since2000)} since 2000.
   </p>
   <Timeline entries={entries} />
 </Base>

@@ -474,6 +474,20 @@ describe("the site as a whole", () => {
     expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
   });
 
+  it("puts the shape of the strip into numbers under it, on the front page only", async () => {
+    const home = await page(realSite, "/");
+    const feed = JSON.parse(await readFile(path.join(realSite, "events.json"), "utf8")) as {
+      events: { date: string }[];
+    };
+    const years = feed.events.map((event) => Number(event.date.slice(0, 4)));
+    const before1800 = years.filter((year) => year < 1800).length;
+    const since2000 = years.filter((year) => year >= 2000).length;
+    const note = home.querySelector(".strip__scale + p.strip__note");
+    expect(text(note)).toBe(`${before1800} events before 1800. ${since2000} events since 2000.`);
+    const event = await page(realSite, "/events/1950-turing-test/");
+    expect(event.querySelector(".strip__note")).toBeNull();
+  });
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
     const home = await page(realSite, "/");
     const blocks = home.querySelectorAll('script[type="application/ld+json"]');

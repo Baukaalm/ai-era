@@ -220,6 +220,11 @@ a:focus-visible {
   transform: translateX(-100%);
 }
 
+.strip__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+}
+
 /* Domains: a row of words */
 
 .domains {

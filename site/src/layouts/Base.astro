@@ -224,6 +224,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
       <main>
         <slot name="statement" />
         <TimeStrip entries={timeline} lit={lit} here={currentEvent} />
+        <slot name="strip-note" />
         <nav aria-label="Domains">
           <ul class="domains">
             <li>
