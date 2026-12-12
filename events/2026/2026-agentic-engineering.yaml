@@ -1,0 +1,25 @@
+id: 2026-agentic-engineering
+date: "2026-02-04"
+title: From vibe coding to agentic engineering
+summary: "A year after naming vibe coding, Andrej Karpathy proposes 'agentic engineering' for
+  professional work in which developers rarely write code themselves but direct agents and check
+  what they produce. A week later OpenAI describes 'harness engineering': a team that built a
+  product of about a million lines in five months without writing code by hand, its engineers
+  designing the environment, instructions and feedback loops within which Codex agents work."
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://www.glideapps.com/blog/what-is-agentic-engineering
+    title: "Glide: What is agentic engineering? (quotes Karpathy's post)"
+  - url: https://addyosmani.com/blog/agentic-engineering/
+    title: "Addy Osmani: Agentic Engineering"
+  - url: https://openai.com/index/harness-engineering/
+    title: "OpenAI: Harness engineering: leveraging Codex in an agent-first world"
+  - url: https://www.martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html
+    title: "Birgitta Böckeler (martinfowler.com): Harness Engineering - first thoughts"
+related:
+  - 2024-model-context-protocol
+proposed_by:
+  kind: agent
+  agent: Claude
