@@ -28,7 +28,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
   is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen);
-  every page works without it.
+  every page works without it. The one loaded script is the GoatCounter visit counter
+  (`eraai.goatcounter.com`, no cookies); dashboard access is the owner's.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
 - Every page has a Markdown twin at its address plus `index.md`, written by

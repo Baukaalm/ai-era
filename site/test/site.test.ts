@@ -1,5 +1,5 @@
 // End-to-end checks of the published site: build it and read the files a visitor is served.
-// The site has no script, so the built HTML is exactly what the browser shows.
+// The site renders without script, so the built HTML is exactly what the browser shows.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
@@ -482,15 +482,20 @@ describe("the site as a whole", () => {
     expect(event.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
   });
 
-  it("ships one inline script, for the theme switch and the decade on screen, and loads none", async () => {
+  it("ships one inline script, for the theme switch and the decade on screen, and loads only the visit counter", async () => {
     for (const file of await htmlFiles(realSite)) {
       const document = parse(await readFile(file, "utf8"));
       // a description of the data for search engines is not a program
       const scripts = document.querySelectorAll('script:not([type="application/ld+json"])');
-      expect(scripts, file).toHaveLength(1);
-      expect(scripts[0]?.getAttribute("src"), file).toBeUndefined();
-      expect(scripts[0]?.text, file).toContain("data-theme-switch");
-      expect(scripts[0]?.text, file).toContain("aria-current");
+      const inline = scripts.filter((script) => !script.hasAttribute("src"));
+      const loaded = scripts.filter((script) => script.hasAttribute("src"));
+      expect(inline, file).toHaveLength(1);
+      expect(inline[0]?.text, file).toContain("data-theme-switch");
+      expect(inline[0]?.text, file).toContain("aria-current");
+      expect(
+        loaded.map((script) => [script.getAttribute("src"), script.hasAttribute("async")]),
+        file,
+      ).toEqual([["https://gc.zgo.at/count.js", true]]);
       // the switch stays hidden until the script that runs it has loaded
       expect(
         document.querySelector("button[data-theme-switch]")?.hasAttribute("hidden"),
