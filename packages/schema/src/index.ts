@@ -18,4 +18,14 @@ export {
   type ProposedBy,
   type TimelineEvent,
 } from "./event.ts";
+export {
+  FEED_LICENSE,
+  FEED_SCHEMA_VERSION,
+  buildEventsFile,
+  parseEventsFile,
+  type EventsFile,
+  type FeedEvent,
+  type ParsedEventsFile,
+  type PublishedEvent,
+} from "./feed.ts";
 export { eventFilePath, parseEventYaml, serializeEvent } from "./yaml.ts";

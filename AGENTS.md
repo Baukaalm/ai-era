@@ -4,8 +4,9 @@ Open timeline of AI progress since 1700. Each event is one YAML file with source
 renders the timeline; an MCP server lets AI agents search it and propose events as pull requests
 that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site on GitHub Pages.
 
-`events/`, `packages/schema` and `site/` exist; `packages/mcp` arrives next. The
-order and the acceptance criteria are in `docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
+`events/`, `packages/schema`, `site/` and the read tools of `packages/mcp` exist; the tools that
+propose events arrive next. The order and the acceptance criteria are in
+`docs/briefs/2026-12-12-ai-era-timeline.md`, the reasons
 behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
 ## Commands
@@ -29,6 +30,9 @@ pnpm links --all   # open every source URL; needs the network, so it stays out o
   `site/src/lib/timeline.ts`.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
   built HTML: add a check there for anything a visitor must see.
+- `packages/mcp` is the npm package `ai-era-mcp`: a stdio MCP server that reads the site's
+  `events.json` (shape in `packages/schema/src/feed.ts`). Its tests drive it through a real MCP
+  client, in memory and over stdio; `build.ts` bundles it, with the schema inlined, into `dist/`.
 - `scripts/` run as plain `node scripts/<name>.ts` and import `packages/schema` by relative path.
 - `.claude/skills` and `.claude/agents` are vendored from the owner's workspace and overwritten on
   sync: change them there.
