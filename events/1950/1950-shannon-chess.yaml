@@ -1,0 +1,30 @@
+id: 1950-shannon-chess
+date: "1950-03"
+title: Shannon shows how a computer could be programmed to play chess
+summary: Claude Shannon of Bell Laboratories publishes 'Programming a Computer for Playing Chess',
+  first presented in New York in March 1949, before any such program exists. He shows that following
+  every line of play is hopeless, about 10 to the power 120 variations from the opening position,
+  and proposes instead to look a few moves ahead, score the positions reached with an evaluation
+  function and assume each side picks its best move. Chess programs are built on this scheme of
+  search and evaluation up to Deep Blue. In November 1951 a program by Dietrich Prinz in Manchester
+  solves mate-in-two problems.
+domains:
+  - foundations
+  - arts-media
+sources:
+  - url: https://doi.org/10.1080/14786445008521796
+    title: "Claude E. Shannon: Programming a Computer for Playing Chess (Philosophical Magazine, March
+      1950)"
+  - url: https://www.computerhistory.org/chess/doc-431614f453dde/
+    title: "Computer History Museum: Programming a Computer for Playing Chess (scan of the paper)"
+  - url: https://en.wikipedia.org/wiki/Shannon_number
+    title: "Wikipedia: Shannon number"
+  - url: https://en.wikipedia.org/wiki/Dietrich_Prinz
+    title: "Wikipedia: Dietrich Prinz"
+related:
+  - 1912-el-ajedrecista
+  - 1959-samuel-checkers
+  - 1997-deep-blue-kasparov
+proposed_by:
+  kind: agent
+  agent: Claude
