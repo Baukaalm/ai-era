@@ -498,6 +498,26 @@ describe("the site as a whole", () => {
     }
   });
 
+  it("turns the verbs of the statement into doors to their threads", async () => {
+    const home = await page(realSite, "/");
+    const doors = home
+      .querySelectorAll("h1.statement a")
+      .map((link) => [text(link), link.getAttribute("href")]);
+    expect(doors).toEqual([
+      ["learned", "/domain/learning/"],
+      ["calculate", "/domain/hardware/"],
+      ["see", "/domain/vision/"],
+      ["speak", "/domain/language/"],
+      ["act", "/domain/robotics/"],
+    ]);
+    for (const [, address] of doors) {
+      expect(text((await page(realSite, address ?? "")).querySelector("h1"))).not.toBe("");
+    }
+    expect(text(home.querySelector("h1"))).toContain(
+      "How machines learned to calculate, see, speak and act.",
+    );
+  });
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
     const home = await page(realSite, "/");
     const blocks = home.querySelectorAll('script[type="application/ld+json"]');

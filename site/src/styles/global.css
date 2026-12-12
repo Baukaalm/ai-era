@@ -151,6 +151,17 @@ a:focus-visible {
   color: var(--mid);
 }
 
+/* Each verb of the statement opens its thread of the timeline */
+.statement a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+}
+
+.statement a:hover {
+  text-decoration-thickness: 0.09em;
+}
+
 /* Why the timeline can be trusted, said before the first event rather than after the last */
 .promise {
   max-width: 34em;

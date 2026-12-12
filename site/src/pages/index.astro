@@ -1,7 +1,7 @@
 ---
 import Timeline from "../components/Timeline.astro";
 import Base from "../layouts/Base.astro";
-import { SITE_DESCRIPTION, getTimeline } from "../lib/timeline.ts";
+import { SITE_DESCRIPTION, domainHref, getTimeline } from "../lib/timeline.ts";
 
 const entries = await getTimeline();
 // The shape of the strip in two numbers, counted at build time
@@ -13,7 +13,9 @@ const events = (count: number): string => `${count} ${count === 1 ? "event" : "e
 
 <Base title="AI Era" description={SITE_DESCRIPTION} isHome>
   <h1 class="statement" slot="statement">
-    How machines learned to calculate, see, speak and act.{" "}
+    How machines <a href={domainHref("learning")}>learned</a> to{" "}
+    <a href={domainHref("hardware")}>calculate</a>, <a href={domainHref("vision")}>see</a>,{" "}
+    <a href={domainHref("language")}>speak</a> and <a href={domainHref("robotics")}>act</a>.{" "}
     <span class="statement--plain">1700 to today.</span>
   </h1>
   <p class="promise" slot="statement">
