@@ -1,0 +1,21 @@
+id: 2025-anthropic-authors-settlement
+date: "2025-09-05"
+title: Anthropic agrees to pay authors $1.5 billion over pirated books
+summary: Anthropic settles the class action Bartz v. Anthropic for $1.5 billion, about $3,000 for
+  each of an estimated 500,000 books it had taken from pirate libraries; the authors' lawyers call
+  it the largest publicly reported copyright recovery in history. In June Judge William Alsup had
+  ruled, in the first substantive decision on fair use and generative AI, that training a model on
+  books was acceptable, while leaving the pirated copies for trial.
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai
+    title: "NPR: Anthropic pays authors $1.5 billion to settle copyright infringement lawsuit"
+  - url: https://www.anthropiccopyrightsettlement.com/
+    title: Bartz v. Anthropic settlement website
+related:
+  - 2023-nyt-v-openai
+proposed_by:
+  kind: agent
+  agent: Claude

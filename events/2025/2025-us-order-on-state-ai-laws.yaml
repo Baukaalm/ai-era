@@ -1,0 +1,18 @@
+id: 2025-us-order-on-state-ai-laws
+date: "2025-12-11"
+title: A US executive order sets the federal government against state AI laws
+summary: Ten weeks after California passed its frontier AI law, President Trump signs the order
+  Ensuring a National Policy Framework for Artificial Intelligence. It creates an AI Litigation Task
+  Force to challenge state AI laws in court and asks federal agencies to consider national standards
+  that would preempt conflicting state rules. Who regulates AI in the United States, the states or
+  Washington, becomes an open fight.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/
+    title: "The White House: Ensuring a National Policy Framework for Artificial Intelligence"
+related:
+  - 2025-california-sb-53
+proposed_by:
+  kind: agent
+  agent: Claude

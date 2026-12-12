@@ -1,0 +1,22 @@
+id: 2026-new-delhi-declaration
+date: "2026-02-21"
+title: The AI Impact Summit ends with the New Delhi Declaration
+summary: The fourth of the international AI summits that began at Bletchley Park, and the first
+  hosted in the Global South, closes with the New Delhi Declaration on AI Impact, endorsed by 86
+  countries and two international organisations. It speaks of sharing the benefits of AI across
+  humanity and lists voluntary joint initiatives; it is not binding and sets up no way to enforce
+  it. The United States delegate rejects global governance of AI.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.nature.com/articles/d44151-026-00036-6
+    title: "Nature India: Global leaders endorse Delhi Declaration on safe and responsible AI"
+  - url: https://pib.gov.in/PressReleasePage.aspx?PRID=2231208
+    title: "Government of India, Press Information Bureau: AI Impact Summit 2026 concludes with the New
+      Delhi Declaration"
+related:
+  - 2023-bletchley-declaration
+  - 2025-paris-ai-action-summit
+proposed_by:
+  kind: agent
+  agent: Claude

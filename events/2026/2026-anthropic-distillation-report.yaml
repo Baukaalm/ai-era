@@ -1,0 +1,27 @@
+id: 2026-anthropic-distillation-report
+date: "2026-02-23"
+title: Anthropic accuses three Chinese laboratories of copying Claude by distillation
+summary: Anthropic reports that DeepSeek, Moonshot AI and MiniMax ran more than 16 million exchanges
+  with Claude through about 24,000 fraudulent accounts in order to train their own models on its
+  answers. In April a White House memorandum describes such campaigns as industrial in scale, and in
+  September the FBI, the NSA and CISA issue a joint advisory on distillation of American models by
+  companies based in China.
+domains:
+  - policy-safety
+  - learning
+sources:
+  - url: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
+    title: "Anthropic: Detecting and preventing distillation attacks"
+  - url: https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/
+    title: "TechCrunch: Anthropic accuses Chinese AI labs of mining Claude as US debates AI chip exports"
+  - url: https://www.cnbc.com/2026/04/23/trump-china-ai-technology.html
+    title: "CNBC: Trump administration warns China entities are ripping off US AI tech"
+  - url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a
+    title: "CISA advisory AA26-251A: China-based AI companies conducting industrial-scale distillation
+      campaigns against US models"
+related:
+  - 2025-deepseek-r1
+  - 2022-us-chip-export-controls
+proposed_by:
+  kind: agent
+  agent: Claude

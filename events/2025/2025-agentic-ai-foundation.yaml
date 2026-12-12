@@ -1,0 +1,21 @@
+id: 2025-agentic-ai-foundation
+date: "2025-12-09"
+title: The Model Context Protocol passes to the Linux Foundation
+summary: A year after publishing it, Anthropic donates the Model Context Protocol, the open standard
+  through which AI models reach tools and data, to the new Agentic AI Foundation under the Linux
+  Foundation. OpenAI contributes AGENTS.md and Block its agent framework goose; Amazon Web Services,
+  Bloomberg, Cloudflare, Google and Microsoft join them as members. The plumbing of AI agents now
+  belongs to no single company.
+domains:
+  - economy-work
+  - language
+sources:
+  - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+    title: "Linux Foundation: Formation of the Agentic AI Foundation"
+  - url: https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation
+    title: "Anthropic: Donating MCP to the Agentic AI Foundation"
+related:
+  - 2024-model-context-protocol
+proposed_by:
+  kind: agent
+  agent: Claude

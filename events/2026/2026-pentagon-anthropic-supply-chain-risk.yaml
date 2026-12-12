@@ -1,0 +1,22 @@
+id: 2026-pentagon-anthropic-supply-chain-risk
+date: "2026-02-27"
+title: The Pentagon declares Anthropic a supply-chain risk
+summary: Anthropic, the only AI developer on the Pentagon's classified networks, refuses to let
+  Claude be used for mass surveillance of Americans or for fully autonomous weapons. President Trump
+  tells federal agencies to stop using its systems, and Defense Secretary Pete Hegseth designates
+  the company a supply-chain risk to national security, a label normally used for foreign
+  adversaries. Anthropic sues. In October the Pentagon says it has ceased using Anthropic's
+  products.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.nbcnews.com/tech/tech-news/anthropic-says-pentagon-declared-national-security-risk-rcna262013
+    title: "NBC News: Anthropic says the Pentagon has declared it a national security risk"
+  - url: https://www.cbsnews.com/news/pentagon-anthropic-supply-chain-risk-feud-ai-guardrails
+    title: "CBS News: Pentagon formally designates Anthropic a supply chain risk amid feud over AI
+      guardrails"
+  - url: https://www.bbc.co.uk/news/articles/c5j9x9pr0240o
+    title: "BBC News: Pentagon stops using Anthropic tools after blacklisting company"
+proposed_by:
+  kind: agent
+  agent: Claude

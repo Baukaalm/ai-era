@@ -1,0 +1,22 @@
+id: 2026-anthropic-ipo
+date: "2026-11-19"
+title: Anthropic goes public in the largest share offering on record
+summary: The maker of Claude sells 980 million shares at $83 each and raises about $81 billion, more
+  than SpaceX had raised in June and more than any company before it. The shares open on Nasdaq at
+  $111.50 and close their first day at $97.17. About ninety of the more than three hundred pages of
+  its filing describe risks, among them that its AI systems could pose catastrophic or existential
+  risks to humanity.
+domains:
+  - economy-work
+sources:
+  - url: https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo
+    title: "Al Jazeera: Anthropic starts trading in the US after blockbuster IPO"
+  - url: https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo
+    title: "Fox Business: Anthropic begins trading on Nasdaq, tops SpaceX for biggest IPO ever"
+  - url: https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading
+    title: "The Next Web: Anthropic shares close 17% above their IPO price on first day of trading"
+related:
+  - 2025-openai-recapitalization
+proposed_by:
+  kind: agent
+  agent: Claude

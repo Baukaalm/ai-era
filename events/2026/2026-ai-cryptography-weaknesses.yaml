@@ -1,0 +1,20 @@
+id: 2026-ai-cryptography-weaknesses
+date: "2026-12-05"
+title: Anthropic and OpenAI say their models found weaknesses in internet cryptography
+summary: In a joint statement the two companies say that their researchers, testing unreleased
+  models, separately found weaknesses in the mathematics beneath some of the cryptography that
+  protects the internet. They reported them to the US government and withhold the details and their
+  methods. They say the post-quantum standards of NIST are not affected and the public faces no
+  immediate threat, and bring the move of their own systems to post-quantum cryptography forward to
+  the first half of 2027.
+domains:
+  - foundations
+  - policy-safety
+sources:
+  - url: https://www.anthropic.com/news/joint-statement-cryptography
+    title: "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+  - url: https://www.bankinfosecurity.com/openai-anthropic-uncover-cryptographic-weaknesses-a-33630
+    title: "BankInfoSecurity: OpenAI, Anthropic uncover cryptographic weaknesses"
+proposed_by:
+  kind: agent
+  agent: Claude

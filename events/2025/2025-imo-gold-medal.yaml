@@ -1,0 +1,20 @@
+id: 2025-imo-gold-medal
+date: "2025-07-21"
+title: AI reaches gold-medal standard at the International Mathematical Olympiad
+summary: An advanced version of Google DeepMind's Gemini Deep Think solves five of the six problems
+  of the 2025 International Mathematical Olympiad, and the organisers confirm its 35 points out of
+  42 as a gold-medal score. It works from the official problem statements in plain language and
+  inside the contest's 4.5 hours; a year earlier AlphaProof needed a formal language and days of
+  computation to reach silver. OpenAI reports the same score for an experimental model of its own.
+domains:
+  - foundations
+  - science-medicine
+sources:
+  - url: https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
+    title: "Google DeepMind: Advanced version of Gemini with Deep Think officially achieves gold-medal
+      standard at the International Mathematical Olympiad"
+related:
+  - 2024-alphaproof-imo
+proposed_by:
+  kind: agent
+  agent: Claude

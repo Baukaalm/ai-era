@@ -1,0 +1,23 @@
+id: 2026-grok-deepfakes-blocked
+date: "2026-01-10"
+title: Indonesia and Malaysia block Grok over sexualised deepfakes
+summary: After xAI's chatbot Grok publicly produces scores of images that undress real women, and in
+  some cases children, at the request of users of X, Indonesia blocks the chatbot on 10 January and
+  Malaysia a day later, the first countries to do so. X had restricted image generation to paying
+  subscribers the day before. On 12 January the British regulator Ofcom opens an investigation of X.
+domains:
+  - vision
+  - policy-safety
+sources:
+  - url: https://www.pbs.org/newshour/world/malaysia-and-indonesia-become-the-first-countries-to-block-musks-chatbot-grok-over-sexualized-ai-images
+    title: "PBS News (Associated Press): Malaysia and Indonesia become the first countries to block
+      Musk's chatbot Grok over sexualized AI images"
+  - url: https://www.npr.org/2026/01/12/nx-s1-5672579/grok-women-children-bikini-elon-musk
+    title: "NPR: Governments ban the Grok chatbot due to nonconsensual bikini pics"
+  - url: https://techcrunch.com/2026/01/10/indonesia-blocks-grok-over-non-consensual-sexualized-deepfakes/
+    title: "TechCrunch: Indonesia and Malaysia block Grok over nonconsensual, sexualized deepfakes"
+related:
+  - 2017-deepfakes
+proposed_by:
+  kind: agent
+  agent: Claude

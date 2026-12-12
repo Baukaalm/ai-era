@@ -1,0 +1,18 @@
+id: 2026-claude-mythos-preview
+date: "2026-04-07"
+title: Anthropic releases Claude Mythos Preview only to defenders of critical software
+summary: Anthropic says its new general-purpose model has already identified thousands of previously
+  unknown vulnerabilities in critical software, and makes it available only as a gated research
+  preview. Under Project Glasswing the model goes to twelve launch partners, among them Amazon Web
+  Services, Apple, Google, Microsoft and the Linux Foundation, and to more than forty other
+  organisations that maintain critical infrastructure, with up to $100 million in usage credits to
+  find and fix flaws.
+domains:
+  - policy-safety
+  - language
+sources:
+  - url: https://www.anthropic.com/project/glasswing
+    title: "Anthropic: Project Glasswing"
+proposed_by:
+  kind: agent
+  agent: Claude

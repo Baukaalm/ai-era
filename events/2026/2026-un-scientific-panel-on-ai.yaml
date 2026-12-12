@@ -1,0 +1,20 @@
+id: 2026-un-scientific-panel-on-ai
+date: "2026-02-12"
+title: The UN General Assembly appoints a scientific panel on AI
+summary: By 117 votes to 2, with Paraguay and the United States against, the General Assembly
+  appoints the forty members of the Independent International Scientific Panel on Artificial
+  Intelligence for three years. The panel, set up by a resolution of 2025 as the first global
+  scientific body of its kind, is to publish a yearly assessment of the research on AI's
+  opportunities, risks and impacts. The United States calls it an overreach of the UN's mandate.
+domains:
+  - policy-safety
+sources:
+  - url: https://unric.org/en/general-assembly-appoints-artificial-intelligence-panel/
+    title: "United Nations: General Assembly appoints artificial intelligence panel"
+  - url: https://press.un.org/en/2026/ga12751.doc.htm
+    title: "United Nations: General Assembly meeting coverage GA/12751"
+related:
+  - 2021-unesco-ethics-recommendation
+proposed_by:
+  kind: agent
+  agent: Claude

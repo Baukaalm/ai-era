@@ -1,0 +1,23 @@
+id: 2025-openai-recapitalization
+date: "2025-10-28"
+title: OpenAI turns its for-profit arm into a public benefit corporation
+summary: After nearly a year of talks with the attorneys general of California and Delaware, OpenAI
+  completes its recapitalisation. The nonprofit, renamed the OpenAI Foundation, keeps control of the
+  new OpenAI Group PBC and holds equity valued at about $130 billion; Microsoft holds roughly 27
+  percent. The company founded in 2015 as a nonprofit laboratory can now raise capital like an
+  ordinary corporation.
+domains:
+  - economy-work
+  - policy-safety
+sources:
+  - url: https://openai.com/index/built-to-benefit-everyone/
+    title: "OpenAI: Built to benefit everyone, our updated structure"
+  - url: https://www.cnbc.com/2025/10/28/open-ai-for-profit-microsoft.html
+    title: "CNBC: OpenAI completes restructure, solidifying Microsoft as a major shareholder"
+  - url: https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/
+    title: "Microsoft: The next chapter of the Microsoft–OpenAI partnership"
+related:
+  - 2015-openai-founded
+proposed_by:
+  kind: agent
+  agent: Claude

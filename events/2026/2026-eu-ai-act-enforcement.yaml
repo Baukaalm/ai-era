@@ -1,0 +1,20 @@
+id: 2026-eu-ai-act-enforcement
+date: "2026-08-02"
+title: The European Union begins to enforce the AI Act
+summary: Two years after the AI Act entered into force, the European Commission's AI Office and
+  national authorities start enforcing it. From the same day chatbots must tell people that they are
+  talking to a machine, deepfakes must be labelled, and generated or altered content must carry
+  machine-readable marks so that it can be detected. More than 180 organisations have signed the
+  code of practice that spells out how to mark generated content.
+domains:
+  - policy-safety
+sources:
+  - url: https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august
+    title: "European Commission: Commission starts enforcing AI Act rules and new transparency
+      requirements on 2 August"
+related:
+  - 2024-eu-ai-act
+  - 2025-eu-gpai-obligations
+proposed_by:
+  kind: agent
+  agent: Claude

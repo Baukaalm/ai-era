@@ -1,0 +1,27 @@
+id: 2026-navier-stokes-proof-claim
+date: "2026-09-08"
+title: OpenAI announces a proof of a Millennium Prize problem, and a dispute over credit follows
+summary: OpenAI publishes what it presents as a full proof, found by an unreleased model, of the
+  Navier–Stokes existence and smoothness problem, one of the seven Millennium Prize problems. Hours
+  earlier the mathematicians Tristan Buckmaster and Levent Alpöge had announced partial results and
+  said OpenAI began its effort after learning of their approach. On 6 October OpenAI releases
+  machine-written results on more than 370 further problems, and some mathematicians call on
+  colleagues to stop working with it.
+domains:
+  - foundations
+  - science-medicine
+sources:
+  - url: https://techcrunch.com/2026/09/08/openai-fought-dirty-on-career-making-math-problem-says-nyu-mathematician/
+    title: "TechCrunch: OpenAI fought dirty on career-making math problem, says NYU mathematician"
+  - url: https://www.theverge.com/ai-artificial-intelligence/994255/openai-millennium-prize-problem-tristan-buckmaster-competition
+    title: "The Verge: OpenAI just wants to win"
+  - url: https://fortune.com/2026/10/07/openai-math-controversy-solutions-370-outstanding-challenges-published-criticisms-celebration/
+    title: "Fortune: OpenAI publishes solutions to more than 370 outstanding math challenges"
+  - url: https://www.bostonglobe.com/2026/10/06/nation/openai-math-problems/
+    title: "The Boston Globe: OpenAI releases findings on 377 math problems"
+related:
+  - 2025-imo-gold-medal
+  - 2025-alphaevolve
+proposed_by:
+  kind: agent
+  agent: Claude

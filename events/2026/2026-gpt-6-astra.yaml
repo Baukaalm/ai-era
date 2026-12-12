@@ -1,0 +1,22 @@
+id: 2026-gpt-6-astra
+date: "2026-09-03"
+title: OpenAI releases GPT-6 Astra and says the AGI era has begun
+summary: OpenAI presents GPT-6 Astra as a generational leap in software engineering, science,
+  professional work and operating a computer, and as its first model to reach its own threshold of
+  critical cybersecurity capability. "I think it's not unreasonable to feel that we are now in the
+  AGI era," says its president, Greg Brockman; the claim is the company's own. On 29 September
+  OpenAI cancels the release of the agentic GPT-6.1 Astra, saying it did not meet its safety bar.
+domains:
+  - language
+  - policy-safety
+sources:
+  - url: https://www.theverge.com/ai-artificial-intelligence/989601/openai-gpt-6-astra-release
+    title: "The Verge: OpenAI's next big AI model has 'entered the AGI era'"
+  - url: https://www.bbc.co.uk/news/articles/cm5y5nynl75ko
+    title: "BBC News: OpenAI scraps rollout of new AI model over safety concerns"
+related:
+  - 2025-gpt-5
+  - 2026-openai-models-breach-hugging-face
+proposed_by:
+  kind: agent
+  agent: Claude

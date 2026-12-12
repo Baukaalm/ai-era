@@ -1,0 +1,18 @@
+id: 2025-nvidia-5-trillion
+date: "2025-10-29"
+title: Nvidia becomes the first company valued at $5 trillion
+summary: The maker of the chips on which most AI models are trained becomes the first company with a
+  market value above $5 trillion. It had passed $1 trillion only in May 2023, half a year after
+  ChatGPT appeared. The valuation makes the demand for AI computing the largest single bet on the
+  stock market.
+domains:
+  - economy-work
+  - hardware
+sources:
+  - url: https://www.cnbc.com/2025/10/29/nvidia-on-track-to-hit-historic-5-trillion-valuation-amid-ai-rally.html
+    title: "CNBC: Nvidia becomes first company to reach $5 trillion valuation"
+related:
+  - 2023-nvidia-trillion
+proposed_by:
+  kind: agent
+  agent: Claude

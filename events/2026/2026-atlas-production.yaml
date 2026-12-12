@@ -1,0 +1,21 @@
+id: 2026-atlas-production
+date: "2026-01-05"
+title: Boston Dynamics starts production of the humanoid robot Atlas
+summary: At the Consumer Electronics Show in Las Vegas, Boston Dynamics unveils the product version
+  of its electric humanoid Atlas and says production begins immediately at its Boston headquarters.
+  Every unit planned for 2026 is already committed, with fleets going to its owner Hyundai and to
+  Google DeepMind, whose foundation models are to give the robot its reasoning. The first Atlas was
+  a research machine shown in 2013.
+domains:
+  - robotics
+  - economy-work
+sources:
+  - url: https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/
+    title: "Boston Dynamics: Boston Dynamics unveils new Atlas robot to revolutionize industry"
+  - url: https://decrypt.co/354048/boston-dynamics-unveils-first-commercial-atlas-humanoid-robot
+    title: "Decrypt: Boston Dynamics unveils first commercial Atlas humanoid robot"
+related:
+  - 2023-rt-2
+proposed_by:
+  kind: agent
+  agent: Claude

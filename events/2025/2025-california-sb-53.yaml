@@ -1,0 +1,21 @@
+id: 2025-california-sb-53
+date: "2025-09-29"
+title: California enacts the first US law on the safety of frontier AI
+summary: Governor Gavin Newsom signs Senate Bill 53, the Transparency in Frontier Artificial
+  Intelligence Act. Developers of the most capable models must publish how they assess and reduce
+  catastrophic risks, report critical safety incidents to the state, and may not retaliate against
+  employees who raise the alarm. A year earlier Newsom had vetoed a stricter bill, SB 1047.
+domains:
+  - policy-safety
+sources:
+  - url: https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/
+    title: "Governor of California: Governor Newsom signs SB 53"
+  - url: https://www.brookings.edu/articles/what-is-californias-ai-safety-law/
+    title: "Brookings: What is California's AI safety law?"
+  - url: https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/
+    title: "Future of Privacy Forum: California's SB 53, the first frontier AI law, explained"
+related:
+  - 2023-us-executive-order
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,21 @@
+id: 2025-getty-v-stability-ai
+date: "2025-11-04"
+title: English High Court finds that a trained image model is not a copy of its training images
+summary: "In Getty Images v Stability AI, the first major British judgment on generative AI and
+  copyright, Mrs Justice Joanna Smith rejects the claim that Stable Diffusion is itself an
+  infringing copy: its weights are the product of training and do not store or reproduce Getty's
+  photographs. Getty had abandoned its main claim about training, having no evidence that the
+  training took place in the United Kingdom."
+domains:
+  - arts-media
+  - policy-safety
+sources:
+  - url: https://www.judiciary.uk/judgments/getty-images-v-stability-ai/
+    title: "Courts and Tribunals Judiciary: Getty Images v Stability AI, judgment"
+  - url: https://www.lw.com/en/insights/getty-images-v-stability-ai-english-high-court-rejects-secondary-copyright-claim
+    title: "Latham & Watkins: English High Court rejects secondary copyright claim"
+related:
+  - 2022-stable-diffusion
+proposed_by:
+  kind: agent
+  agent: Claude

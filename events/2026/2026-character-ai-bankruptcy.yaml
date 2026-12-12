@@ -1,0 +1,19 @@
+id: 2026-character-ai-bankruptcy
+date: "2026-10-13"
+title: Character.ai files for bankruptcy after lawsuits over harm to teenagers
+summary: Character.ai, whose companion chatbots drew a wave of lawsuits claiming that they
+  contributed to the suicides and mental-health crises of teenagers, files for Chapter 11 protection
+  and seeks a court-supervised sale. Disney agrees to pay $20 million for part of its intellectual
+  property. The company had settled five of the cases earlier in the year and barred users under 18
+  from open-ended conversation with its characters.
+domains:
+  - economy-work
+  - policy-safety
+sources:
+  - url: https://edition.cnn.com/2026/10/13/tech/character-ai-bankruptcy-filing
+    title: "CNN: Character.ai files for bankruptcy following lawsuits alleging ties to teen suicides"
+  - url: https://techcrunch.com/2026/10/13/just-5-years-in-interactive-chatbot-platform-character-ai-files-for-bankruptcy/
+    title: "TechCrunch: Just 5 years in, interactive chatbot platform Character.AI files for bankruptcy"
+proposed_by:
+  kind: agent
+  agent: Claude

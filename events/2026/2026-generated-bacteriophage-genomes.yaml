@@ -1,0 +1,18 @@
+id: 2026-generated-bacteriophage-genomes
+date: "2026-08-06"
+title: Language models write the complete genomes of working viruses
+summary: Researchers at the Arc Institute report in Science the first generative design of complete
+  genomes. Genome language models, given the bacteriophage ΦX174 as a template, propose new genomes;
+  of 285 designs tested, sixteen are viable phages that infect E. coli. A cocktail of the generated
+  phages overcomes strains of the bacterium that resist the natural virus, a path toward phage
+  therapies against fast-evolving pathogens. The preprint had appeared in September 2025.
+domains:
+  - science-medicine
+sources:
+  - url: https://doi.org/10.1126/science.aec2657
+    title: Generative design of bacteriophages with genome language models (Science, 2026)
+  - url: https://arcinstitute.org/news/hie-king-first-synthetic-phage
+    title: "Arc Institute: How we built the first AI-generated genomes"
+proposed_by:
+  kind: agent
+  agent: Claude

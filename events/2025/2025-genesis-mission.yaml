@@ -1,0 +1,19 @@
+id: 2025-genesis-mission
+date: "2025-11-24"
+title: The United States launches the Genesis Mission to apply AI to federal science
+summary: An executive order tells the Department of Energy to build a platform that joins the
+  federal government's scientific datasets, gathered over decades, with the computing of its
+  national laboratories, in order to train scientific foundation models and to run AI agents that
+  test hypotheses and automate research. The order calls the effort comparable in urgency and
+  ambition to the Manhattan Project.
+domains:
+  - science-medicine
+  - policy-safety
+sources:
+  - url: https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/
+    title: "The White House: Launching the Genesis Mission"
+  - url: https://www.nbcnews.com/tech/tech-news/trump-signs-executive-order-launching-genesis-mission-ai-project-rcna245600
+    title: "NBC News: Trump signs executive order launching Genesis Mission AI project"
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -1,0 +1,24 @@
+id: 2025-sora-2
+date: "2025-09-30"
+title: OpenAI launches Sora 2 inside a social app of generated video
+summary: OpenAI's second video model produces clips with synchronised speech and sound and arrives
+  inside an invitation-only app whose feed is made entirely of generated video. A cameo feature lets
+  people insert a lifelike avatar of themselves, and of friends who allow it, into any scene. Within
+  a week the feed is awash in copyrighted characters. In March 2026 OpenAI announces that it is
+  shutting the app down.
+domains:
+  - vision
+  - arts-media
+sources:
+  - url: https://openai.com/index/sora-2/
+    title: "OpenAI: Sora 2 is here"
+  - url: https://www.technologyreview.com/2025/10/07/1124998/the-three-big-unanswered-questions-about-sora/
+    title: "MIT Technology Review: The three big unanswered questions about Sora"
+  - url: https://www.cbsnews.com/news/sora-ai-openai-discontinues
+    title: "CBS News: OpenAI pulls the plug on its Sora AI video app"
+related:
+  - 2024-sora
+  - 2017-deepfakes
+proposed_by:
+  kind: agent
+  agent: Claude
