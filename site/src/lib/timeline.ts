@@ -95,6 +95,9 @@ export function editUrl(file: string): string {
   return `${REPOSITORY_URL}/edit/main/${file}`;
 }
 
+/** Where a reader writes to the maintainer without a GitHub account. */
+export const FEEDBACK_EMAIL = "baur3dn@gmail.com";
+
 export const DISCUSSIONS_URL = `${REPOSITORY_URL}/discussions`;
 
 /** A new discussion about one event, in the category kept for that; its form takes the address. */

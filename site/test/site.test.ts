@@ -162,6 +162,31 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(lit).toEqual([`${BASE}events/2012-alexnet/`]);
   });
 
+  it("gives a reader an address to write to at the foot of every page", async () => {
+    for (const route of ["", "events/1950-turing-test", "domain/vision"]) {
+      const feedback = (await page(fixtureSite, route)).querySelector(".foot a[data-feedback]");
+      expect(feedback?.getAttribute("href")).toBe("mailto:baur3dn@gmail.com?subject=AI%20Era");
+      expect(text(feedback)).toBe("Feedback: baur3dn@gmail.com");
+    }
+  });
+
+  it("lights an event's related events beside it on its own page", async () => {
+    const lit = async (route: string): Promise<(string | undefined)[]> =>
+      (await page(fixtureSite, route))
+        .querySelectorAll("[data-strip] a:not(.strip__tick--dim)")
+        .map((stroke) => stroke.getAttribute("href"));
+    const thread = [`${BASE}events/1950-turing-test/`, `${BASE}events/1956-dartmouth-workshop/`];
+    expect(await lit("events/1950-turing-test")).toEqual(thread);
+    expect(await lit("events/1956-dartmouth-workshop")).toEqual(thread);
+    expect(await lit("events/2012-alexnet")).toEqual([`${BASE}events/2012-alexnet/`]);
+    const workshop = await page(fixtureSite, "events/1956-dartmouth-workshop");
+    expect(
+      workshop
+        .querySelectorAll("[data-strip] .strip__tick--here")
+        .map((a) => a.getAttribute("href")),
+    ).toEqual([`${BASE}events/1956-dartmouth-workshop/`]);
+  });
+
   it("escapes event text instead of rendering it as markup", async () => {
     const html = await readFile(path.join(fixtureSite, "index.html"), "utf8");
     expect(html).toContain("error of 15 &lt; 26 percent &amp; convinces");
@@ -237,6 +262,19 @@ describe("the event page (brief, criterion 4)", () => {
       "- October 1950: [Turing proposes the imitation game](https://eraofai.org/events/1950-turing-test/index.md) (Foundations)",
     );
     expect(workshop.querySelector('a[data-related="1956-dartmouth-workshop"]')).toBeNull();
+    // the page's own event stands in its place among the related ones, as a row without a link
+    const rows = (document: HTMLElement): string[] =>
+      document
+        .querySelectorAll(".related li")
+        .map((row) => (row.hasAttribute("data-here") ? "here" : text(row.querySelector("a"))));
+    expect(rows(workshop)).toEqual(["Turing proposes the imitation game", "here"]);
+    expect(rows(await page(fixtureSite, "events/1950-turing-test"))).toEqual([
+      "here",
+      "The Dartmouth workshop names the field",
+    ]);
+    expect(text(workshop.querySelector(".related [data-here] time"))).toBe("1956");
+    expect(text(workshop.querySelector(".related [data-here] span"))).toBe("This event");
+    expect(workshop.querySelector(".related [data-here] a")).toBeNull();
     expect(
       (await page(fixtureSite, "events/2012-alexnet")).querySelector("a[data-related]"),
     ).toBeNull();

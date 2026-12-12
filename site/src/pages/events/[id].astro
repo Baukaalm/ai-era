@@ -26,6 +26,10 @@ const { entry, previous, next } = Astro.props;
 const { event, file } = entry;
 const timeline = await getTimeline();
 const related = relatedTo(timeline, event);
+// the related events with this one in its place among them: a thread to read in order
+const thread = timeline
+  .map((other) => other.event)
+  .filter((other) => other.id === event.id || related.includes(other));
 const provenance = (await getProvenance())(entry);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -79,16 +83,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <section aria-labelledby="related">
           <h2 id="related">Related events</h2>
           <ul class="related">
-            {related.map((other) => (
-              <li>
-                <time class="small" datetime={other.date}>
-                  {formatDate(other.date)}
-                </time>
-                <a href={eventHref(other.id)} data-related={other.id}>
-                  {other.title}
-                </a>
-              </li>
-            ))}
+            {thread.map((other) =>
+              other.id === event.id ? (
+                <li class="related__here" aria-current="true" data-here>
+                  <time class="small" datetime={other.date}>
+                    {formatDate(other.date)}
+                  </time>
+                  <span>This event</span>
+                </li>
+              ) : (
+                <li>
+                  <time class="small" datetime={other.date}>
+                    {formatDate(other.date)}
+                  </time>
+                  <a href={eventHref(other.id)} data-related={other.id}>
+                    {other.title}
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
         </section>
       )

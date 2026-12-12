@@ -631,6 +631,11 @@ a:focus-visible {
   line-height: 1.85;
 }
 
+/* The page's own event, in its place among the related ones: no link, the list reads as a thread. */
+.related__here span {
+  color: var(--mid);
+}
+
 .provenance p {
   margin: 0.65rem 0 0;
   color: var(--text);

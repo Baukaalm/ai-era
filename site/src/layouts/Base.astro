@@ -5,11 +5,13 @@ import "../styles/global.css";
 import TimeStrip from "../components/TimeStrip.astro";
 import {
   DISCUSSIONS_URL,
+  FEEDBACK_EMAIL,
   PROPOSE_URL,
   REPOSITORY_URL,
   domainHref,
   getTimeline,
   href,
+  relatedTo,
 } from "../lib/timeline.ts";
 
 interface Props {
@@ -41,11 +43,14 @@ const counts = new Map<string, number>();
 for (const { event } of timeline) {
   for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
 }
+// on an event's page its related events stay lit beside it: the thread it belongs to, to scale
+const here = timeline.find(({ event }) => event.id === currentEvent)?.event;
+const thread = here === undefined ? [] : relatedTo(timeline, here);
 const lit =
   currentDomain === undefined
     ? currentEvent === undefined
       ? undefined
-      : new Set([currentEvent])
+      : new Set([currentEvent, ...thread.map((event) => event.id)])
     : new Set(
         timeline
           .filter(({ event }) => event.domains.includes(currentDomain))
@@ -262,6 +267,9 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           one before it is published. Code under MIT, data under CC BY 4.0.
         </p>
         <p class="foot__links">
+          <a href={`mailto:${FEEDBACK_EMAIL}?subject=AI%20Era`} data-feedback>
+            Feedback: {FEEDBACK_EMAIL}
+          </a>
           <a href={DISCUSSIONS_URL}>Discussions</a>
           <a href={href("events.json")}>events.json</a>
           <a href={href("llms.txt")}>llms.txt</a>
