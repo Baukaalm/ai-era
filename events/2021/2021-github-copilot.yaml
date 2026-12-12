@@ -16,6 +16,7 @@ sources:
     title: "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv:2302.06590)"
 related:
   - 2020-gpt-3
+  - 2025-claude-code
 proposed_by:
   kind: agent
   agent: Claude
