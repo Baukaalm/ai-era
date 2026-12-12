@@ -15,6 +15,7 @@ sources:
       Information Theory, 1956)"
 related:
   - 1956-dartmouth-workshop
+  - 1958-general-problem-solver
 proposed_by:
   kind: agent
   agent: Claude
