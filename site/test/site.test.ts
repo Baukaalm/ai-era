@@ -482,7 +482,7 @@ describe("the site as a whole", () => {
     expect(event.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
   });
 
-  it("ships one script, the theme switch, and loads none", async () => {
+  it("ships one inline script, for the theme switch and the decade on screen, and loads none", async () => {
     for (const file of await htmlFiles(realSite)) {
       const document = parse(await readFile(file, "utf8"));
       // a description of the data for search engines is not a program
@@ -490,6 +490,7 @@ describe("the site as a whole", () => {
       expect(scripts, file).toHaveLength(1);
       expect(scripts[0]?.getAttribute("src"), file).toBeUndefined();
       expect(scripts[0]?.text, file).toContain("data-theme-switch");
+      expect(scripts[0]?.text, file).toContain("aria-current");
       // the switch stays hidden until the script that runs it has loaded
       expect(
         document.querySelector("button[data-theme-switch]")?.hasAttribute("hidden"),

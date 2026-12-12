@@ -263,12 +263,89 @@ a:focus-visible {
 }
 
 /*
-  The rail of decades: a jump list in the left margin that travels with the list. It needs the
-  margin, so it shows only where the window is wider than the page.
+  The jump list of decades. Where the window is wider than the page it is a rail in the left
+  margin that travels with the list. Anywhere narrower, a phone above all, it is one line across
+  the top of the screen that moves sideways under a finger.
 */
 
-.years {
+.years ol {
+  margin: 0;
+  list-style: none;
+  scrollbar-width: none;
+  /* where the browser can tell which decade is on screen, it marks that link */
+  scroll-target-group: auto;
+}
+
+.years ol::-webkit-scrollbar {
   display: none;
+}
+
+.years a {
+  color: var(--mid);
+}
+
+/* the script marks the decade on screen with aria-current; :target-current does it without one */
+.years a:hover,
+.years a:target-current,
+.years a[aria-current] {
+  color: var(--fg);
+}
+
+.years a:target-current,
+.years a[aria-current] {
+  font-weight: 700;
+}
+
+@media (max-width: 75.999rem) {
+  :root {
+    /* the height of the line of decades: what sticks below it starts here */
+    --bar: 2.75rem;
+  }
+
+  .years {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .years ol {
+    position: relative;
+    display: flex;
+    /* room for the last decade to come out from under the fade */
+    padding: 0 2.5rem 0 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* the line fades at the right edge: there is more that way */
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .years li {
+    flex: none;
+    font-size: 0.8125rem;
+  }
+
+  /* a breath between centuries */
+  .years li + .years__turn {
+    margin-left: 0.9rem;
+  }
+
+  .years a {
+    display: block;
+    /* tall enough for a thumb */
+    padding: 0 0.5rem;
+    line-height: var(--bar);
+  }
+
+  .years li:first-child a {
+    padding-left: 0;
+  }
+
+  /* a jump lands below the line, not under it */
+  .decade {
+    scroll-margin-top: var(--bar);
+  }
 }
 
 @media (min-width: 76rem) {
@@ -277,7 +354,6 @@ a:focus-visible {
   }
 
   .years {
-    display: block;
     position: absolute;
     top: 0;
     bottom: 0;
@@ -290,13 +366,8 @@ a:focus-visible {
     position: sticky;
     top: 0;
     max-height: 100vh;
-    margin: 0;
     padding: 1.15rem 0;
     overflow-y: auto;
-    scrollbar-width: none;
-    list-style: none;
-    /* where the browser can tell which decade is on screen, it marks that link */
-    scroll-target-group: auto;
   }
 
   .years li {
@@ -308,19 +379,6 @@ a:focus-visible {
   /* a breath between centuries */
   .years li + .years__turn {
     margin-top: 0.55rem;
-  }
-
-  .years a {
-    color: var(--mid);
-  }
-
-  .years a:hover,
-  .years a:target-current {
-    color: var(--fg);
-  }
-
-  .years a:target-current {
-    font-weight: 700;
   }
 }
 
@@ -338,7 +396,7 @@ a:focus-visible {
 
 .decade__year {
   position: sticky;
-  top: 0;
+  top: var(--bar, 0px);
   align-self: start;
   margin: 0;
   padding: 1rem 0;
