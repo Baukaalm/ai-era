@@ -12,6 +12,8 @@ sources:
     title: Support-vector networks (Machine Learning, 1995)
   - url: https://en.wikipedia.org/wiki/Support_vector_machine
     title: "Wikipedia: Support vector machine"
+related:
+  - 1971-vapnik-chervonenkis-theory
 proposed_by:
   kind: agent
   agent: Claude
