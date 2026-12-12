@@ -1,0 +1,27 @@
+id: 1991-dart-gulf-war
+date: "1991"
+title: DART, an AI planning tool, schedules the logistics of the Gulf War
+summary: DART, the Dynamic Analysis and Replanning Tool, built for DARPA by BBN and other
+  contractors, goes into use at the US Transportation Command during the Gulf War, within three
+  months of being conceived. It lets planners test and revise schedules for moving troops and cargo
+  from Europe to Saudi Arabia, and a paper of that year credits it with cutting routine plan
+  analysis from three days to one. The money it saved reportedly offset everything DARPA had put
+  into AI research in the previous thirty years.
+domains:
+  - economy-work
+sources:
+  - url: https://aclanthology.org/H91-1040.pdf
+    title: "Bates, Ellard, Peterson, Shaked (BBN): Using Spoken Language to Facilitate Military
+      Transportation Planning (DARPA workshop, 1991)"
+  - url: https://web.archive.org/web/20070612064519/http://usacac.leavenworth.army.mil/cac/milreview/download/English/SepOct04/lopez.pdf
+    title: "Lopez, Comello, Cleckner: Machines, the Military, and Strategic Thought (Military Review,
+      September-October 2004)"
+  - url: https://doi.org/10.1109/MIS.2002.1005635
+    title: "Sara Reese Hedberg: DART: Revolutionizing Logistics Planning (IEEE Intelligent Systems, 2002)"
+  - url: https://en.wikipedia.org/wiki/Dynamic_Analysis_and_Replanning_Tool
+    title: "Wikipedia: Dynamic Analysis and Replanning Tool"
+related:
+  - 1980-xcon
+proposed_by:
+  kind: agent
+  agent: Claude
