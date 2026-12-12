@@ -1,27 +1,31 @@
 id: 2025-claude-code
 date: "2025-02-24"
 title: "Coding agents move into the developer's own repository: Claude Code and Codex"
-summary: "Anthropic releases Claude Code as a research preview alongside Claude 3.7 Sonnet: a
-  command-line tool to which developers hand substantial engineering tasks in their own code. It
-  becomes generally available in May, days after OpenAI launches Codex, a cloud agent that works on
-  many tasks in parallel, each in a sandbox loaded with the repository, and proposes pull requests
-  for review. Within a year an outside estimate attributes 4% of all public commits on GitHub to
-  Claude Code."
+summary: "Anthropic releases Claude Code as a research preview: a command-line tool to which
+  developers hand substantial engineering tasks in their own code. In May OpenAI launches Codex, a
+  cloud agent that works on many tasks in parallel and proposes pull requests for review. The same
+  year, building software by describing it to a model gets a popular name, 'vibe coding', Collins'
+  word of the year. Within a year of the preview an outside estimate attributes 4% of all public
+  commits on GitHub to Claude Code, and in April 2026 Google says three quarters of its new code is
+  AI-generated."
 domains:
   - language
   - economy-work
 sources:
   - url: https://www.anthropic.com/news/claude-3-7-sonnet
     title: "Anthropic: Claude 3.7 Sonnet and Claude Code"
-  - url: https://www.anthropic.com/news/claude-4
-    title: "Anthropic: Introducing Claude 4"
   - url: https://openai.com/index/introducing-codex/
     title: "OpenAI: Introducing Codex"
+  - url: https://www.irishexaminer.com/news/arid-41737758.html
+    title: "Irish Examiner: Word that describes using AI to write computer code becomes Collins' Word of
+      the Year"
   - url: https://newsletter.semianalysis.com/p/claude-code-is-the-inflection-point
     title: "SemiAnalysis: Claude Code is the Inflection Point"
+  - url: https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated
+    title: "Semafor: Google CEO says 75% of company's new code is AI-generated"
 related:
+  - 2021-github-copilot
   - 2024-model-context-protocol
-  - 2025-gpt-5
 proposed_by:
   kind: agent
   agent: Claude
