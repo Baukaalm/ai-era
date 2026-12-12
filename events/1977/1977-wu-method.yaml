@@ -1,0 +1,30 @@
+id: 1977-wu-method
+date: "1977"
+title: Wu Wenjun gives a mechanical method for proving geometry theorems
+summary: Wu Wenjun of the Chinese Academy of Sciences in Beijing works out a method that turns a
+  statement of plane geometry into polynomial equations and settles it by eliminating variables step
+  by step. Earlier programs had proved only trivial geometry theorems; programs built on Wu's method
+  prove more than a hundred, some of them new. Wu traces the idea to his study of ancient Chinese
+  mathematics, which works by algorithms, and to his time at a computer factory during the Cultural
+  Revolution. In 2024 DeepMind names Wu's method as the previous state of the art when it presents
+  AlphaGeometry.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1090/conm/029/12
+    title: "Wu Wen-tsün: On the Decision Problem and the Mechanization of Theorem-Proving in Elementary
+      Geometry (Scientia Sinica, 1978; reprinted in Contemporary Mathematics 29, 1984)"
+  - url: https://mathshistory.st-andrews.ac.uk/Biographies/Wu_Wen-Tsun/
+    title: "MacTutor History of Mathematics: Wu Wen-Tsun"
+  - url: https://www.ijcai.org/Proceedings/89-1/Papers/067.pdf
+    title: "Dongming Wang: On Wu's Method for Proving Constructive Geometric Theorems (IJCAI, 1989)"
+  - url: https://deepmind.google/discover/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/
+    title: "Google DeepMind: AlphaGeometry, an Olympiad-level AI system for geometry (2024)"
+  - url: https://en.wikipedia.org/wiki/Wu%27s_method_of_characteristic_set
+    title: "Wikipedia: Wu's method of characteristic set"
+related:
+  - 1956-logic-theorist
+  - 2024-alphaproof-imo
+proposed_by:
+  kind: agent
+  agent: Claude
