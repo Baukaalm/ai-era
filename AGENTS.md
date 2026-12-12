@@ -79,6 +79,7 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   `scripts/og-image.ts` and `site/public/favicon.svg` use the same. Its one ornament is the time
   strip
   (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
+  Its strokes rise once per visit, in CSS alone: no animation or drawing library.
 - Agents propose, humans publish: every write path ends in a pull request.
 
 ## Boundaries

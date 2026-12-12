@@ -154,6 +154,24 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(home.querySelectorAll('[data-strip] a:not([tabindex="-1"])')).toHaveLength(0);
   });
 
+  it("lets the strokes of the strip rise once per visit, left to right", async () => {
+    for (const route of ["", "events/2012-alexnet", "domain/vision"]) {
+      // each stroke knows its place on the scale: the stylesheet turns it into a delay
+      for (const stroke of (await page(fixtureSite, route)).querySelectorAll("[data-strip] a")) {
+        expect(stroke.getAttribute("style"), route).toMatch(/^left:([\d.]+)%;--at:\1$/);
+      }
+    }
+    const css = await styles(fixtureSite);
+    // never for a reader who asked for less motion, and only on the first page of a visit
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion:no-preference\)\{[^@]*:root:not\(\[data-drawn\]\) \.strip__tick\{/,
+    );
+    const script = text(
+      (await page(fixtureSite, "")).querySelector("head script:not([src]):not([type])"),
+    );
+    expect(script).toContain('sessionStorage.getItem("drawn")');
+  });
+
   it("lights only the strokes of the chosen domain", async () => {
     const vision = await page(fixtureSite, "domain/vision/");
     const lit = vision

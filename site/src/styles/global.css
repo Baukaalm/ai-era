@@ -178,7 +178,7 @@ a:focus-visible {
 
 .strip {
   position: relative;
-  height: 3.25rem;
+  height: 6rem;
   margin: 3.5rem 0 0;
   border-bottom: 1px solid var(--fg);
 }
@@ -187,14 +187,14 @@ a:focus-visible {
   position: absolute;
   bottom: 0;
   width: 1px;
-  height: 1.6rem;
+  height: 3.75rem;
   background: var(--fg);
   opacity: 0.6;
 }
 
 .strip__tick:hover {
   opacity: 1;
-  height: 2.4rem;
+  height: 4.75rem;
   width: 2px;
 }
 
@@ -209,7 +209,25 @@ a:focus-visible {
 .strip__tick--here {
   opacity: 1;
   width: 2px;
-  height: 3.25rem;
+  height: 6rem;
+}
+
+/* The strokes rise from the line one after another, left to right: three centuries in a second
+   and a half. Once per visit: the script marks the root on every page after the first. Never for
+   a reader who asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-drawn]) .strip__tick {
+    transform-origin: bottom;
+    animation: strip-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--at) * 12ms);
+  }
+
+  @keyframes strip-rise {
+    from {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+  }
 }
 
 .strip__scale {

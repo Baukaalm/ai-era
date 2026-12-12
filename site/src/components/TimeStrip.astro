@@ -26,7 +26,7 @@ const marks = [1700, 1750, 1800, 1850, 1900, 1950, 2000].filter((year) => year >
       tabindex="-1"
       data-tick={event.id}
       title={`${formatDate(event.date)}: ${event.title}`}
-      style={`left:${positionOnScale(event.date, FIRST_YEAR, to)}%`}
+      style={`left:${positionOnScale(event.date, FIRST_YEAR, to)}%;--at:${positionOnScale(event.date, FIRST_YEAR, to)}`}
       class:list={[
         "strip__tick",
         { "strip__tick--here": here === event.id, "strip__tick--dim": lit && !lit.has(event.id) },

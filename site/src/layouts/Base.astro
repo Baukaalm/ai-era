@@ -150,6 +150,11 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           const saved = localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") root.dataset.theme = saved;
         } catch {}
+        // the strokes of the time strip rise once per visit: the pages after the first are marked
+        try {
+          if (sessionStorage.getItem("drawn")) root.dataset.drawn = "";
+          else sessionStorage.setItem("drawn", "1");
+        } catch {}
         const shown = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
         addEventListener("DOMContentLoaded", () => {
           const button = document.querySelector("[data-theme-switch]");
