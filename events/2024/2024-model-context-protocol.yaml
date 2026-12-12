@@ -13,8 +13,6 @@ sources:
     title: Model Context Protocol
   - url: https://en.wikipedia.org/wiki/Model_Context_Protocol
     title: "Wikipedia: Model Context Protocol"
-related:
-  - 2023-gpt-4
 proposed_by:
   kind: agent
   agent: Claude

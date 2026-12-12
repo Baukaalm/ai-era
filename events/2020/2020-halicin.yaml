@@ -13,8 +13,6 @@ sources:
     title: A Deep Learning Approach to Antibiotic Discovery (Cell, 2020)
   - url: https://en.wikipedia.org/wiki/Halicin
     title: "Wikipedia: Halicin"
-related:
-  - 1968-hal-9000
 proposed_by:
   kind: agent
   agent: Claude
