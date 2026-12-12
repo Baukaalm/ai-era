@@ -2,10 +2,11 @@ id: 2023-swe-bench
 date: "2023-10-10"
 title: SWE-bench tests whether language models can fix real software bugs
 summary: "Researchers publish SWE-bench: 2,294 real issues from twelve popular Python projects on
-  GitHub, each solved only if the model edits the project's code so that its tests pass. The task
-  needs changes across several files and long stretches of code, far beyond writing a single
-  function. The best model of the day, Claude 2, resolves 1.96% of the issues. The benchmark becomes
-  the common yardstick for coding agents."
+  GitHub, each solved only if the model edits the code so that the project's tests pass. The best
+  model of the day, Claude 2, resolves 1.96% of them. The benchmark becomes the standard measure of
+  coding agents: in March 2024 the start-up Cognition claims 13.86% for its agent Devin, and by
+  early 2026 the best models reach 80.9% on a human-checked subset. OpenAI then stops reporting it,
+  having found that models saw the answers in training."
 domains:
   - language
   - economy-work
@@ -14,6 +15,10 @@ sources:
     title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (arXiv, 2023)"
   - url: https://www.swebench.com/
     title: SWE-bench leaderboards
+  - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    title: "OpenAI: Why SWE-bench Verified no longer measures frontier coding capabilities"
+  - url: https://cognition.ai/blog/introducing-devin
+    title: "Cognition: Introducing Devin, the first AI software engineer"
 related:
   - 2021-github-copilot
   - 2023-gpt-4
