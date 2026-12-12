@@ -1,0 +1,25 @@
+id: 1973-aaron
+date: "1973"
+title: Harold Cohen's AARON begins to draw pictures on its own
+summary: Harold Cohen, a British painter who had shown at the Venice Biennale, starts work on AARON,
+  a program that composes drawings by itself from rules he writes, first at the University of
+  California, San Diego and then during two years at Stanford's artificial intelligence laboratory.
+  It draws with plotters and a small 'turtle' robot, shown at work at the San Francisco Museum of
+  Modern Art in 1979, and later paints in colour. Cohen develops it until his death in 2016 and is
+  careful not to call it creative. The Whitney Museum calls it the earliest AI program for
+  artmaking.
+domains:
+  - arts-media
+sources:
+  - url: https://whitney.org/exhibitions/harold-cohen-aaron
+    title: "Whitney Museum of American Art: Harold Cohen: AARON (2024)"
+  - url: https://computerhistory.org/blog/harold-cohen-and-aaron-a-40-year-collaboration/
+    title: "Computer History Museum: Harold Cohen and AARON, a 40-Year Collaboration"
+  - url: https://en.wikipedia.org/wiki/AARON
+    title: "Wikipedia: AARON"
+related:
+  - 2018-edmond-de-belamy
+  - 2022-theatre-dopera-spatial
+proposed_by:
+  kind: agent
+  agent: Claude
