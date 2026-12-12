@@ -14,6 +14,7 @@ sources:
     title: "Wikipedia: Expert system"
 related:
   - 1976-mycin
+  - 1991-dart-gulf-war
 proposed_by:
   kind: agent
   agent: Claude
