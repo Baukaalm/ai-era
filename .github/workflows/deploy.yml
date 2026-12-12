@@ -31,6 +31,8 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # nothing is published that the checks would reject
+      - run: pnpm verify
       - run: pnpm build
         env:
           # read-only: who opened and who merged each pull request

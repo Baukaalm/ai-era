@@ -1,10 +1,10 @@
 id: 2011-watson-jeopardy
 date: "2011-02-16"
 title: IBM Watson wins the quiz show Jeopardy!
-summary: Over three televised games, IBM's question-answering system Watson beats Ken Jennings and
-  Brad Rutter, the most successful human players of Jeopardy!. Watson had to parse clues full of
-  puns and allusions, search millions of documents and judge its own confidence within seconds, a
-  public demonstration of how far language technology had come.
+summary: In a two-game match broadcast over three evenings, IBM's question-answering system Watson
+  beats Ken Jennings and Brad Rutter, the most successful human players of Jeopardy!. Watson had to
+  parse clues full of puns and allusions, search millions of documents and judge its own confidence
+  within seconds, a public demonstration of how far language technology had come.
 domains:
   - language
   - arts-media

@@ -8,6 +8,8 @@ summary: Jason Allen's 'Théâtre D'opéra Spatial', made with the image generat
 domains:
   - arts-media
 sources:
+  - url: https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf
+    title: "US Copyright Office Review Board: decision on Théâtre D'opéra Spatial"
   - url: https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_D'op%C3%A9ra_Spatial
     title: "Wikipedia: Théâtre D'opéra Spatial"
 related:

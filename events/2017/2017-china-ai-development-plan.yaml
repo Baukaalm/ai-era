@@ -9,6 +9,9 @@ domains:
   - policy-safety
   - economy-work
 sources:
+  - url: https://digichina.stanford.edu/work/full-translation-chinas-new-generation-artificial-intelligence-development-plan-2017/
+    title: "Stanford DigiChina: Full translation of China's New Generation Artificial Intelligence
+      Development Plan (2017)"
   - url: https://en.wikipedia.org/wiki/Artificial_intelligence_industry_in_China
     title: "Wikipedia: Artificial intelligence industry in China"
 proposed_by:

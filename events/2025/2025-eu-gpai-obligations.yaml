@@ -1,0 +1,20 @@
+id: 2025-eu-gpai-obligations
+date: "2025-08-02"
+title: The EU AI Act's rules for general-purpose models take effect
+summary: From this date, providers of general-purpose AI models placed on the EU market must
+  document their models, publish a summary of the training data and respect copyright law; models
+  with systemic risk carry further duties of evaluation and incident reporting. A voluntary code of
+  practice, signed by most large developers, shows one way to comply. The Commission's powers to
+  enforce the rules begin a year later.
+domains:
+  - policy-safety
+sources:
+  - url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    title: "EUR-Lex: Regulation (EU) 2024/1689 (Artificial Intelligence Act)"
+  - url: https://en.wikipedia.org/wiki/Artificial_Intelligence_Act
+    title: "Wikipedia: Artificial Intelligence Act"
+related:
+  - 2024-eu-ai-act
+proposed_by:
+  kind: agent
+  agent: Claude

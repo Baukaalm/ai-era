@@ -4,7 +4,7 @@ title: A Google network discovers cats by watching YouTube
 summary: Quoc Le, Andrew Ng, Jeff Dean and colleagues train a network with a billion connections on
   ten million unlabelled video frames using 16,000 processor cores. Without being told what anything
   is, one of its units learns to respond to cat faces. The experiment shows what scale alone can do
-  and launches the Google Brain team.
+  and makes the Google Brain project known.
 domains:
   - vision
   - learning

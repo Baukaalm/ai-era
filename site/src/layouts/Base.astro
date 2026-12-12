@@ -14,9 +14,18 @@ interface Props {
   isHome?: boolean;
   /** The event page being shown: its stroke stands out on the strip. */
   currentEvent?: string;
+  /** The 404 page: it has no address of its own and stays out of search engines. */
+  notFound?: boolean;
 }
 
-const { title, description, currentDomain, isHome = false, currentEvent } = Astro.props;
+const {
+  title,
+  description,
+  currentDomain,
+  isHome = false,
+  currentEvent,
+  notFound = false,
+} = Astro.props;
 const timeline = await getTimeline();
 const counts = new Map<string, number>();
 for (const { event } of timeline) {
@@ -43,13 +52,17 @@ const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {notFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/json" href={href("events.json")} title="All events" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {!notFound && <meta property="og:url" content={canonical} />}
     <meta name="color-scheme" content="light dark" />
   </head>
   <body>
@@ -70,30 +83,39 @@ const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
           </li>
         </ul>
       </header>
-      <slot name="statement" />
-      <TimeStrip entries={timeline} lit={lit} here={currentEvent} />
-      <nav aria-label="Domains">
-        <ul class="domains">
-          <li>
-            <a href={href()} aria-current={isHome ? "page" : undefined}>
-              All<sup>{timeline.length}</sup>
-            </a>
-          </li>
-          {DOMAINS.map((domain) => (
+      <main>
+        <slot name="statement" />
+        <TimeStrip entries={timeline} lit={lit} here={currentEvent} />
+        <nav aria-label="Domains">
+          <ul class="domains">
             <li>
-              <a
-                href={domainHref(domain.id)}
-                aria-current={currentDomain === domain.id ? "page" : undefined}
-              >
-                {domain.label}
-                <sup>{counts.get(domain.id) ?? 0}</sup>
+              <a href={href()} aria-current={isHome ? "page" : undefined}>
+                All{" "}
+                <sup>
+                  {timeline.length}
+                  <span class="vh"> events</span>
+                </sup>
               </a>
             </li>
-          ))}
-        </ul>
-      </nav>
-      <main id="content">
-        <slot />
+            {DOMAINS.map((domain) => (
+              <li>
+                <a
+                  href={domainHref(domain.id)}
+                  aria-current={currentDomain === domain.id ? "page" : undefined}
+                >
+                  {domain.label}
+                  <sup>
+                    {counts.get(domain.id) ?? 0}
+                    <span class="vh"> events</span>
+                  </sup>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div id="content">
+          <slot />
+        </div>
       </main>
       <footer class="foot small">
         <p>

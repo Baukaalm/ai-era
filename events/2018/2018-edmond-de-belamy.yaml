@@ -9,6 +9,8 @@ domains:
   - arts-media
   - economy-work
 sources:
+  - url: https://www.christies.com/en/lot/lot-6166184
+    title: "Christie's: Edmond de Belamy, from La Famille de Belamy"
   - url: https://en.wikipedia.org/wiki/Edmond_de_Belamy
     title: "Wikipedia: Edmond de Belamy"
 related:

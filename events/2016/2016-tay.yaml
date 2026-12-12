@@ -9,6 +9,8 @@ domains:
   - policy-safety
   - language
 sources:
+  - url: https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/
+    title: "Microsoft: Learning from Tay's introduction"
   - url: https://en.wikipedia.org/wiki/Tay_(chatbot)
     title: "Wikipedia: Tay (chatbot)"
 related:

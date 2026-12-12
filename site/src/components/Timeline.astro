@@ -12,10 +12,10 @@ const centuries = groupByDecade(entries, (entry) => entry.event.date);
 
 <div class="timeline">
   {centuries.map((group) => (
-    <section aria-label={group.century}>
+    <section>
       <h2 class="century">{group.century}</h2>
       {group.decades.map(({ decade, items }) => (
-        <section class="decade" aria-label={`${decade}s`}>
+        <section class="decade">
           <h3 class="decade__year">{decade}s</h3>
           <ol class="decade__events">
             {items.map(({ event }) => (

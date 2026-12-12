@@ -9,6 +9,8 @@ domains:
   - economy-work
   - hardware
 sources:
+  - url: https://www.cnbc.com/2023/05/30/nvidia-on-track-to-hit-1-trillion-market-cap-when-market-opens.html
+    title: "CNBC: Nvidia crosses into $1 trillion market cap"
   - url: https://en.wikipedia.org/wiki/Nvidia
     title: "Wikipedia: Nvidia"
 related:

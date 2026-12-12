@@ -9,6 +9,8 @@ domains:
   - policy-safety
   - hardware
 sources:
+  - url: https://doi.org/10.1145/358172.358179
+    title: "The fifth generation project: a trip report (Communications of the ACM, 1983)"
   - url: https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems
     title: "Wikipedia: Fifth Generation Computer Systems"
 related:

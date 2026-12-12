@@ -157,10 +157,12 @@ describe("the domain filter (brief, criterion 3)", () => {
     const links = home.querySelectorAll(".domains a").map((a) => a.getAttribute("href"));
     expect(links).toContain(`${BASE}domain/foundations/`);
     expect(links).toHaveLength(11);
-    expect(text(home.querySelector('.domains a[aria-current="page"]'))).toMatch(/^All\s*3$/);
+    expect(text(home.querySelector('.domains a[aria-current="page"]'))).toMatch(/^All\s*3 events$/);
 
     const vision = await page(fixtureSite, "domain/vision");
-    expect(text(vision.querySelector('.domains a[aria-current="page"]'))).toMatch(/^Vision\s*1$/);
+    expect(text(vision.querySelector('.domains a[aria-current="page"]'))).toMatch(
+      /^Vision\s*1 events$/,
+    );
     expect(vision.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
       "https://baukaalm.github.io/ai-era/domain/vision/",
     );
@@ -239,6 +241,9 @@ describe("the event page (brief, criterion 4)", () => {
     const notFound = parse(await readFile(path.join(fixtureSite, "404.html"), "utf8"));
     expect(text(notFound.querySelector("h1"))).toContain("Nothing is recorded here.");
     expect(notFound.querySelector("[data-not-found] a")?.getAttribute("href")).toBe(BASE);
+    // the page answers for every unknown address, so it claims none and stays out of search
+    expect(notFound.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(notFound.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
   });
 });
 
@@ -317,6 +322,17 @@ describe("the site as a whole", () => {
     expect(data.count).toBe(expected);
     const dates = home.querySelectorAll(".entry time").map((time) => time.getAttribute("datetime"));
     expect(dates).toEqual([...dates].sort());
+  });
+
+  it("keeps the heading of every page inside its main landmark", async () => {
+    for (const address of ["", "domain/vision", "events/1950-turing-test"]) {
+      const document = await page(fixtureSite, address);
+      expect(document.querySelectorAll("main")).toHaveLength(1);
+      expect(document.querySelectorAll("main h1")).toHaveLength(1);
+      expect(document.querySelectorAll("h1")).toHaveLength(1);
+      // the skip link lands on the content, past the strip and the list of domains
+      expect(document.querySelector("main #content")).not.toBeNull();
+    }
   });
 
   it("ships no script", async () => {

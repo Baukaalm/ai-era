@@ -8,6 +8,8 @@ summary: Google announces that its data centres have been running a custom proce
 domains:
   - hardware
 sources:
+  - url: https://cloud.google.com/blog/products/ai-machine-learning/google-supercharges-machine-learning-tasks-with-custom-chip
+    title: "Google Cloud: Google supercharges machine learning tasks with TPU custom chip"
   - url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
     title: "Wikipedia: Tensor Processing Unit"
 related:

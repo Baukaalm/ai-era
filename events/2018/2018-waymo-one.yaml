@@ -9,6 +9,8 @@ domains:
   - robotics
   - economy-work
 sources:
+  - url: https://waymo.com/blog/2018/12/waymo-one-next-step-on-our-self-driving
+    title: "Waymo: Waymo One: The next step on our self-driving journey"
   - url: https://en.wikipedia.org/wiki/Waymo
     title: "Wikipedia: Waymo"
 related:

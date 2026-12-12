@@ -26,10 +26,12 @@ describe("coverage of the timeline (brief, criterion 1)", () => {
     expect(years.filter((year) => year < 1900).length).toBeGreaterThanOrEqual(15);
   });
 
-  it("has an event in every decade from the 1940s to the current one", () => {
-    const thisDecade = Math.floor(new Date().getUTCFullYear() / 10) * 10;
+  it("has an event in every decade from the 1940s to the newest event", () => {
+    // not "to the current decade": the first days of a new decade must not fail every build
+    const lastDecade = Math.floor(Math.max(...years) / 10) * 10;
+    expect(lastDecade).toBeGreaterThanOrEqual(2020);
     const empty: number[] = [];
-    for (let decade = 1940; decade <= thisDecade; decade += 10) {
+    for (let decade = 1940; decade <= lastDecade; decade += 10) {
       if (!years.some((year) => year >= decade && year < decade + 10)) empty.push(decade);
     }
     expect(empty).toEqual([]);

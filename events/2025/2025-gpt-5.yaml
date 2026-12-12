@@ -1,0 +1,19 @@
+id: 2025-gpt-5
+date: "2025-08-07"
+title: OpenAI releases GPT-5
+summary: "OpenAI replaces the separate models in ChatGPT with one system that decides for itself
+  when to answer at once and when to reason at length, and offers it to free users as well. ChatGPT
+  by then has some 700 million weekly users. Many of them protest when the previous model
+  disappears, and the company restores it within days: a sign of how attached people have become to
+  a particular model's manner."
+domains:
+  - language
+sources:
+  - url: https://en.wikipedia.org/wiki/GPT-5
+    title: "Wikipedia: GPT-5"
+related:
+  - 2023-gpt-4
+  - 2022-chatgpt
+proposed_by:
+  kind: agent
+  agent: Claude

@@ -224,7 +224,8 @@ a:focus-visible {
 
 /* The list: a decade on the left, its events on the right */
 
-.century {
+.century,
+.vh {
   position: absolute;
   width: 1px;
   height: 1px;

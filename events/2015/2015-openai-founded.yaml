@@ -10,6 +10,8 @@ domains:
   - economy-work
   - policy-safety
 sources:
+  - url: https://openai.com/index/introducing-openai/
+    title: "OpenAI: Introducing OpenAI"
   - url: https://en.wikipedia.org/wiki/OpenAI
     title: "Wikipedia: OpenAI"
 related:

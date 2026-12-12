@@ -9,6 +9,8 @@ domains:
   - arts-media
   - vision
 sources:
+  - url: https://openai.com/index/sora/
+    title: "OpenAI: Sora: Creating video from text"
   - url: https://en.wikipedia.org/wiki/Sora_(text-to-video_model)
     title: "Wikipedia: Sora (text-to-video model)"
 related:

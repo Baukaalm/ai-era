@@ -10,6 +10,8 @@ domains:
   - economy-work
   - hardware
 sources:
+  - url: https://group.softbank/en/news/press/20250122
+    title: "SoftBank Group: Announcing The Stargate Project"
   - url: https://en.wikipedia.org/wiki/Stargate_LLC
     title: "Wikipedia: Stargate LLC"
 related:

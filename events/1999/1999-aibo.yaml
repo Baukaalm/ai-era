@@ -9,6 +9,8 @@ domains:
   - robotics
   - arts-media
 sources:
+  - url: https://robotsguide.com/robots/aibo
+    title: "IEEE Robots Guide: Aibo (1999)"
   - url: https://en.wikipedia.org/wiki/AIBO
     title: "Wikipedia: AIBO"
 proposed_by:
