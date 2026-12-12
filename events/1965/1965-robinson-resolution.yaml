@@ -20,6 +20,7 @@ sources:
 related:
   - 1956-logic-theorist
   - 1972-prolog
+  - 1996-eqp-robbins-conjecture
 proposed_by:
   kind: agent
   agent: Claude
