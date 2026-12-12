@@ -1,0 +1,22 @@
+id: 1972-dreyfus-what-computers-cant-do
+date: "1972"
+title: Dreyfus's What Computers Can't Do argues that intelligence is not rule-following
+summary: The philosopher Hubert Dreyfus publishes What Computers Can't Do, grown out of 'Alchemy and
+  Artificial Intelligence', a paper he wrote at RAND in 1965 that likened the field to alchemy.
+  Drawing on Heidegger and Merleau-Ponty, he argues that human intelligence rests on informal,
+  unconscious skills and a background sense of the situation that cannot be captured in formal
+  rules, and that the field's confident forecasts will fail. Researchers mostly ignore or mock him.
+  The forecasts do fail, and later research moves away from pure symbol manipulation.
+domains:
+  - foundations
+sources:
+  - url: https://www.rand.org/pubs/papers/P3244.html
+    title: "Hubert L. Dreyfus: Alchemy and Artificial Intelligence (RAND P-3244, 1965)"
+  - url: https://en.wikipedia.org/wiki/Hubert_Dreyfus%27s_views_on_artificial_intelligence
+    title: "Wikipedia: Hubert Dreyfus's views on artificial intelligence"
+related:
+  - 1973-lighthill-report
+  - 1980-chinese-room
+proposed_by:
+  kind: agent
+  agent: Claude
