@@ -39,10 +39,7 @@ const examples = ["chess", "Turing", "1956", "neural network", "translation", "l
     ),
   )
   .slice(0, 3);
-const hint =
-  examples.length === 0
-    ? "Type a word, a name or a year"
-    : `Type a word, e.g. ${examples.join(", ")}`;
+const hint = examples.length === 0 ? "Search" : `Search: ${examples.join(", ")}`;
 ---
 
 {/* Shown by the script that runs it (Base.astro): without script the list is whole, with no field */}

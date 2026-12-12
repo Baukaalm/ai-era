@@ -235,8 +235,8 @@ describe("the domain filter (brief, criterion 3)", () => {
 describe("the search field above a list of events", () => {
   it("waits, hidden, for the script that runs it, on the timeline and on a domain", async () => {
     for (const [route, label, hint] of [
-      ["", "Search 3 events", "Type a word, e.g. Turing, 1956"],
-      ["domain/vision", "Search 1 event", "Type a word, a name or a year"],
+      ["", "Search 3 events", "Search: Turing, 1956"],
+      ["domain/vision", "Search 1 event", "Search"],
     ] as const) {
       const document = await page(fixtureSite, route);
       const form = document.querySelector("form[data-find]");
