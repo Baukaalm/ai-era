@@ -105,7 +105,7 @@ export interface EventPage {
   event: TimelineEvent;
   /** Path of the event file in the repository. */
   file: string;
-  /** The events this one names as related, in the order it names them. */
+  /** The events this one names as related and those that name it, oldest first. */
   related: readonly TimelineEvent[];
   previous?: TimelineEvent | undefined;
   next?: TimelineEvent | undefined;

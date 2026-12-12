@@ -225,6 +225,45 @@ describe("the event page (brief, criterion 4)", () => {
     expect(related?.getAttribute("href")).toBe(`${BASE}events/1956-dartmouth-workshop/`);
   });
 
+  it("shows a related event on both pages, whichever of the two names the other", async () => {
+    // the fixture's Turing test names the Dartmouth workshop; the workshop names nothing
+    const workshop = await page(fixtureSite, "events/1956-dartmouth-workshop");
+    const back = workshop.querySelector('a[data-related="1950-turing-test"]');
+    expect(text(back)).toBe("Turing proposes the imitation game");
+    expect(back?.getAttribute("href")).toBe(`${BASE}events/1950-turing-test/`);
+    expect(
+      await readFile(path.join(fixtureSite, "events/1956-dartmouth-workshop/index.md"), "utf8"),
+    ).toContain(
+      "- October 1950: [Turing proposes the imitation game](https://eraofai.org/events/1950-turing-test/index.md) (Foundations)",
+    );
+    expect(workshop.querySelector('a[data-related="1956-dartmouth-workshop"]')).toBeNull();
+    expect(
+      (await page(fixtureSite, "events/2012-alexnet")).querySelector("a[data-related]"),
+    ).toBeNull();
+
+    // in the real timeline every link reads both ways, and the list runs oldest first
+    const feed = JSON.parse(await readFile(path.join(realSite, "events.json"), "utf8")) as {
+      events: { id: string; date: string; related: string[] }[];
+    };
+    const dates = new Map(feed.events.map((event) => [event.id, event.date]));
+    const oneWay = feed.events
+      .flatMap((event) => event.related.map((named) => ({ from: event.id, named })))
+      .filter(({ from, named }) => {
+        const target = feed.events.find((event) => event.id === named);
+        return target !== undefined && !target.related.includes(from);
+      });
+    expect(oneWay.length).toBeGreaterThan(0);
+    for (const { from, named } of oneWay.slice(0, 25)) {
+      const shown = (await page(realSite, `events/${named}`))
+        .querySelectorAll("a[data-related]")
+        .map((a) => a.getAttribute("data-related") ?? "");
+      expect(shown, `${named} shows ${from}`).toContain(from);
+      expect(new Set(shown).size).toBe(shown.length);
+      const order = shown.map((id) => dates.get(id) ?? "");
+      expect(order).toEqual([...order].sort());
+    }
+  });
+
   it("links an archived copy of a source when the event has one", async () => {
     const event = await page(fixtureSite, "events/1956-dartmouth-workshop");
     expect(event.querySelectorAll("a[data-source]")).toHaveLength(2);

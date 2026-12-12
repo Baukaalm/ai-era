@@ -66,6 +66,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   Russian, the owner's working language.
 - An event `id` equals its file name and its URL, and stays fixed for life: correct an event by
   editing the file in place.
+- `related` reads both ways on the site (`relatedTo` in `site/src/lib/timeline.ts`): a page lists
+  the events it names and the events that name it. Write a link once, in the newer event.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
 - The site's look is its own: black on white, one system sans-serif, no accent colour, no UI kit,
   no CSS framework, no web fonts. Its one ornament is the time strip

@@ -59,6 +59,23 @@ export function getTimeline(): Promise<TimelineEntry[]> {
   return timeline;
 }
 
+/**
+ * The events to show beside one event: those it names in `related` and those that name it, oldest
+ * first. A link written in one file reads both ways, so nobody has to repeat it in the other.
+ */
+export function relatedTo(
+  timeline: readonly TimelineEntry[],
+  event: TimelineEvent,
+): TimelineEvent[] {
+  return timeline
+    .map((entry) => entry.event)
+    .filter(
+      (other) =>
+        other.id !== event.id &&
+        (event.related.includes(other.id) || other.related.includes(event.id)),
+    );
+}
+
 let provenance: Promise<(entry: TimelineEntry) => Provenance> | undefined;
 
 /** Who proposed an event and which human let it into the timeline. */

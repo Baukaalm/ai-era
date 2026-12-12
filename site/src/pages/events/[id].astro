@@ -11,6 +11,7 @@ import {
   eventHref,
   getProvenance,
   getTimeline,
+  relatedTo,
 } from "../../lib/timeline.ts";
 
 export async function getStaticPaths() {
@@ -24,9 +25,7 @@ export async function getStaticPaths() {
 const { entry, previous, next } = Astro.props;
 const { event, file } = entry;
 const timeline = await getTimeline();
-const related = event.related.flatMap(
-  (id) => timeline.find((other) => other.event.id === id)?.event ?? [],
-);
+const related = relatedTo(timeline, event);
 const provenance = (await getProvenance())(entry);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
