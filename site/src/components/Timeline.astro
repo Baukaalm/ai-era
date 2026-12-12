@@ -16,10 +16,24 @@ const { entries } = Astro.props;
 const centuries = groupByDecade(entries, (entry) => entry.event.date);
 /** The anchor of a decade: eraofai.org/#1950s. */
 const decadeId = (decade: number): string => `${String(decade)}s`;
-// The rail of decades counted in rows: every decade, the way back to the top, and half a row of
-// air between centuries and above that last row. The stylesheet divides the height of a low
-// window by this number.
-const railRows = centuries.reduce((rows, group) => rows + group.decades.length + 0.5, 1);
+/** The year of a date: "1956-08-31" → "1956". It is also the anchor of that year: eraofai.org/#1956. */
+const yearOf = (date: string): string => date.slice(0, 4);
+// The first event of every year carries the year as its anchor. A decade can hold dozens of
+// events, so a jump to a year lands closer than a jump to its decade.
+const opensYear = new Set<string>();
+entries.forEach(({ event }, index) => {
+  const before = entries[index - 1];
+  if (before === undefined || yearOf(before.event.date) !== yearOf(event.date)) {
+    opensYear.add(event.id);
+  }
+});
+/** The last year with an event: where the jump from the top of the page lands. */
+const newest = entries.at(-1);
+const latest = newest && yearOf(newest.event.date);
+// The rail of decades counted in rows: every decade, the jump to the latest year, the way back
+// to the top, and half a row of air between centuries and above those last rows. The stylesheet
+// divides the height of a low window by this number.
+const railRows = centuries.reduce((rows, group) => rows + group.decades.length + 0.5, 2);
 // Words to try, named in the search field's placeholder: a reader sees what the field takes, a subject, a name, a
 // year. Only words that find something in this list, matched the way the script matches them.
 const plain = (text: string): string =>
@@ -76,9 +90,14 @@ const hint =
           )),
         )}
       </ol>
-      {/* On a wide screen with a mouse the rail is in view all the way down, so the way back to
-          the top is its last row; everywhere else the button in the corner does that
-          (Base.astro). */}
+      {/* On a wide screen with a mouse the rail is in view all the way down, so its last rows are
+          the jump to the latest year and the way back to the top; everywhere else the buttons in
+          the corner do that (below and in Base.astro). */}
+      {latest && (
+        <a class="years__latest" href={`#${latest}`} data-latest>
+          {latest} ↓
+        </a>
+      )}
       <a class="years__top" href="#top">
         Top ↑
       </a>
@@ -92,7 +111,11 @@ const hint =
           <h3 class="decade__year">{decade}s</h3>
           <ol class="decade__events">
             {items.map(({ event }) => (
-              <li class="entry" data-event={event.id}>
+              <li
+                class="entry"
+                id={opensYear.has(event.id) ? yearOf(event.date) : undefined}
+                data-event={event.id}
+              >
                 <time class="entry__date" datetime={event.date}>
                   {formatDate(event.date)}
                 </time>
@@ -115,6 +138,14 @@ const hint =
     </section>
   ))}
 </div>
+{/* From the top of the page straight to the latest year: the list starts in 1700, and most of
+    it lies between a reader and today. A plain link in the corner; CSS takes it away once the
+    page has been scrolled, where the link back to the top takes the same corner. */}
+{latest && (
+  <a class="to-latest" href={`#${latest}`} data-latest>
+    {latest} ↓
+  </a>
+)}
 <div class="empty find__none" data-find-empty hidden>
   <p>
     No event matches these words. <a href={proposeHref()}>Propose the one that is missing</a>

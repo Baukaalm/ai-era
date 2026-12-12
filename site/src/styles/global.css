@@ -403,6 +403,7 @@ a:focus-visible {
 /* The way back to the top as the last row of the rail: only where the whole rail is on screen
    and a mouse points at it (below). Everywhere else the button in the corner does that. Two
    classes, so that the rule for the links of the line on a phone does not bring the row back. */
+.years .years__latest,
 .years .years__top {
   display: none;
 }
@@ -470,7 +471,8 @@ a:focus-visible {
   }
 
   /* a jump lands below the line, not under it */
-  .decade {
+  .decade,
+  .entry[id] {
     scroll-margin-top: var(--bar);
   }
 }
@@ -512,6 +514,7 @@ a:focus-visible {
     padding: 0;
   }
 
+  .years__latest,
   .years__top,
   .years li {
     font-size: 0.75rem;
@@ -530,8 +533,15 @@ a:focus-visible {
    at the end of the page the rail leaves upwards with the list, and the end of the page is where
    this row is wanted most. */
 @media (min-width: 76rem) and (min-height: 32rem) and (pointer: fine) {
+  /* a search hides the jump to the latest year: the event it lands on may be hidden too */
+  .years .years__latest:not([hidden]),
   .years .years__top {
     display: block;
+  }
+
+  /* half a row of air above the last rows, whichever of them comes first */
+  .years .years__latest,
+  .years .years__latest[hidden] + .years__top {
     margin-top: calc(var(--row) / 2);
   }
 
@@ -879,6 +889,7 @@ a:focus-visible {
    screen with a mouse a page with the rail of decades hides it: the rail's last row does the
    same. */
 
+.to-latest,
 .to-top {
   position: fixed;
   right: 1rem;
@@ -895,14 +906,35 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.to-latest:hover,
 .to-top:hover {
   background: var(--fg);
   color: var(--bg);
 }
 
+/* The jump to the latest year: in the same corner while the page is at its top, and gone once it
+   has been scrolled. Where the browser cannot tell, it stays, one row above the link to the top. */
+.to-latest {
+  bottom: 4.25rem;
+  font-family: var(--mono);
+}
+
+.to-latest[hidden] {
+  display: none;
+}
+
 @supports (animation-timeline: scroll()) {
+  .to-latest {
+    bottom: 1rem;
+    animation-name: to-latest-leave;
+  }
+
   .to-top {
     animation-name: to-top-reveal;
+  }
+
+  .to-latest,
+  .to-top {
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-range: 0 100vh;
@@ -910,8 +942,24 @@ a:focus-visible {
 
   /* a rule of its own: the minifier would fold a timeline into the animation shorthand, which
      Chrome then drops */
+  :root .to-latest,
   :root .to-top {
     animation-timeline: scroll(root);
+  }
+
+  /* gone before the link to the top comes in: the two never share the corner */
+  @keyframes to-latest-leave {
+    0%,
+    15% {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    45%,
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 
   @keyframes to-top-reveal {
@@ -1043,6 +1091,7 @@ a:focus-visible {
   .actions,
   .head__links,
   .skip,
+  .to-latest,
   .to-top {
     display: none;
   }

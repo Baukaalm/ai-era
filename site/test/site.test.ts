@@ -830,15 +830,60 @@ describe("the site as a whole", () => {
     expect(css.split("body:has(.years) .to-top")).toHaveLength(2);
   });
 
+  it("gives every year an anchor and leads from the top of a list to its latest year", async () => {
+    for (const address of ["/", "/domain/vision/"]) {
+      const document = await page(realSite, address);
+      const entries = document.querySelectorAll(".entry");
+      const yearOf = (entry: HTMLElement): string =>
+        (entry.querySelector("time")?.getAttribute("datetime") ?? "").slice(0, 4);
+      // the first event of a year carries the year as its id, the rest carry none
+      const seen = new Set<string>();
+      for (const entry of entries) {
+        const year = yearOf(entry);
+        expect(entry.getAttribute("id"), `${address} ${year}`).toBe(
+          seen.has(year) ? undefined : year,
+        );
+        seen.add(year);
+      }
+      const latest = yearOf(entries.at(-1) as HTMLElement);
+      expect(latest, address).toMatch(/^\d{4}$/);
+      // one link in the corner, one as a row of the rail, right above the way back to the top
+      const corner = document.querySelectorAll("a.to-latest");
+      expect(corner, address).toHaveLength(1);
+      expect(corner[0]?.getAttribute("href"), address).toBe(`#${latest}`);
+      expect(text(corner[0]), address).toBe(`${latest} ↓`);
+      const rail = document.querySelectorAll("nav.years .years__rail > a");
+      expect(
+        rail.map((link) => link.getAttribute("class")),
+        address,
+      ).toEqual(["years__latest", "years__top"]);
+      expect(rail[0]?.getAttribute("href"), address).toBe(`#${latest}`);
+      expect(text(rail[0]), address).toBe(`${latest} ↓`);
+      // the search hides both while it filters the list
+      expect(document.querySelectorAll("[data-latest]"), address).toHaveLength(2);
+    }
+    // a page without a list has nowhere to jump
+    const event = await page(realSite, "/events/1950-turing-test/");
+    expect(event.querySelector("[data-latest]")).toBeNull();
+    const css = await styles(realSite);
+    // off the rail by default, like the row to the top
+    expect(css).toMatch(/\.years \.years__latest,\.years \.years__top\{display:none\}/);
+    // the corner link leaves as the page scrolls, where the browser can tell
+    expect(css).toMatch(/\.to-latest\{[^}]*animation-name:to-latest-leave/);
+    // a jump on a phone lands below the line of decades
+    expect(css).toMatch(/\.decade,\.entry\[id\]\{scroll-margin-top:var\(--bar\)\}/);
+  });
+
   it("tells the stylesheet how many rows the rail holds, to fit it into a low window", async () => {
     for (const address of ["/", "/domain/vision/"]) {
       const nav = (await page(realSite, address)).querySelector("nav.years");
       const decades = nav?.querySelectorAll("ol a").length ?? 0;
       const centuries = nav?.querySelectorAll(".years__turn").length ?? 0;
       expect(decades, address).toBeGreaterThan(0);
-      // every decade, the way back to the top, half a row of air for each century
+      // every decade, the jump to the latest year, the way back to the top, half a row of air
+      // for each century
       expect(nav?.getAttribute("style"), address).toBe(
-        `--rows:${String(1 + decades + centuries / 2)}`,
+        `--rows:${String(2 + decades + centuries / 2)}`,
       );
     }
     const css = await styles(realSite);

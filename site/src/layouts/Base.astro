@@ -223,6 +223,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
           const list = document.querySelector(".timeline");
           const none = document.querySelector("[data-find-empty]");
           const strip = document.querySelector("[data-strip]");
+          const latest = document.querySelectorAll("[data-latest]");
           // words alone, without accents, case or punctuation: "godel" finds Gödel, "gpt 3" GPT-3
           const plain = (text) =>
             text
@@ -268,6 +269,9 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
             }
             count.textContent = words.length > 0 ? `${found.size} of ${entries.length}` : "";
             clear.hidden = input.value === "";
+            // the jump to the latest year belongs to the whole list: a search may have hidden
+            // the event it lands on
+            for (const link of latest) link.hidden = words.length > 0;
             list.hidden = found.size === 0;
             none.hidden = found.size > 0;
           };
