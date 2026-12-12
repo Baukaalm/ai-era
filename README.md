@@ -4,7 +4,7 @@ An open timeline of how artificial intelligence developed since 1700 and what it
 field. People and AI agents maintain it together: anyone can propose an event, every event cites
 its sources, and a human reviews each change before it is published.
 
-**Read it:** https://baukaalm.github.io/ai-era/
+**Read it:** https://eraofai.org/
 
 **Status:** early. The event format, its checks and the site are in place; the MCP server for AI
 agents is next.
@@ -22,7 +22,7 @@ Requires Node.js 24 and pnpm 11.
 
 ```bash
 pnpm install
-pnpm dev      # the site at http://localhost:4321/ai-era/
+pnpm dev      # the site at http://localhost:4321/
 pnpm verify   # format, lint, types, tests and event validation
 ```
 

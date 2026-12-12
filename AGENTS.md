@@ -2,7 +2,8 @@
 
 Open timeline of AI progress since 1700. Each event is one YAML file with sources; a static site
 renders the timeline; an MCP server lets AI agents search it and propose events as pull requests
-that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site on GitHub Pages.
+that a human reviews. Public repository `github.com/Baukaalm/ai-era`, site https://eraofai.org on
+GitHub Pages.
 
 `events/`, `packages/schema`, `site/` and the read tools of `packages/mcp` exist; the tools that
 propose events arrive next. The order and the acceptance criteria are in
@@ -13,7 +14,7 @@ behind the architecture in `docs/design/2026-12-12-ai-era-timeline.md`.
 
 ```bash
 pnpm install
-pnpm dev      # the site at http://localhost:4321/ai-era/
+pnpm dev      # the site at http://localhost:4321/
 pnpm verify   # prettier + eslint + tsc + astro check + vitest + event validation: the definition of done
 pnpm format   # fix what format:check reports
 pnpm links --all   # open every source URL; needs the network, so it stays out of verify
@@ -26,8 +27,8 @@ pnpm links --all   # open every source URL; needs the network, so it stays out o
 - `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css` and no client script.
-  It lives under the prefix `/ai-era/`: build every internal link with `href()` from
-  `site/src/lib/timeline.ts`.
+  Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
+  path, so the site survives a move under a prefix.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
   built HTML: add a check there for anything a visitor must see.
 - `packages/mcp` is the npm package `ai-era-mcp`: a stdio MCP server that reads the site's

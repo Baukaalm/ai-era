@@ -18,7 +18,7 @@ export interface TimelineEntry {
   file: string;
 }
 
-/** A link inside the site: respects the /ai-era/ prefix of the Pages project site. */
+/** A link inside the site: follows the base path, so the site survives a move under a prefix. */
 export function href(path = ""): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 }

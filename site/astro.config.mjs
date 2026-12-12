@@ -1,10 +1,9 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-// The site is a GitHub Pages project site: everything lives under /ai-era/.
+// GitHub Pages serves the site at its own domain, from the root.
 export default defineConfig({
-  site: "https://baukaalm.github.io",
-  base: "/ai-era",
+  site: "https://eraofai.org",
   trailingSlash: "always",
   build: { format: "directory" },
 });

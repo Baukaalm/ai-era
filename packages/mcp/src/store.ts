@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseEventsFile, type FeedEvent } from "@ai-era/schema";
 
 /** The published timeline. `AI_ERA_EVENTS_URL` points the server at another copy. */
-export const DEFAULT_EVENTS_URL = "https://baukaalm.github.io/ai-era/events.json";
+export const DEFAULT_EVENTS_URL = "https://eraofai.org/events.json";
 
 const LOAD_TIMEOUT_MS = 15_000;
 

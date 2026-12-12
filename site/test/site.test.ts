@@ -15,7 +15,7 @@ const run = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const siteDir = path.join(here, "..");
 const repoRoot = path.join(siteDir, "..");
-const BASE = "/ai-era/";
+const BASE = "/";
 const REPO = "https://github.com/Baukaalm/ai-era";
 
 let fixtureSite: string;
@@ -164,7 +164,7 @@ describe("the domain filter (brief, criterion 3)", () => {
       /^Vision\s*1 events$/,
     );
     expect(vision.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://baukaalm.github.io/ai-era/domain/vision/",
+      "https://eraofai.org/domain/vision/",
     );
   });
 
@@ -273,7 +273,7 @@ describe("events.json", () => {
       ],
       related: ["1956-dartmouth-workshop"],
       proposed_by: { kind: "human" },
-      url: "https://baukaalm.github.io/ai-era/events/1950-turing-test/",
+      url: "https://eraofai.org/events/1950-turing-test/",
     });
   });
 });

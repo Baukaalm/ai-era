@@ -1,6 +1,6 @@
 # ai-era-mcp
 
-MCP server for [AI Era](https://github.com/Baukaalm/ai-era), an open timeline of how artificial
+MCP server for [AI Era](https://eraofai.org/), an open timeline of how artificial
 intelligence developed since 1700. It lets an AI agent search the timeline and read events with
 their sources.
 
