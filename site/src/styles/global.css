@@ -151,6 +151,15 @@ a:focus-visible {
   color: var(--mid);
 }
 
+/* Why the timeline can be trusted, said before the first event rather than after the last */
+.promise {
+  max-width: 34em;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--mid);
+}
+
 /* The time strip: 1700 to this year, drawn to scale. One stroke is one event. */
 
 .strip {

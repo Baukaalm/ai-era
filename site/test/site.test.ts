@@ -466,6 +466,14 @@ describe("the site as a whole", () => {
     }
   });
 
+  it("says how events are sourced and reviewed under the heading, before the strip", async () => {
+    const home = await page(realSite, "/");
+    const promise = home.querySelector("main h1 + p.promise");
+    expect(text(promise)).toContain("Every event cites its sources");
+    expect(text(promise)).toContain("a person reviews each one before it is published");
+    expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
+  });
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
     const home = await page(realSite, "/");
     const blocks = home.querySelectorAll('script[type="application/ld+json"]');
