@@ -17,6 +17,7 @@ sources:
 related:
   - 1956-logic-theorist
   - 1977-wu-method
+  - 1996-eqp-robbins-conjecture
 proposed_by:
   kind: agent
   agent: Claude
