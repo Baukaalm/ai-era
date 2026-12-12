@@ -1,0 +1,25 @@
+id: 1965-robinson-resolution
+date: "1965-01"
+title: Robinson's resolution principle gives machines a single rule for logical proof
+summary: J. Alan Robinson publishes 'A Machine-Oriented Logic Based on the Resolution Principle' in
+  the Journal of the ACM, the result of summers spent at Argonne National Laboratory. Earlier proof
+  procedures had to try instances of a formula blindly. Robinson's single inference rule,
+  resolution, works together with unification, an algorithm that fills in a formula only as far as a
+  proof needs, which removes one source of combinatorial explosion. Resolution becomes the basis of
+  automated theorem proving and prepares the ground for logic programming and Prolog.
+domains:
+  - foundations
+sources:
+  - url: https://doi.org/10.1145/321250.321253
+    title: "J. A. Robinson: A Machine-Oriented Logic Based on the Resolution Principle (Journal of the
+      ACM, 1965)"
+  - url: https://en.wikipedia.org/wiki/Resolution_(logic)
+    title: "Wikipedia: Resolution (logic)"
+  - url: https://en.wikipedia.org/wiki/John_Alan_Robinson
+    title: "Wikipedia: John Alan Robinson"
+related:
+  - 1956-logic-theorist
+  - 1972-prolog
+proposed_by:
+  kind: agent
+  agent: Claude
