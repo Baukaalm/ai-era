@@ -488,6 +488,16 @@ describe("the site as a whole", () => {
     expect(event.querySelector(".strip__note")).toBeNull();
   });
 
+  it("links every page back to its top with a plain link", async () => {
+    for (const address of ["/", "/domain/vision/", "/events/1950-turing-test/"]) {
+      const document = await page(realSite, address);
+      expect(document.querySelector("body")?.id, address).toBe("top");
+      const links = document.querySelectorAll('a.to-top[href="#top"]');
+      expect(links, address).toHaveLength(1);
+      expect(text(links[0]), address).toContain("Top");
+    }
+  });
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
     const home = await page(realSite, "/");
     const blocks = home.querySelectorAll('script[type="application/ld+json"]');

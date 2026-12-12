@@ -633,6 +633,57 @@ a:focus-visible {
   text-align: right;
 }
 
+/* Back to the top: fixed in the corner, shown once the first screen has scrolled away */
+
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.to-top:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@supports (animation-timeline: scroll()) {
+  .to-top {
+    animation-name: to-top-reveal;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: 0 100vh;
+  }
+
+  /* a rule of its own: the minifier would fold a timeline into the animation shorthand, which
+     Chrome then drops */
+  :root .to-top {
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes to-top-reveal {
+    0%,
+    60% {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    100% {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
 /* Foot */
 
 .foot {
@@ -641,7 +692,8 @@ a:focus-visible {
   justify-content: space-between;
   gap: 0.5rem 2rem;
   margin: 5rem 0 0;
-  padding: 0 0 2.5rem;
+  /* room for the fixed link to the top, so it never covers the last line */
+  padding: 0 0 5rem;
 }
 
 .foot p {
@@ -721,7 +773,8 @@ a:focus-visible {
   .domains,
   .actions,
   .head__links,
-  .skip {
+  .skip,
+  .to-top {
     display: none;
   }
 

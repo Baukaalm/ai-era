@@ -197,7 +197,7 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
       src="https://gc.zgo.at/count.js"
     ></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#content">
       Skip to the content
     </a>
@@ -268,5 +268,9 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
         </p>
       </footer>
     </div>
+    {/* A plain link: it works without script; CSS hides it until the page has been scrolled */}
+    <a class="to-top" href="#top">
+      Top ↑
+    </a>
   </body>
 </html>
