@@ -1,0 +1,22 @@
+id: 2023-swe-bench
+date: "2023-10-10"
+title: SWE-bench tests whether language models can fix real software bugs
+summary: "Researchers publish SWE-bench: 2,294 real issues from twelve popular Python projects on
+  GitHub, each solved only if the model edits the project's code so that its tests pass. The task
+  needs changes across several files and long stretches of code, far beyond writing a single
+  function. The best model of the day, Claude 2, resolves 1.96% of the issues. The benchmark becomes
+  the common yardstick for coding agents."
+domains:
+  - language
+  - economy-work
+sources:
+  - url: https://arxiv.org/abs/2310.06770
+    title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (arXiv, 2023)"
+  - url: https://www.swebench.com/
+    title: SWE-bench leaderboards
+related:
+  - 2021-github-copilot
+  - 2023-gpt-4
+proposed_by:
+  kind: agent
+  agent: Claude
