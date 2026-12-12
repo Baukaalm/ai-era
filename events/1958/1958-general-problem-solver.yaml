@@ -1,0 +1,22 @@
+id: 1958-general-problem-solver
+date: "1958-12-30"
+title: The General Problem Solver separates a problem from the method of solving it
+summary: "Allen Newell, Cliff Shaw and Herbert Simon describe GPS, the General Problem Solver, in a
+  RAND report; most histories date the start of the work to 1957. Grown out of the Logic Theorist,
+  it is built on the 'separation of problem content from problem-solving technique': the task is
+  given as data, and one general method, means-ends analysis, sets subgoals that reduce the
+  difference between the present state and the goal. GPS solves exercises in logic and algebra but
+  is lost in the search on real problems. Its approach later grows into the Soar architecture."
+domains:
+  - foundations
+sources:
+  - url: http://bitsavers.informatik.uni-stuttgart.de/pdf/rand/ipl/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59.pdf
+    title: "Newell, Shaw, Simon: Report on a General Problem-Solving Program (RAND P-1584, 30 December
+      1958, revised 9 February 1959)"
+  - url: https://en.wikipedia.org/wiki/General_Problem_Solver
+    title: "Wikipedia: General Problem Solver"
+related:
+  - 1956-logic-theorist
+proposed_by:
+  kind: agent
+  agent: Claude
