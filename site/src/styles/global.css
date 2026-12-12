@@ -176,11 +176,17 @@ a:focus-visible {
 
 /* The time strip: 1700 to this year, drawn to scale. One stroke is one event. */
 
+/* No margin above: the strip follows the words over it closely, and its own height already
+   leaves air over the strokes. */
 .strip {
   position: relative;
   height: 6rem;
-  margin: 3.5rem 0 0;
   border-bottom: 1px solid var(--fg);
+}
+
+/* on a page that opens with the strip, it keeps a step away from the head */
+main > .strip:first-child {
+  margin-top: 1.5rem;
 }
 
 .strip__tick {
