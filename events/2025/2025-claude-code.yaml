@@ -3,10 +3,10 @@ date: "2025-02-24"
 title: "Coding agents move into the developer's own repository: Claude Code and Codex"
 summary: "Anthropic releases Claude Code as a research preview alongside Claude 3.7 Sonnet: a
   command-line tool to which developers hand substantial engineering tasks in their own code. It
-  becomes generally available in May with Claude 4. On 16 May OpenAI launches Codex, a cloud agent
-  that works on many tasks in parallel, each in a sandbox loaded with the repository, and proposes
-  pull requests for review. Programmers start delegating tasks to agents instead of asking for
-  snippets."
+  becomes generally available in May, days after OpenAI launches Codex, a cloud agent that works on
+  many tasks in parallel, each in a sandbox loaded with the repository, and proposes pull requests
+  for review. Within a year an outside estimate attributes 4% of all public commits on GitHub to
+  Claude Code."
 domains:
   - language
   - economy-work
@@ -17,6 +17,8 @@ sources:
     title: "Anthropic: Introducing Claude 4"
   - url: https://openai.com/index/introducing-codex/
     title: "OpenAI: Introducing Codex"
+  - url: https://newsletter.semianalysis.com/p/claude-code-is-the-inflection-point
+    title: "SemiAnalysis: Claude Code is the Inflection Point"
 related:
   - 2024-model-context-protocol
   - 2025-gpt-5
