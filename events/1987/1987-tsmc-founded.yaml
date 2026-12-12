@@ -1,0 +1,29 @@
+id: 1987-tsmc-founded
+date: "1987-02"
+title: TSMC opens in Taiwan as the first dedicated chip foundry
+summary: Taiwan Semiconductor Manufacturing Company opens in Hsinchu, backed by Taiwan's government
+  and Philips. Its founder, Morris Chang, builds it as a foundry that only makes chips designed by
+  others and sells none of its own, so a company can design a chip without owning a factory. Nvidia
+  is among the 'fabless' firms that start out on its production lines. By the 2020s TSMC holds about
+  70 percent of the foundry market and is the main manufacturer for Nvidia, a bottleneck in the
+  supply of the chips that AI depends on.
+domains:
+  - hardware
+  - economy-work
+sources:
+  - url: https://spectrum.ieee.org/morris-chang-foundry-father
+    title: "IEEE Spectrum: Morris Chang, Foundry Father (2011)"
+  - url: https://computerhistory.org/profile/fellow-morris-chang/
+    title: "Computer History Museum: Morris Chang, 2007 Fellow"
+  - url: https://en.wikipedia.org/wiki/TSMC
+    title: "Wikipedia: TSMC"
+  - url: https://en.wikipedia.org/wiki/Foundry_model
+    title: "Wikipedia: Foundry model"
+related:
+  - 1958-integrated-circuit
+  - 1965-moores-law
+  - 1999-geforce-256
+  - 2022-us-chip-export-controls
+proposed_by:
+  kind: agent
+  agent: Claude
