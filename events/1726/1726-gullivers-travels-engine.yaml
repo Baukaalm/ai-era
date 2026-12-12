@@ -1,0 +1,25 @@
+id: 1726-gullivers-travels-engine
+date: "1726-10-28"
+title: Gulliver's Travels mocks a machine that writes books by shuffling words
+summary: In Jonathan Swift's satire, published in London, a professor at the academy of Lagado shows
+  Gulliver a frame of wooden blocks covered with all the words of the language. Pupils turn its
+  forty handles, read out any fragments that make sense, and scribes write them down. By this
+  device, the professor says, 'the most ignorant person' may write books on philosophy, poetry or
+  law 'without the least assistance from genius or study'. It is one of the earliest pictures of a
+  machine that produces text, and Swift means it as a joke.
+domains:
+  - arts-media
+  - language
+sources:
+  - url: https://www.gutenberg.org/ebooks/829
+    title: "Project Gutenberg: Gulliver's Travels (Part III, Chapter V)"
+  - url: https://computerhistory.org/blog/gullivers-engine/
+    title: "Computer History Museum: Gulliver's Engine (2012)"
+  - url: https://en.wikipedia.org/wiki/The_Engine
+    title: "Wikipedia: The Engine"
+related:
+  - 1818-frankenstein
+  - 2019-gpt-2
+proposed_by:
+  kind: agent
+  agent: Claude
