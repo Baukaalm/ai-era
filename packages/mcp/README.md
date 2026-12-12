@@ -60,8 +60,8 @@ error and no pull request is opened:
 
 The pull request is opened under your GitHub account. The server takes a token from
 `GITHUB_TOKEN`, then `GH_TOKEN`, then from the GitHub CLI if you are signed in (`gh auth login`).
-A fine-grained token needs access to your fork with **Contents** and **Pull requests** set to
-read and write; a classic token needs `public_repo`. The token is sent to `api.github.com` and
+Use a classic token with the `public_repo` scope: a fine-grained token cannot open a pull request
+in a repository that is not yours. The token is sent to `api.github.com` and
 nowhere else.
 
 ## Settings

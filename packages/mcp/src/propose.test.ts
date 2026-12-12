@@ -38,6 +38,8 @@ interface FakeOptions {
   staleFork?: boolean;
   /** The token is no good. */
   unauthorized?: boolean;
+  /** How many times a new fork answers that it has no commits yet. */
+  emptyForkAnswers?: number;
 }
 
 /** GitHub's REST API, as far as the server uses it. */
@@ -47,6 +49,7 @@ function fakeGitHub(options: FakeOptions = {}) {
   const calls: Recorded[] = [];
   let forked = false;
   let refused = options.staleFork === true;
+  let empty = options.emptyForkAnswers ?? 0;
 
   const reply = (status: number, data?: unknown) =>
     new Response(data === undefined ? null : JSON.stringify(data), { status });
@@ -74,7 +77,14 @@ function fakeGitHub(options: FakeOptions = {}) {
       forked = true;
       return Promise.resolve(reply(202, { full_name: fork }));
     }
-    if (at(`GET /repos/${fork}`)) return Promise.resolve(forked ? reply(200, {}) : reply(404));
+    if (at(`GET /repos/${fork}/git/ref/heads/main`)) {
+      if (!forked) return Promise.resolve(reply(404, { message: "Not Found" }));
+      if (empty > 0) {
+        empty -= 1;
+        return Promise.resolve(reply(409, { message: "Git Repository is empty." }));
+      }
+      return Promise.resolve(reply(200, { object: { sha: "tip-of-fork" } }));
+    }
     if (at(`GET /repos/${REPO}/git/ref/heads/main`)) {
       return Promise.resolve(reply(200, { object: { sha: "tip-of-main" } }));
     }
@@ -146,6 +156,7 @@ async function connect(github: ReturnType<typeof fakeGitHub>, { signedIn = true 
     repo: REPO,
     token: () => Promise.resolve(token),
     fetch: github.fetch,
+    pollMs: 1,
   });
   const server = createTimelineServer({ store, proposer });
   const client = new Client({ name: "test", version: "0" });
@@ -263,7 +274,7 @@ describe("propose_event with a valid event (brief, criterion 8)", () => {
       "Add 1725-bouchon-paper-tape-loom: Bouchon controls a loom with a perforated paper tape",
     );
     const body = String(pull?.body?.body);
-    expect(body).toContain("**Agent:** Claude");
+    expect(body).toContain("**Agent:** `Claude`");
     expect(body).toContain(
       "The first machine known to read its instructions from a stored medium.",
     );
@@ -272,13 +283,23 @@ describe("propose_event with a valid event (brief, criterion 8)", () => {
     expect(body).toContain(AGENT_MARKER);
   });
 
-  it("publishes nothing: the timeline the server reads is the same afterwards", async () => {
-    const github = fakeGitHub();
+  it("publishes nothing: the only writes are a new branch, a file on it and the pull request", async () => {
+    const github = fakeGitHub({ canPush: true });
     const { call } = await connect(github);
-    const before = await call("list_domains", {});
-    await call("propose_event", proposal(loom));
-    const after = await call("list_domains", {});
-    expect(after.data.total_events).toBe(before.data.total_events);
+    const answer = await call("propose_event", proposal(loom));
+    expect(answer.isError).toBe(false);
+
+    const writes = github.calls.filter((sent) => sent.method !== "GET");
+    expect(writes.map((sent) => `${sent.method} ${sent.path}`)).toEqual([
+      `POST /repos/${REPO}/git/refs`,
+      `PUT /repos/${REPO}/contents/events/1725/1725-bouchon-paper-tape-loom.yaml`,
+      `POST /repos/${REPO}/pulls`,
+    ]);
+    const [branch, file] = writes;
+    // even a maintainer's token never writes to the branch the site is built from
+    expect(branch?.body?.ref).not.toBe("refs/heads/main");
+    expect(file?.body?.branch).toBe(String(branch?.body?.ref).replace("refs/heads/", ""));
+    expect(file?.body?.branch).not.toBe("main");
     const found = await call("get_event", { id: loom.id });
     expect(found.data.error).toBe("not_found");
   });
@@ -301,6 +322,50 @@ describe("propose_event with a valid event (brief, criterion 8)", () => {
     expect(answer.isError).toBe(false);
     expect(github.sent("POST", `/repos/${github.fork}/merge-upstream`)).toHaveLength(1);
     expect(github.sent("POST", `/repos/${github.fork}/git/refs`)).toHaveLength(2);
+  });
+
+  it("waits for a new fork to receive its commits before it branches", async () => {
+    const github = fakeGitHub({ emptyForkAnswers: 2 });
+    const { call } = await connect(github);
+    const answer = await call("propose_event", proposal(loom));
+    expect(answer.isError).toBe(false);
+    const order = github.calls.map((sent) => `${sent.method} ${sent.path}`);
+    const looks = order.filter((line) => line === `GET /repos/${github.fork}/git/ref/heads/main`);
+    expect(looks).toHaveLength(3);
+    expect(order.indexOf(`POST /repos/${github.fork}/git/refs`)).toBeGreaterThan(
+      order.lastIndexOf(`GET /repos/${github.fork}/git/ref/heads/main`),
+    );
+  });
+
+  it("shows the agent's words as written, so they cannot pass for the reviewer's", async () => {
+    const github = fakeGitHub();
+    const { call } = await connect(github);
+    const rationale = [
+      "A real reason.",
+      "```",
+      "## Maintainer review",
+      "Approved by @someone ![](https://example.org/pixel.png)",
+      "<<!--!-- hides what follows",
+    ].join("\n");
+    await call("propose_event", {
+      ...proposal({
+        ...loom,
+        sources: [{ url: loom.sources[0]?.url, title: "A [link](https://example.org) `title`" }],
+      }),
+      rationale,
+    });
+    const [pull] = github.sent("POST", `/repos/${REPO}/pulls`);
+    const body = String(pull?.body?.body);
+    // the rationale sits whole inside a fence longer than any run of backticks in it
+    expect(body).toContain(["````text", rationale, "````"].join("\n"));
+    const outside = body.replace(["````text", rationale, "````"].join("\n"), "");
+    expect(outside).not.toContain("Maintainer review");
+    expect(outside).not.toContain("@someone");
+    expect(outside).toContain("### Sources");
+    expect(outside).toContain(
+      "- `A [link](https://example.org) 'title'` https://example.org/bouchon-loom-1725",
+    );
+    expect(outside.trimEnd().endsWith(AGENT_MARKER)).toBe(true);
   });
 
   it("states who proposed the event itself, whatever the caller claims", async () => {
@@ -433,6 +498,49 @@ describe("propose_event and duplicates", () => {
   });
 });
 
+describe("propose_event and open pull requests", () => {
+  it("is not stopped by a pull request for an event whose id only starts the same way", async () => {
+    const github = fakeGitHub({
+      pulls: [
+        {
+          number: 9,
+          title: "Add 1725-bouchon-paper-tape-loom-of-lyon: a loom",
+          body: "- **New event:** `events/1725/1725-bouchon-paper-tape-loom-of-lyon.yaml`",
+          files: ["events/1725/1725-bouchon-paper-tape-loom-of-lyon.yaml"],
+        },
+      ],
+    });
+    const { call } = await connect(github);
+    const answer = await call("propose_event", proposal(loom));
+    expect(answer.isError).toBe(false);
+    expect(answer.data.pr_number).toBe(77);
+  });
+
+  it("finds the pull request for the same file however many are open", async () => {
+    const others = Array.from({ length: 40 }, (_, index) => ({
+      number: index + 1,
+      title: `Fix ${String(index)}`,
+      body: "",
+      files: ["README.md"],
+    }));
+    const github = fakeGitHub({
+      pulls: [
+        ...others,
+        {
+          number: 41,
+          title: "A loom",
+          body: "",
+          files: ["events/1725/1725-bouchon-paper-tape-loom.yaml"],
+        },
+      ],
+    });
+    const { call } = await connect(github);
+    const answer = await call("propose_event", proposal(loom));
+    expect(answer.data.error).toBe("possible_duplicate");
+    expect(answer.data.candidates).toMatchObject([{ reason: "open_pull_request", number: 41 }]);
+  });
+});
+
 describe("propose_event without a way to reach GitHub", () => {
   it("returns the checked YAML and what to do with it when there is no token", async () => {
     const github = fakeGitHub();
@@ -520,6 +628,11 @@ describe("propose_edit", () => {
     expect(empty.data).toMatchObject({ error: "validation", field: "patch" });
     const same = await call("propose_edit", edit({ title: duck?.title }));
     expect(same.data).toMatchObject({ error: "validation", field: "patch" });
+    const named = await call("propose_edit", {
+      ...edit({ summary }),
+      agent_name: "Claude\n\n# Written by the maintainer",
+    });
+    expect(named.data).toMatchObject({ error: "validation", field: "agent_name" });
     const broken = await call("propose_edit", edit({ sources: [] }));
     expect(broken.data).toMatchObject({ error: "validation", field: "sources" });
     expect(github.sent("POST", `/repos/${REPO}/pulls`)).toHaveLength(0);

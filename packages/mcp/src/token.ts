@@ -8,7 +8,9 @@ export type TokenSource = () => Promise<string | undefined>;
 
 function fromGitHubCli(): Promise<string | undefined> {
   return new Promise((resolve) => {
-    execFile("gh", ["auth", "token"], { timeout: GH_TIMEOUT_MS }, (error, stdout) => {
+    // the host is named so that a CLI pointed at a company's GitHub never hands over that token
+    const args = ["auth", "token", "--hostname", "github.com"];
+    execFile("gh", args, { timeout: GH_TIMEOUT_MS }, (error, stdout) => {
       const token = stdout.trim();
       resolve(error || token === "" ? undefined : token);
     });

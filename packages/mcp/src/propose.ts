@@ -4,6 +4,7 @@ import {
   eventFilePath,
   parseEvent,
   parseEventYaml,
+  proposedBySchema,
   serializeEvent,
   type FeedEvent,
   type FieldProblem,
@@ -24,8 +25,8 @@ export const AGENT_MARKER = "<!-- ai-era:agent-proposed -->";
 export const AGENT_NAME_MAX = 80;
 export const RATIONALE_MAX = 1000;
 
-/** How many open pull requests are opened to see which files they touch. */
-const PULLS_TO_INSPECT = 30;
+/** How many pull requests are asked for their files at once. */
+const PULLS_AT_ONCE = 10;
 
 /** The fields an edit may change. The id is fixed for life, and who proposed an event is history. */
 export const EDITABLE_FIELDS = ["date", "title", "summary", "domains", "sources", "related"];
@@ -75,6 +76,8 @@ export interface ProposerOptions {
   token: TokenSource;
   repo?: string | undefined;
   fetch?: typeof globalThis.fetch;
+  /** How long to wait between looks at a fork that is being created; tests shorten it. */
+  pollMs?: number;
   /** Builds the GitHub client; tests replace it. */
   github?: (token: string) => GitHub;
 }
@@ -96,9 +99,19 @@ function invalid(problems: FieldProblem[]): Proposal {
   };
 }
 
-/** What a reader of the pull request must not mistake for the page's own markup. */
-function plain(text: string): string {
-  return text.replaceAll("<!--", "").replaceAll("-->", "").trim();
+/**
+ * Text from the agent, shown as written. Inside a code span or a fence GitHub renders no Markdown:
+ * no headings, links, images, mentions or comments, so the agent's words cannot pass for the
+ * reviewer's or hide what follows them.
+ */
+function inline(text: string): string {
+  return `\`${text.replaceAll("`", "'").replace(/\s+/g, " ").trim()}\``;
+}
+
+function fenced(text: string): string {
+  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(Math.max(3, longest + 1));
+  return [`${fence}text`, text.trim(), fence].join("\n");
 }
 
 function describe(
@@ -108,17 +121,19 @@ function describe(
   rationale: string,
   path: string,
 ): string {
-  const sources = event.sources.map((source) => `- [${plain(source.title)}](${source.url})`);
+  const sources = event.sources.map((source) => `- ${inline(source.title)} ${source.url}`);
   return [
     `Proposed by an AI agent through \`ai-era-mcp\`. A person reviews it before anything is published.`,
     "",
-    `- **Agent:** ${plain(agent)}`,
+    `- **Agent:** ${inline(agent)}`,
     `- **${kind === "new" ? "New event" : "Edit of"}:** \`${path}\``,
     `- **Date:** ${event.date}`,
     "",
-    kind === "new" ? "### Why it belongs on the timeline" : "### Why the event should change",
+    kind === "new"
+      ? "### Why it belongs on the timeline, in the agent's words"
+      : "### Why the event should change, in the agent's words",
     "",
-    plain(rationale),
+    fenced(rationale),
     "",
     "### Sources",
     "",
@@ -160,7 +175,12 @@ export function createProposer(options: ProposerOptions): Proposer {
   const repo = options.repo?.trim() || DEFAULT_REPOSITORY;
   const connect =
     options.github ??
-    ((token: string) => createGitHub(options.fetch ? { token, fetch: options.fetch } : { token }));
+    ((token: string) =>
+      createGitHub({
+        token,
+        ...(options.fetch ? { fetch: options.fetch } : {}),
+        ...(options.pollMs === undefined ? {} : { pollMs: options.pollMs }),
+      }));
 
   function unknownRelated(event: TimelineEvent, timeline: readonly FeedEvent[]): FieldProblem[] {
     const known = new Set(timeline.map((other) => other.id));
@@ -173,24 +193,27 @@ export function createProposer(options: ProposerOptions): Proposer {
   }
 
   /** Open pull requests that already add or change this file. */
-  async function openPullsFor(github: GitHub, id: string, path: string) {
+  async function openPullsFor(github: GitHub, path: string) {
     const pulls = await github.openPullRequests(repo);
     const found: OpenPullCandidate[] = [];
-    await Promise.all(
-      pulls.slice(0, PULLS_TO_INSPECT).map(async (pull) => {
-        const mentioned = `${pull.title}\n${pull.body}`.includes(id);
-        const touches =
-          mentioned || (await github.pullRequestFiles(repo, pull.number)).includes(path);
-        if (touches) {
-          found.push({
-            reason: "open_pull_request",
-            number: pull.number,
-            title: pull.title,
-            url: pull.url,
-          });
-        }
-      }),
-    );
+    for (let start = 0; start < pulls.length; start += PULLS_AT_ONCE) {
+      await Promise.all(
+        pulls.slice(start, start + PULLS_AT_ONCE).map(async (pull) => {
+          // a pull request of this server names its file; any other is asked for its files
+          const touches =
+            pull.body.includes(`\`${path}\``) ||
+            (await github.pullRequestFiles(repo, pull.number)).includes(path);
+          if (touches) {
+            found.push({
+              reason: "open_pull_request",
+              number: pull.number,
+              title: pull.title,
+              url: pull.url,
+            });
+          }
+        }),
+      );
+    }
     return found.sort((a, b) => a.number - b.number);
   }
 
@@ -256,7 +279,7 @@ export function createProposer(options: ProposerOptions): Proposer {
 
     return guarded(async () => {
       const github = connect(token);
-      const open = await openPullsFor(github, event.id, path);
+      const open = await openPullsFor(github, path);
       if (open.length > 0) {
         return {
           ok: false,
@@ -311,6 +334,17 @@ export function createProposer(options: ProposerOptions): Proposer {
       return invalid([{ field: "patch", message: "is empty: name at least one field to change" }]);
     }
 
+    const author = proposedBySchema.safeParse({ kind: "agent", agent: input.agent_name });
+    if (!author.success || author.data.kind !== "agent") {
+      return invalid([
+        {
+          field: "agent_name",
+          message: "must be a single line of plain text, 80 characters at most",
+        },
+      ]);
+    }
+    const agent = author.data.agent;
+
     const path = eventFilePath(id);
     const token = await options.token();
 
@@ -354,7 +388,7 @@ export function createProposer(options: ProposerOptions): Proposer {
         branch: `agent/edit-${id}`,
         commitMessage: `Edit ${id}: ${changed}`,
         title: `Edit ${id}: ${changed}`,
-        body: describe("edit", event, input.agent_name.trim(), input.rationale, path),
+        body: describe("edit", event, agent, input.rationale, path),
         replaces: file?.sha,
       });
       return { ok: true, pr_url: pull.url, pr_number: pull.number, path, branch: pull.branch };

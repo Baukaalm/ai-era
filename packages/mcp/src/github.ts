@@ -162,24 +162,28 @@ export function createGitHub(options: GitHubOptions): GitHub {
     return data.map((file: unknown) => String(field(file, "filename") ?? ""));
   }
 
-  /** The repository the branch goes to: the target when the contributor may push there, their fork otherwise. */
-  async function headRepository(repo: string, canPush: boolean): Promise<string> {
+  /**
+   * The repository the branch goes to: the target when the contributor may push there, their fork
+   * otherwise. GitHub lists a new fork at once and copies its commits in the background, so the
+   * fork counts as ready only when its copy of the base branch can be read.
+   */
+  async function headRepository(repo: string, base: string, canPush: boolean): Promise<string> {
     if (canPush) return repo;
     const { data } = await request("POST", `/repos/${repo}/forks`, `fork ${repo}`, {
       default_branch_only: true,
     });
     const fork = String(field(data, "full_name") ?? "");
-    // a new fork is created in the background and answers 404 until it is ready
     const deadline = Date.now() + FORK_WAIT_MS;
     for (;;) {
       const { status } = await request(
         "GET",
-        `/repos/${fork}`,
+        `/repos/${fork}/git/ref/heads/${base}`,
         "look at the fork",
         undefined,
-        [404],
+        // 404: not there yet; 409: there, but still empty
+        [404, 409],
       );
-      if (status !== 404) return fork;
+      if (status === 200) return fork;
       if (Date.now() > deadline) {
         throw new GitHubError(
           0,
@@ -194,7 +198,7 @@ export function createGitHub(options: GitHubOptions): GitHub {
     const target = await request("GET", `/repos/${change.repo}`, `read ${change.repo}`);
     const base = String(field(target.data, "default_branch") ?? "main");
     const canPush = field(field(target.data, "permissions"), "push") === true;
-    const head = await headRepository(change.repo, canPush);
+    const head = await headRepository(change.repo, base, canPush);
 
     const tip = await request(
       "GET",
