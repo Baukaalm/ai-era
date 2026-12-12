@@ -68,10 +68,16 @@ describe("checkUrl against a real server", () => {
     expect(flakyHits).toBe(2);
   });
 
-  it("reports a host that does not answer as dead", async () => {
+  it("leaves a host that does not answer for a person to open", async () => {
+    // a site may drop the checker's connection and still open for a reader
     const result = await checkUrl("http://127.0.0.1:1/nothing", { retries: 0, timeoutMs: 2000 });
-    expect(result.verdict).toBe("dead");
-    expect(result.detail).not.toBe("");
+    expect(result.verdict).toBe("blocked");
+    expect(result.detail).toMatch(/^no answer \(\w+\)$/);
+  });
+
+  it("reports a domain that does not exist as dead", async () => {
+    const result = await checkUrl("https://no-such-host.invalid/page", { retries: 0 });
+    expect(result).toMatchObject({ verdict: "dead", detail: "the domain does not exist" });
   });
 });
 

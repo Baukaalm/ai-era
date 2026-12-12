@@ -1,7 +1,10 @@
 /** What one request to a source URL told us. */
 export interface LinkResult {
   url: string;
-  /** `ok`: opens. `blocked`: the site refuses automated requests, a person must look. `dead`: does not open. */
+  /**
+   * `ok`: opens. `blocked`: the site refuses automated requests or does not answer the checker, a
+   * person must look. `dead`: the site answers that the page is gone, or its domain does not exist.
+   */
   verdict: "ok" | "blocked" | "dead";
   detail: string;
 }
@@ -56,7 +59,9 @@ export async function checkUrl(url: string, options: CheckOptions = {}): Promise
 async function requestUrl(url: string, options: CheckOptions): Promise<LinkResult> {
   const { timeoutMs = 15_000, retries = 1, fetch: doFetch = fetch } = options;
   let detail = "";
+  let unreachable = false;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
+    unreachable = false;
     try {
       const response = await doFetch(url, {
         redirect: "follow",
@@ -69,10 +74,24 @@ async function requestUrl(url: string, options: CheckOptions): Promise<LinkResul
       // a dead answer may be a hiccup: ask once more before believing it
       if (verdict !== "dead" || attempt === retries) return { url, verdict, detail };
     } catch (error) {
-      detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      const code = failureCode(error);
+      // the name is not registered: nobody can open this link
+      if (code === "ENOTFOUND")
+        return { url, verdict: "dead", detail: "the domain does not exist" };
+      detail = `no answer${code === undefined ? "" : ` (${code})`}`;
+      // some sites drop connections from data centres, where the checks run, and open for readers
+      unreachable = true;
     }
   }
-  return { url, verdict: "dead", detail };
+  return { url, verdict: unreachable ? "blocked" : "dead", detail };
+}
+
+/** Why a request failed before any answer: Node's code for it, such as ENOTFOUND or ECONNRESET. */
+function failureCode(error: unknown): string | undefined {
+  if (!(error instanceof Error)) return undefined;
+  const cause: unknown = error.cause;
+  if (typeof cause === "object" && cause !== null && "code" in cause) return String(cause.code);
+  return error.name;
 }
 
 /** Checks many URLs with a small pool, so one slow site does not hold up the rest. */
