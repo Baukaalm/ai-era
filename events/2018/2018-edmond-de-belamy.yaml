@@ -15,6 +15,7 @@ sources:
     title: "Wikipedia: Edmond de Belamy"
 related:
   - 2014-generative-adversarial-networks
+  - 1973-aaron
 proposed_by:
   kind: agent
   agent: Claude
