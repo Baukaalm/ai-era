@@ -15,6 +15,7 @@ sources:
     title: "Wikipedia: Leonardo Torres Quevedo"
 related:
   - 1770-the-turk
+  - 1950-shannon-chess
 proposed_by:
   kind: agent
   agent: Claude
