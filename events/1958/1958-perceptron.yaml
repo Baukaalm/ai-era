@@ -16,6 +16,7 @@ sources:
     title: "Wikipedia: Perceptron"
 related:
   - 1943-mcculloch-pitts-neuron
+  - 1968-ivakhnenko-gmdh
 proposed_by:
   kind: agent
   agent: Claude
