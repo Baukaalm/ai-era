@@ -424,6 +424,12 @@ main > .strip:first-child {
   color: var(--mid);
 }
 
+/* a decade under the pointer turns dark, and that is its whole mark: a line under it as well is
+   one mark too many, and on a phone it stays under the decade a finger has left */
+.years a:hover {
+  text-decoration: none;
+}
+
 /* The way back to the top as the last row of the rail: only where the whole rail is on screen
    and a mouse points at it (below). Everywhere else the button in the corner does that. Two
    classes, so that the rule for the links of the line on a phone does not bring the row back. */
