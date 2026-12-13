@@ -690,6 +690,12 @@ describe("a link to the site shared elsewhere", () => {
     const home = await page(fixtureSite, "");
     expect(meta(home, "og:site_name")).toBe("AI Era");
     expect(meta(home, "og:title")).toBe("The timeline of artificial intelligence since 1700");
+    // in a search result there is no site name beside the title: the title says both
+    expect(text(home.querySelector("title"))).toBe(
+      "AI Era · The timeline of artificial intelligence since 1700",
+    );
+    const inner = await page(fixtureSite, "events/1950-turing-test");
+    expect(text(inner.querySelector("title"))).toMatch(/ · AI Era$/);
     expect(meta(home, "og:type")).toBe("website");
     expect(meta(home, "og:url")).toBe("https://eraofai.org/");
     expect(home.querySelector('meta[name="twitter:card"]')?.getAttribute("content")).toBe(

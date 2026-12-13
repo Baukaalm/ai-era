@@ -65,9 +65,11 @@ const lit =
       );
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = new URL(href(CARD.file), Astro.site).href;
-const pageTitle = title === "AI Era" ? title : `${title} · AI Era`;
 // in a link preview the site's name is shown beside the title, so the title does not repeat it
 const shareTitle = isHome ? "The timeline of artificial intelligence since 1700" : title;
+// The tab and a search result show the title alone, so it carries the name. The front page says
+// what the site is: its name by itself holds none of the words the site is looked for by.
+const pageTitle = isHome ? `AI Era · ${shareTitle}` : `${title} · AI Era`;
 // What search engines for datasets read: the timeline is one openly licensed file.
 const dataset = {
   "@context": "https://schema.org",
