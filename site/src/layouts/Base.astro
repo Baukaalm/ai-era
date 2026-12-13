@@ -6,11 +6,22 @@ import "@fontsource-variable/geist-mono/wght.css";
 import "../styles/global.css";
 import TimeStrip from "../components/TimeStrip.astro";
 import {
+  describeDomain,
+  describeEvent,
+  describeSite,
+  serializeJsonLd,
+  type JsonLd,
+  type Site,
+} from "../lib/structured.ts";
+import {
   DISCUSSIONS_URL,
   FEEDBACK_EMAIL,
   REPOSITORY_URL,
+  SITE_DESCRIPTION,
+  addresses,
   domainHref,
   feedHref,
+  getAdded,
   getTimeline,
   href,
   proposeHref,
@@ -51,7 +62,8 @@ for (const { event } of timeline) {
   for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
 }
 // on an event's page its related events stay lit beside it: the thread it belongs to, to scale
-const here = timeline.find(({ event }) => event.id === currentEvent)?.event;
+const hereEntry = timeline.find(({ event }) => event.id === currentEvent);
+const here = hereEntry?.event;
 const thread = here === undefined ? [] : relatedTo(timeline, here);
 const lit =
   currentDomain === undefined
@@ -69,32 +81,32 @@ const card = new URL(href(CARD.file), Astro.site).href;
 const shareTitle = isHome ? "The timeline of artificial intelligence since 1700" : title;
 // The tab and a search result show the title alone, so it carries the name. The front page says
 // what the site is: its name by itself holds none of the words the site is looked for by.
-const pageTitle = isHome ? `AI Era · ${shareTitle}` : `${title} · AI Era`;
-// What search engines for datasets read: the timeline is one openly licensed file.
-const dataset = {
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  name: "AI Era: a timeline of artificial intelligence since 1700",
-  description,
-  url: canonical,
-  license: "https://creativecommons.org/licenses/by/4.0/",
-  isAccessibleForFree: true,
-  temporalCoverage: `1700/${String(new Date().getUTCFullYear())}`,
-  keywords: [
-    "artificial intelligence",
-    "history",
-    "timeline",
-    ...DOMAINS.map(({ label }) => label),
-  ],
-  creator: { "@type": "Organization", name: "AI Era contributors", url: REPOSITORY_URL },
-  distribution: {
-    "@type": "DataDownload",
-    encodingFormat: "application/json",
-    contentUrl: new URL(href("events.json"), Astro.site).href,
-  },
+// An event's title carries its year too: the year is half of what an event is looked for by.
+const year = here?.date.slice(0, 4);
+const dated = year === undefined || title.includes(year) ? title : `${title} (${year})`;
+const pageTitle = isHome ? `AI Era · ${shareTitle}` : `${dated} · AI Era`;
+// What a search engine reads beside the page: the site and its open dataset on the front page, an
+// article with its sources on an event's page, a list of events on a domain's page.
+const site: Site = {
+  front: addresses(Astro.site).site,
+  repository: REPOSITORY_URL,
+  description: SITE_DESCRIPTION,
+  card,
 };
-// "<" never appears as such, so no text of the page can close the element early
-const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
+const shownDomain = DOMAINS.find((domain) => domain.id === currentDomain);
+const structured: JsonLd[] = isHome
+  ? describeSite(site, new Date().getUTCFullYear())
+  : hereEntry !== undefined
+    ? describeEvent(site, hereEntry.event, await getAdded(hereEntry.file))
+    : shownDomain !== undefined
+      ? describeDomain(
+          site,
+          shownDomain,
+          timeline
+            .filter(({ event }) => event.domains.includes(shownDomain.id))
+            .map(({ event }) => event),
+        )
+      : [];
 ---
 
 <!doctype html>
@@ -140,7 +152,9 @@ const datasetJson = JSON.stringify(dataset).replaceAll("<", "\\u003c");
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
-    {isHome && <script type="application/ld+json" is:inline set:html={datasetJson} />}
+    {structured.map((data) => (
+      <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />
+    ))}
     {/* The site's only script: it applies the chosen theme before the first paint, runs the switch,
         marks the decade on screen in the jump list and runs the search field above a list of
         events. The page works without it. */}

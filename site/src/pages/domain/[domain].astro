@@ -12,11 +12,19 @@ export function getStaticPaths() {
 
 const { domain } = Astro.props;
 const entries = (await getTimeline()).filter(({ event }) => event.domains.includes(domain.id));
+const yearOf = (entry: (typeof entries)[number] | undefined) => entry?.event.date.slice(0, 4);
+const first = yearOf(entries[0]);
+const last = yearOf(entries.at(-1));
+// what a search result shows under the title: the field, how much of it is here and over which years
+const span =
+  first === undefined || last === undefined
+    ? "On the AI Era timeline."
+    : `${String(entries.length)} ${entries.length === 1 ? "event" : "events"} from ${first} to ${last} on the AI Era timeline, each with its sources.`;
 ---
 
 <Base
-  title={domain.label}
-  description={`${domain.label} on the AI Era timeline. ${domain.description}`}
+  title={`${domain.label}: a timeline of artificial intelligence`}
+  description={`${domain.description} ${span}`}
   currentDomain={domain.id}
 >
   <h1 class="statement" slot="statement">

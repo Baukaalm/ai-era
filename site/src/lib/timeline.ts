@@ -86,6 +86,12 @@ function getAddLog(): Promise<Map<string, AddingCommit>> {
   return addLog;
 }
 
+/** When an event's file joined the repository, as git wrote it; nothing in a build without history. */
+export async function getAdded(file: string): Promise<string | undefined> {
+  const date = (await getAddLog()).get(file)?.date;
+  return date === undefined || Number.isNaN(Date.parse(date)) ? undefined : date;
+}
+
 /** The last events to join the timeline, newest first; none where the build has no git history. */
 export async function getRecent(): Promise<Addition[]> {
   return recentlyAdded(await getTimeline(), await getAddLog());

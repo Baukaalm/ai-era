@@ -947,20 +947,94 @@ describe("the site as a whole", () => {
     expect(css).toContain(".years a[aria-current]");
   });
 
+  /** The schema.org descriptions of a page, by their type. */
+  const structured = (document: HTMLElement): Map<string, Record<string, unknown>> =>
+    new Map(
+      document
+        .querySelectorAll('script[type="application/ld+json"]')
+        .map((block) => JSON.parse(block.text) as Record<string, unknown>)
+        .map((data) => [String(data["@type"]), data]),
+    );
+
   it("describes the timeline as an open dataset on the front page and nowhere else", async () => {
-    const home = await page(realSite, "/");
-    const blocks = home.querySelectorAll('script[type="application/ld+json"]');
-    expect(blocks).toHaveLength(1);
-    const dataset = JSON.parse(blocks[0]?.text ?? "") as Record<string, unknown>;
+    const home = structured(await page(realSite, "/"));
+    expect([...home.keys()].sort()).toEqual(["Dataset", "WebSite"]);
+    const dataset = home.get("Dataset");
     expect(dataset).toMatchObject({
-      "@type": "Dataset",
       url: "https://eraofai.org/",
       license: "https://creativecommons.org/licenses/by/4.0/",
       distribution: { contentUrl: "https://eraofai.org/events.json" },
     });
-    expect(String(dataset.temporalCoverage)).toMatch(/^1700\/\d{4}$/);
-    const event = await page(realSite, "/events/1950-turing-test/");
-    expect(event.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
+    expect(String(dataset?.temporalCoverage)).toMatch(/^1700\/\d{4}$/);
+    expect(home.get("WebSite")).toMatchObject({ name: "AI Era", url: "https://eraofai.org/" });
+    for (const route of ["/events/1950-turing-test/", "/domain/language/", "/recent/"]) {
+      expect(structured(await page(realSite, route)).has("Dataset"), route).toBe(false);
+    }
+  });
+
+  it("describes an event to search engines as an article with its sources and its place on the site", async () => {
+    const document = await page(realSite, "/events/2017-transformer/");
+    const data = structured(document);
+    expect([...data.keys()].sort()).toEqual(["Article", "BreadcrumbList"]);
+    const url = "https://eraofai.org/events/2017-transformer/";
+    const article = data.get("Article");
+    expect(article).toMatchObject({
+      headline: text(document.querySelector("h1")),
+      description: text(document.querySelector(".article__summary")),
+      url,
+      mainEntityOfPage: url,
+      temporalCoverage: "2017-06-12",
+      about: ["Language", "Learning"],
+      isPartOf: { "@type": "WebSite", url: "https://eraofai.org/" },
+    });
+    // every source the page shows, and no other
+    const shown = document
+      .querySelectorAll("a[data-source]")
+      .map((link) => link.getAttribute("href"));
+    expect((article?.citation as { url: string }[]).map((source) => source.url)).toEqual(shown);
+    expect(shown.length).toBeGreaterThan(0);
+    // the day the event joined the timeline, where the build knows it
+    expect(Number.isNaN(Date.parse(String(article?.datePublished)))).toBe(false);
+    const crumbs = data.get("BreadcrumbList")?.itemListElement as { name: string; item: string }[];
+    expect(crumbs.map((crumb) => crumb.item)).toEqual([
+      "https://eraofai.org/",
+      "https://eraofai.org/domain/language/",
+      url,
+    ]);
+    expect(crumbs.map((crumb) => crumb.name).slice(0, 2)).toEqual(["AI Era", "Language"]);
+    // the tab and a search result name the year; the card of a shared link keeps the bare title
+    expect(text(document.querySelector("title"))).toBe(
+      "'Attention Is All You Need' introduces the transformer (2017) · AI Era",
+    );
+  });
+
+  it("describes a domain to search engines as a list of its events, and titles it by what it is", async () => {
+    const document = await page(realSite, "/domain/robotics/");
+    const data = structured(document);
+    expect([...data.keys()].sort()).toEqual(["BreadcrumbList", "CollectionPage"]);
+    const list = data.get("CollectionPage")?.mainEntity as {
+      numberOfItems: number;
+      itemListElement: { position: number; url: string }[];
+    };
+    const entries = document.querySelectorAll(".entry");
+    expect(list.numberOfItems).toBe(entries.length);
+    expect(list.itemListElement.map((item) => item.url)).toEqual(
+      entries.map(
+        (entry) => `https://eraofai.org/events/${entry.getAttribute("data-event") ?? ""}/`,
+      ),
+    );
+    expect(list.itemListElement.map((item) => item.position)).toEqual(
+      entries.map((_, index) => index + 1),
+    );
+    expect(text(document.querySelector("title"))).toBe(
+      "Robotics: a timeline of artificial intelligence · AI Era",
+    );
+    const description = document.querySelector('meta[name="description"]')?.getAttribute("content");
+    expect(description).toMatch(
+      new RegExp(
+        `^Machines that sense and act in the physical world\\. ${String(entries.length)} events from \\d{4} to \\d{4} on the AI Era timeline`,
+      ),
+    );
   });
 
   it("ships one inline script, for the theme switch, the decade on screen and the search, and loads only the visit counter", async () => {
