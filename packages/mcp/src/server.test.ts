@@ -81,11 +81,12 @@ afterAll(async () => {
 });
 
 describe("the tools an agent sees", () => {
-  it("offers search_events, get_event and list_domains, all read-only", async () => {
+  it("offers search_events, get_event, get_lineage and list_domains, all read-only", async () => {
     const client = await connect(feedFile);
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([
       "get_event",
+      "get_lineage",
       "list_domains",
       "search_events",
     ]);
@@ -181,6 +182,83 @@ describe("get_event", () => {
     expect(answer.isError).toBe(true);
     expect(answer.data).toMatchObject({ error: "not_found", id: "1900-no-such-event" });
     expect(answer.data.message).toContain("search_events");
+  });
+});
+
+describe("get_lineage", () => {
+  interface Step extends FoundEvent {
+    distance: number;
+    via: string;
+  }
+  interface Side {
+    total: number;
+    returned: number;
+    events: Step[];
+  }
+  const ids = (side: Side) => side.events.map((event) => event.id);
+
+  it("returns what stands behind an event and what followed it, with sources", async () => {
+    const client = await connect(feedFile);
+    const answer = await call(client, "get_lineage", { id: "2017-transformer" });
+    expect(answer.isError).toBe(false);
+    expect(answer.data.event).toMatchObject({ id: "2017-transformer", date: "2017-06-12" });
+    expect(answer.data.depth).toBe(1);
+    const before = answer.data.before as Side;
+    const after = answer.data.after as Side;
+    // the link to LSTM is written in the transformer, the one from seq2seq in the older event
+    expect(ids(before)).toEqual(expect.arrayContaining(["1997-lstm", "2014-sequence-to-sequence"]));
+    expect(ids(after)).toEqual(
+      expect.arrayContaining([
+        "2018-gpt-1",
+        "2018-bert",
+        "2020-vision-transformer",
+        "2022-chatgpt",
+      ]),
+    );
+    for (const step of before.events) expect(step.date < "2017-06-12").toBe(true);
+    for (const step of after.events) expect(step.date > "2017-06-12").toBe(true);
+    for (const side of [before, after]) {
+      expect(side.returned).toBe(side.events.length);
+      expect(side.total).toBe(side.events.length);
+      expect(side.events.map((step) => step.date)).toEqual(
+        side.events.map((step) => step.date).sort(),
+      );
+      for (const step of side.events) {
+        expect(step).toMatchObject({ distance: 1, via: "2017-transformer" });
+        expect(step.sources.length).toBeGreaterThan(0);
+        expect(step.url).toBe(`${SITE}events/${step.id}/`);
+      }
+    }
+    expect(JSON.parse(answer.text)).toEqual(answer.data);
+  });
+
+  it("follows the links further with depth, each event reached through a nearer one", async () => {
+    const client = await connect(feedFile);
+    const near = await call(client, "get_lineage", { id: "2022-chatgpt" });
+    const far = await call(client, "get_lineage", { id: "2022-chatgpt", depth: 3 });
+    const nearBefore = near.data.before as Side;
+    const farBefore = far.data.before as Side;
+    expect(far.data.depth).toBe(3);
+    expect(farBefore.total).toBeGreaterThan(nearBefore.total);
+    expect(ids(farBefore)).toEqual(expect.arrayContaining(ids(nearBefore)));
+    const reached = new Set(["2022-chatgpt", ...ids(farBefore)]);
+    for (const step of farBefore.events) {
+      expect(step.distance).toBeGreaterThanOrEqual(1);
+      expect(step.distance).toBeLessThanOrEqual(3);
+      expect(reached.has(step.via)).toBe(true);
+      expect(step.date < "2022-11-30").toBe(true);
+    }
+    expect(farBefore.events.some((step) => step.distance > 1)).toBe(true);
+  });
+
+  it("says not_found for an unknown id and refuses a depth above 3", async () => {
+    const client = await connect(feedFile);
+    const missing = await call(client, "get_lineage", { id: "1900-no-such-event" });
+    expect(missing.isError).toBe(true);
+    expect(missing.data).toMatchObject({ error: "not_found", id: "1900-no-such-event" });
+    const deep = await call(client, "get_lineage", { id: "2022-chatgpt", depth: 4 });
+    expect(deep.isError).toBe(true);
+    expect(deep.text).toContain("depth");
   });
 });
 

@@ -223,6 +223,7 @@ describe("the write tools an agent sees", () => {
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([
       "get_event",
+      "get_lineage",
       "list_domains",
       "propose_edit",
       "propose_event",

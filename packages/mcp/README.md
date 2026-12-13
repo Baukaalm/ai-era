@@ -2,7 +2,8 @@
 
 MCP server for [AI Era](https://eraofai.org/), an open timeline of how artificial
 intelligence developed since 1700. It lets an AI agent search the timeline, read events with
-their sources, and propose a new event or a correction as a pull request that a person reviews.
+their sources, trace what led to an event and what followed from it, and propose a new event or a
+correction as a pull request that a person reviews.
 
 ## Use
 
@@ -24,10 +25,18 @@ Claude Code: `claude mcp add ai-era -- npx -y ai-era-mcp`.
 | --------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `search_events` | `query?`, `domain?`, `year_from?`, `year_to?`, `limit?` (1 to 50, default 20) | `{ total, returned, events[] }`; with words the best match comes first, otherwise the oldest |
 | `get_event`     | `id`                                                                          | the event, or `{ error: "not_found" }`                                                       |
+| `get_lineage`   | `id`, `depth?` (1 to 3, default 1)                                            | `{ event, depth, before, after }`: what the event stands on and what followed from it        |
 | `list_domains`  | none                                                                          | the domains with descriptions and event counts                                               |
 
 An event carries `id`, `date`, `title`, `summary`, `domains`, `sources`, `related`, `proposed_by`
 and `url`, the address of its page.
+
+`get_lineage` follows the links between events (`related`, read both ways) away from the event
+in each direction of time. `before` and `after` are `{ total, returned, events[] }`, oldest first,
+at most 25 events each, the nearest ones; every event there also carries `distance`, the number
+of links from the event asked about, and `via`, the id of the event it was reached through. A
+link says that people reviewing the timeline judged two events directly connected; it is not
+proof that one caused the other.
 
 The server reads the timeline's `events.json` once per session and searches it in memory. When
 the file cannot be read, a tool answers `{ error: "timeline_unavailable" }` with the reason, and
