@@ -475,12 +475,60 @@ main > .strip:first-child {
     /* the first link keeps its padding for a thumb and still starts at the edge of the text,
        whichever decade a search has left first */
     margin-left: -0.5rem;
-    /* room for the last decade to come out from under the fade */
-    padding: 0 2.5rem 0 0;
+    padding: 0;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    /* the line fades at the right edge: there is more that way */
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    /* a finger that lands on the line moves the line, however slanted its stroke: without this
+       a stroke a little off level scrolls the page, and the line seems stuck */
+    touch-action: pan-x pinch-zoom;
+  }
+
+  /* The line fades at the right edge: there is more that way. The fade is the last item of the
+     line and stays at that edge; at the end of the line it is the room the last decade comes
+     out into. */
+  .years ol::after {
+    content: "";
+    position: sticky;
+    right: 0;
+    flex: none;
+    width: 2.5rem;
+    background: linear-gradient(to right, transparent, var(--bg) 60%);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: var(--bar);
+    text-align: right;
+    color: var(--mid);
+    pointer-events: none;
+  }
+
+  /* An arrow on the fade says the same in a word, and leaves once the line has reached its end.
+     Only where the browser can tell how far the line has moved: elsewhere the arrow would stay
+     at the end, and on a line short enough to fit, pointing at nothing. */
+  @supports (animation-timeline: scroll()) {
+    .years ol::after {
+      content: "→";
+      opacity: 0;
+      animation-name: years-more;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    /* a rule of its own: the minifier would fold a timeline into the animation shorthand, which
+       Chrome then drops */
+    .years > * > ol::after {
+      animation-timeline: scroll(nearest inline);
+    }
+
+    @keyframes years-more {
+      0%,
+      92% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
   }
 
   .years li {
