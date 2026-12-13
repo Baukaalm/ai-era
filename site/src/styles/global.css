@@ -263,6 +263,11 @@ main > .strip:first-child {
   font-size: 0.9375rem;
 }
 
+/* when the last event joined: a line of its own under the count of events */
+.strip__added {
+  display: block;
+}
+
 .strip__note a,
 .guide a {
   text-decoration: underline;

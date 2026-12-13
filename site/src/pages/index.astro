@@ -37,10 +37,12 @@ const events = (count: number): string => `${count} ${count === 1 ? "event" : "e
     {lastAdded !== undefined && (
       <>
         {" "}
-        <a href={recentHref()} data-last-added>
-          Last added on {formatDate(dayOf(lastAdded))}
-        </a>
-        .
+        <span class="strip__added">
+          <a href={recentHref()} data-last-added>
+            Last added on {formatDate(dayOf(lastAdded))}
+          </a>
+          .
+        </span>
       </>
     )}
   </p>
