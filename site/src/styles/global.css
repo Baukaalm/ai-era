@@ -630,13 +630,40 @@ main > .strip:first-child {
   letter-spacing: -0.015em;
 }
 
+/* The whole entry opens its event, not the title alone: the link is stretched over the row. The
+   title is underlined like the links of the statement above, faintly: a finger has no hover to
+   find a link with. */
+.entry {
+  position: relative;
+}
+
+.entry__title a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.entry__title a {
+  text-decoration: underline;
+  text-decoration-color: var(--mid);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.entry:hover .entry__title a {
+  text-decoration-color: var(--fg);
+}
+
 .entry__summary {
   max-width: var(--measure);
   margin: 0;
   color: var(--text);
 }
 
+/* the domains are links of their own, above the stretched one */
 .entry__meta {
+  position: relative;
+  width: fit-content;
   margin: 0.6rem 0 0;
 }
 
