@@ -8,6 +8,8 @@ summary: The Council of Europe's Framework Convention on Artificial Intelligence
 domains:
   - policy-safety
 sources:
+  - url: https://www.coe.int/en/web/portal/-/council-of-europe-opens-first-ever-global-treaty-on-ai-for-signature
+    title: "Council of Europe: Council of Europe opens first ever global treaty on AI for signature"
   - url: https://en.wikipedia.org/wiki/Framework_Convention_on_Artificial_Intelligence
     title: "Wikipedia: Framework Convention on Artificial Intelligence"
 related:

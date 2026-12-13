@@ -8,6 +8,8 @@ summary: Marvin Minsky and Seymour Papert prove that single-layer perceptrons ca
 domains:
   - learning
 sources:
+  - url: https://mitpress.mit.edu/9780262534772/perceptrons/
+    title: "MIT Press: Minsky and Papert, Perceptrons: An Introduction to Computational Geometry"
   - url: https://en.wikipedia.org/wiki/Perceptrons_(book)
     title: "Wikipedia: Perceptrons (book)"
 related:

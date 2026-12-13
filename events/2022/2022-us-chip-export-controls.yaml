@@ -9,6 +9,9 @@ domains:
   - policy-safety
   - hardware
 sources:
+  - url: https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor
+    title: "Federal Register: Implementation of Additional Export Controls: Certain Advanced Computing
+      and Semiconductor Manufacturing Items"
   - url: https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China
     title: "Wikipedia: United States New Export Controls on Advanced Computing and Semiconductors to
       China"

@@ -9,6 +9,8 @@ summary: "OpenAI replaces the separate models in ChatGPT with one system that de
 domains:
   - language
 sources:
+  - url: https://openai.com/index/introducing-gpt-5/
+    title: "OpenAI: Introducing GPT-5"
   - url: https://en.wikipedia.org/wiki/GPT-5
     title: "Wikipedia: GPT-5"
 related:

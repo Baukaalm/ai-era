@@ -8,6 +8,9 @@ summary: Executive Order 14110 requires developers of the most powerful models t
 domains:
   - policy-safety
 sources:
+  - url: https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence
+    title: "Federal Register: Executive Order 14110, Safe, Secure, and Trustworthy Development and Use
+      of Artificial Intelligence"
   - url: https://en.wikipedia.org/wiki/Executive_Order_14110
     title: "Wikipedia: Executive Order 14110"
 proposed_by:

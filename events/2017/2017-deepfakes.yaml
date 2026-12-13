@@ -9,6 +9,9 @@ domains:
   - arts-media
   - policy-safety
 sources:
+  - url: https://techcrunch.com/2018/02/07/deepfakes-fake-porn-reddit-twitter-ban/
+    title: "TechCrunch: Reddit bans 'involuntary porn' communities that trade AI-generated celebrity
+      videos"
   - url: https://en.wikipedia.org/wiki/Deepfake
     title: "Wikipedia: Deepfake"
 related:

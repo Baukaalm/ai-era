@@ -8,6 +8,8 @@ summary: The Association for Computing Machinery gives its highest honour for 20
 domains:
   - learning
 sources:
+  - url: https://www.acm.org/media-center/2019/march/turing-award-2018
+    title: "ACM: Fathers of the Deep Learning Revolution Receive ACM A.M. Turing Award"
   - url: https://en.wikipedia.org/wiki/Turing_Award
     title: "Wikipedia: Turing Award"
 related:
