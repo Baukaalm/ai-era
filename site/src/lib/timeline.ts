@@ -5,7 +5,6 @@ import { eventsRoot } from "../content.config.ts";
 import type { Addresses } from "./markdown.ts";
 import {
   describeProvenance,
-  fetchMergedPullRequests,
   readAddLog,
   type AddingCommit,
   type Provenance,
@@ -124,15 +123,10 @@ export function feedHref(): string {
 
 let provenance: Promise<(entry: TimelineEntry) => Provenance> | undefined;
 
-/** Who proposed an event and which human let it into the timeline. */
+/** Who proposed an event on its own, and the commit that added it to the timeline. */
 export function getProvenance(): Promise<(entry: TimelineEntry) => Provenance> {
-  provenance ??= Promise.all([
-    getAddLog(),
-    fetchMergedPullRequests(REPOSITORY, process.env.GITHUB_TOKEN),
-  ]).then(
-    ([commits, pullRequests]) =>
-      (entry) =>
-        describeProvenance(entry.event.proposed_by, commits.get(entry.file), pullRequests),
+  provenance ??= getAddLog().then(
+    (commits) => (entry) => describeProvenance(entry.event.proposed_by, commits.get(entry.file)),
   );
   return provenance;
 }

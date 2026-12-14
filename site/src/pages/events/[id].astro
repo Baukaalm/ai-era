@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import { formatDate, hostOf } from "../../lib/format.ts";
 import {
-  REPOSITORY_URL,
   discussUrl,
   discussionsSearchUrl,
   domainHref,
@@ -33,6 +32,13 @@ const thread = timeline
   .map((other) => other.event)
   .filter((other) => other.id === event.id || related.includes(other));
 const provenance = (await getProvenance())(entry);
+// the sentence over the actions of an event's footer
+const howItGotHere = [
+  provenance.proposer === undefined ? undefined : `Proposed by ${provenance.proposer}.`,
+  provenance.route ?? "Its history is not available in this build.",
+]
+  .filter((part) => part !== undefined)
+  .join(" ");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -122,23 +128,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     }
 
     <footer class="entry-foot" data-provenance>
-      {
-        provenance.route ? (
-          <p class="entry-foot__route" data-route>
-            {provenance.route}
-            {provenance.pullRequest !== undefined && (
-              <>
-                {" "}
-                <a href={`${REPOSITORY_URL}/pull/${provenance.pullRequest}`}>See the review</a>.
-              </>
-            )}
-          </p>
-        ) : (
-          <p class="entry-foot__route" data-route>
-            Its history is not available in this build.
-          </p>
-        )
-      }
+      {/* Who proposed the event on its own and who added it to the timeline, on one line: the footer
+          stays quiet, and a reader of one page still sees both. The maintainer's work with an
+          assistant is his own, so only another agent is named */}
+      <p class="entry-foot__route" data-route>{howItGotHere}</p>
       <p class="actions">
         <a href={discussUrl(event, canonical)} data-action="discuss">Discuss this event</a>
         <a href={discussionsSearchUrl(event.id)}>Existing discussions</a>
