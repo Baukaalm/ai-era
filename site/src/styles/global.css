@@ -176,6 +176,18 @@ a:focus-visible {
   color: var(--mid);
 }
 
+/* The two sentences break after the first only where each fits on one line. On a narrower screen
+   the paragraph wraps by itself, and the forced break cut it mid-flow */
+.promise br {
+  display: none;
+}
+
+@media (min-width: 64.001rem) {
+  .promise br {
+    display: inline;
+  }
+}
+
 /* The time strip: 1700 to this year, drawn to scale. One stroke is one event. */
 
 /* No margin above: the strip follows the words over it closely, and its own height already
@@ -847,7 +859,7 @@ main > .strip:first-child {
   margin: 0;
 }
 
-/* what the event's page holds beyond the list; the arrow is the row's, which opens it whole */
+/* what the event's page holds beyond the list; the row opens it whole */
 .entry__inside {
   grid-area: inside;
   margin: 0;

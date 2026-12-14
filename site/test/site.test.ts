@@ -73,14 +73,14 @@ describe("the timeline (brief, criterion 2)", () => {
     const home = await page(fixtureSite, "");
     // sources and related events are what the list leaves for the event's page
     expect(home.querySelectorAll(".entry [data-inside]").map((inside) => text(inside))).toEqual([
-      "1 source · 1 related event →",
-      "2 sources · 1 related event →",
-      "1 source →",
+      "1 source · 1 related event",
+      "2 sources · 1 related event",
+      "1 source",
     ]);
     // related events are counted over the whole timeline, also where the list shows one domain
     const vision = await page(fixtureSite, "domain/vision");
     expect(vision.querySelectorAll(".entry [data-inside]").map((inside) => text(inside))).toEqual([
-      "1 source →",
+      "1 source",
     ]);
     // the paragraph stays whole in the page and is cut on screen, two lines on a phone
     const css = await styles(fixtureSite);
@@ -951,6 +951,14 @@ describe("the site as a whole", () => {
       "An open timeline of artificial intelligence, from its origins in 1700 to today. Every event is sourced.",
       "People and AI agents can propose events. All submissions are reviewed by the community before publication.",
     ]);
+    // where the screen is too narrow for a line each, the break is taken away and the paragraph reads
+    // on, with a space between the two sentences
+    expect(text(promise).replace(/\s+/g, " ")).toBe(
+      "An open timeline of artificial intelligence, from its origins in 1700 to today. Every event is sourced. People and AI agents can propose events. All submissions are reviewed by the community before publication.",
+    );
+    const css = await styles(fixtureSite);
+    expect(css).toMatch(/\.promise br\{display:none\}/);
+    expect(css).toMatch(/@media \(width>=64\.001rem\)\{[^@]*\.promise br\{display:inline\}/);
     expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
   });
 
