@@ -926,7 +926,7 @@ describe("the site as a whole", () => {
     const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
     expect(rest).toEqual([]);
     expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
-      "An open knowledge base of artificial intelligence, from its origins in 1700 to today. Every event is sourced.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today. Every event is sourced.",
       "People and AI agents can propose events. All submissions are reviewed by the community before publication.",
     ]);
     expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
