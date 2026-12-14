@@ -937,16 +937,18 @@ main > .strip:first-child {
   color: var(--mid);
 }
 
-.provenance p {
-  margin: 0.65rem 0 0;
-  color: var(--text);
+/* Who added the entry and what a reader can do with it: one quiet block under the sources. */
+.entry-foot {
+  margin: 2.5rem 0 0;
 }
 
-.provenance p + p {
-  margin-top: 0.15rem;
+.entry-foot__route {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--mid);
 }
 
-.provenance a,
+.entry-foot__route a,
 .lost a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -957,14 +959,14 @@ main > .strip:first-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.75rem;
-  margin: 3rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
 .neighbours {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  margin: 3.5rem 0 0;
+  margin: 3rem 0 0;
   border-top: 1px solid var(--fg);
 }
 
@@ -1141,6 +1143,25 @@ main > .strip:first-child {
 @media (max-width: 44rem) {
   .page {
     padding: 0 0.5rem;
+  }
+
+  /* one action per row, each a full tap target, ruled like the lists above */
+  .actions {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .actions a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .neighbours {
+    margin-top: 2rem;
   }
 
   .statement {

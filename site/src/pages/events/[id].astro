@@ -107,11 +107,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       )
     }
 
-    <section class="provenance" aria-labelledby="provenance" data-provenance>
-      <h2 id="provenance">How this entry got here</h2>
+    <footer class="entry-foot" data-provenance>
       {
         provenance.route ? (
-          <p data-route>
+          <p class="entry-foot__route" data-route>
             {provenance.route}
             {provenance.pullRequest !== undefined && (
               <>
@@ -121,16 +120,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
             )}
           </p>
         ) : (
-          <p data-route>Its history is not available in this build.</p>
+          <p class="entry-foot__route" data-route>
+            Its history is not available in this build.
+          </p>
         )
       }
-    </section>
-
-    <p class="actions">
-      <a href={discussUrl(event, canonical)} data-action="discuss">Discuss this event</a>
-      <a href={discussionsSearchUrl(event.id)}>Existing discussions</a>
-      <a href={editUrl(file)} data-action="edit">Correct or extend it on GitHub</a>
-    </p>
+      <p class="actions">
+        <a href={discussUrl(event, canonical)} data-action="discuss">Discuss this event</a>
+        <a href={discussionsSearchUrl(event.id)}>Existing discussions</a>
+        <a href={editUrl(file)} data-action="edit">Correct or extend it on GitHub</a>
+      </p>
+    </footer>
 
     <nav class="neighbours" aria-label="Neighbouring events">
       <div>
