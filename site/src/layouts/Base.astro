@@ -171,6 +171,24 @@ const structured: JsonLd[] = isHome
           if (sessionStorage.getItem("drawn")) root.dataset.drawn = "";
           else sessionStorage.setItem("drawn", "1");
         } catch {}
+        // A page opened at an anchor is scrolled there before its fonts arrive; then the lines
+        // wrap anew and the anchor moves down the page. Once the fonts are in, go to it again,
+        // unless the reader has taken the page into their own hands.
+        if (location.hash.length > 1 && document.fonts) {
+          let taken = false;
+          const take = () => {
+            taken = true;
+          };
+          for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+            addEventListener(type, take, { once: true, passive: true });
+          }
+          document.fonts.ready.then(() => {
+            if (taken) return;
+            try {
+              document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+            } catch {}
+          });
+        }
         const shown = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
         addEventListener("DOMContentLoaded", () => {
           const button = document.querySelector("[data-theme-switch]");
@@ -194,6 +212,8 @@ const structured: JsonLd[] = isHome
         addEventListener("DOMContentLoaded", () => {
           const rail = document.querySelector(".years ol");
           if (!rail || !("IntersectionObserver" in window)) return;
+          // from here the script marks the decade on screen, and the stylesheet's own mark steps back
+          rail.dataset.marked = "";
           const links = new Map();
           for (const link of rail.querySelectorAll("a")) links.set(link.hash.slice(1), link);
           const onScreen = new Set();

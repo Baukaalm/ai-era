@@ -103,6 +103,7 @@ a:focus-visible {
 
 .head__name {
   margin: 0;
+  white-space: nowrap;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -111,6 +112,7 @@ a:focus-visible {
 .head__links {
   display: flex;
   gap: 1.5rem;
+  white-space: nowrap;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -547,7 +549,9 @@ main > .strip:first-child {
   font-weight: 700;
 }
 
-.years a:target-current {
+/* Only where the script has not taken the list over (it marks it with data-marked): the two do
+   not agree at the edge of a decade, and two decades stood marked at once. */
+.years ol:not([data-marked]) a:target-current {
   color: var(--fg);
   font-weight: 700;
 }
@@ -769,6 +773,11 @@ main > .strip:first-child {
   column-gap: 0.75rem;
   align-items: baseline;
   padding: 0.8rem 0 0.95rem;
+}
+
+/* the search hides an entry with the attribute, and a grid would show it again */
+.entry[hidden] {
+  display: none;
 }
 
 /* a line between two entries on screen: a search hides some, and the first one left has none */
@@ -1286,6 +1295,18 @@ main > .strip:first-child {
   letter-spacing: 0;
 }
 
+/* Fewer years fit over a strip narrower than a desktop's: the set counted for it. A tablet's
+   strip is in this too: there a year is wider than the room the desktop set leaves it. */
+@media (max-width: 64rem) {
+  .strip__year:not(.strip__year--wide) {
+    display: block;
+  }
+
+  .strip__year:not(.strip__year--narrow) {
+    display: none;
+  }
+}
+
 @media (max-width: 44rem) {
   .page {
     padding: 0 0.5rem;
@@ -1397,15 +1418,6 @@ main > .strip:first-child {
     text-align: left;
   }
 
-  /* fewer years fit over a narrow strip: the set counted for it */
-  .strip__year:not(.strip__year--wide) {
-    display: block;
-  }
-
-  .strip__year:not(.strip__year--narrow) {
-    display: none;
-  }
-
   /* 1700, 1800, 1900 and "today": the rest would collide */
   .strip__scale span:nth-child(even):not(:last-child),
   .strip__scale span:nth-last-child(2) {
@@ -1430,5 +1442,22 @@ main > .strip:first-child {
 
   .decade__year {
     position: static;
+  }
+}
+
+/* The smallest phones, 320 pixels wide: the head stays one line */
+@media (max-width: 22.5rem) {
+  .head {
+    gap: 0.75rem;
+  }
+
+  .head__links {
+    gap: 0.75rem;
+  }
+
+  /* a year is set smaller, to keep the room counted for a phone's strip */
+  .strip__year {
+    padding: 0 0.2em;
+    font-size: 0.6875rem;
   }
 }

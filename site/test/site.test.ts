@@ -85,6 +85,8 @@ describe("the timeline (brief, criterion 2)", () => {
     // the paragraph stays whole in the page and is cut on screen, two lines on a phone
     const css = await styles(fixtureSite);
     expect(css).toMatch(/\.entry__summary\{[^}]*-webkit-line-clamp:1/);
+    // an entry is a grid, and the search hides entries with the attribute: it must still hide them
+    expect(css).toMatch(/\.entry\[hidden\]\{display:none\}/);
     expect(css).toMatch(/@media \(width<=44rem\)\{.*\.entry__summary\{[^}]*-webkit-line-clamp:2/s);
   });
 
@@ -212,6 +214,24 @@ describe("the timeline (brief, criterion 2)", () => {
     // a finger drags along the strip without stopping the page from scrolling
     expect(css).toMatch(/\.strip__go\{[^}]*touch-action:pan-y/);
     expect(css).toMatch(/\.strip__label\{[^}]*text-overflow:ellipsis/);
+  });
+
+  it("keeps what a regression pass of the site found (14 December 2026)", async () => {
+    const home = await page(fixtureSite, "");
+    const script = text(home.querySelector("head script:not([src]):not([type])"));
+    const css = await styles(fixtureSite);
+    // a page opened at an anchor goes to it again once its fonts are in: the lines wrap anew
+    expect(script).toContain("document.fonts.ready");
+    expect(script).toContain("scrollIntoView");
+    // one decade is marked at a time: the stylesheet's own mark steps back when the script runs
+    expect(script).toContain('rail.dataset.marked = ""');
+    expect(css).toContain(".years ol:not([data-marked]) a:target-current");
+    // a tablet's strip takes the sparse set of years, as a phone's does: a year is too wide there
+    expect(css).toMatch(
+      /@media \(width<=64rem\)\{[^@]*\.strip__year:not\(\.strip__year--narrow\)\{display:none\}/,
+    );
+    // the head stays one line on the smallest phone
+    expect(css).toMatch(/\.head__name\{[^}]*white-space:nowrap/);
   });
 
   it("lights only the strokes of the chosen domain", async () => {

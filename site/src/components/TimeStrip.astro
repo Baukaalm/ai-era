@@ -43,8 +43,9 @@ const thread =
         till: Math.max(hereAt, ...tied.map((stroke) => stroke.at)),
       };
 // A year takes room, and strokes can stand a pixel apart: from left to right a year is written
-// only if it clears the one before it and the event's own stroke. A phone's strip is a third as
-// wide, so it has a longer measure, in percent of the strip.
+// only if it clears the one before it and the event's own stroke. The strip of a phone or a
+// tablet (up to 64rem, in global.css) is narrower, so it has a longer measure, in percent of the
+// strip.
 const clear = (room: number): Set<number> => {
   const shown = new Set<number>();
   let last = -Infinity;
