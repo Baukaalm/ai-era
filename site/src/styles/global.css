@@ -837,21 +837,6 @@ main > .strip:first-child {
   text-decoration-color: var(--fg);
 }
 
-/* An event the reader has already opened steps back to the colour of the notes, so the events still
-   unread stand out in a long list; the row's hover brings the colour back. Only colours may follow
-   :visited, and the page cannot read them: the browser keeps the history to itself */
-.entry__title a:visited,
-.related a[data-related]:visited,
-.neighbours a:visited .neighbours__title {
-  color: var(--mid);
-}
-
-.entry:hover .entry__title a:visited,
-.related a[data-related]:visited:hover,
-.neighbours a:visited:hover .neighbours__title {
-  color: var(--fg);
-}
-
 /* The paragraph is whole in the page, for the search and for a reader without styles, and cut
    to its first line on screen: the list is for finding an event, its page for reading it. */
 .entry__summary {

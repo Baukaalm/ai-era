@@ -90,13 +90,6 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(css).toMatch(/@media \(width<=44rem\)\{.*\.entry__summary\{[^}]*-webkit-line-clamp:2/s);
   });
 
-  it("steps an event the reader has opened back to the colour of the notes, and leaves the strip alone", async () => {
-    // only colours may follow :visited, and the page cannot read them: the browser keeps the history
-    const css = await styles(fixtureSite);
-    expect(css).toMatch(/\.entry__title a:visited[^{}]*\{color:var\(--mid\)\}/);
-    expect(css).not.toMatch(/strip__tick:visited/);
-  });
-
   it("lists events oldest first", async () => {
     const home = await page(fixtureSite, "");
     expect(ids(home)).toEqual(["1950-turing-test", "1956-dartmouth-workshop", "2012-alexnet"]);
