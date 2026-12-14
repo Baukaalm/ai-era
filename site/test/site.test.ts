@@ -919,11 +919,16 @@ describe("the site as a whole", () => {
     }
   });
 
-  it("says how events are sourced and reviewed under the heading, before the strip", async () => {
+  it("says what the site is and how events are sourced and reviewed under the heading, before the strip", async () => {
     const home = await page(realSite, "/");
     const promise = home.querySelector("main h1 + p.promise");
-    expect(text(promise)).toContain("Every event cites its sources");
-    expect(text(promise)).toContain("a person reviews each one before it is published");
+    // two lines in one paragraph: what the site is, then who proposes and who reviews
+    const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
+    expect(rest).toEqual([]);
+    expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
+      "An open knowledge base of artificial intelligence, from its origins in 1700 to today. Every event is sourced.",
+      "People and AI agents can propose events. All submissions are reviewed by the community before publication.",
+    ]);
     expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
   });
 

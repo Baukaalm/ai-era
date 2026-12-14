@@ -29,8 +29,11 @@ const events = (count: number): string => `${count} ${count === 1 ? "event" : "e
     <span class="statement--plain">1700 to today.</span>
   </h1>
   <p class="promise" slot="statement">
-    Every event cites its sources. People and AI agents propose events; a person reviews each one
-    before it is published.
+    An open knowledge base of artificial intelligence, from its origins in 1700 to today. Every
+    event is sourced.
+    <br />
+    People and AI agents can propose events. All submissions are reviewed by the community before
+    publication.
   </p>
   <p class="strip__note" slot="strip-note">
     {events(before1800)} before 1800. {events(since2000)} since 2000.

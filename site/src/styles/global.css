@@ -167,9 +167,9 @@ a:focus-visible {
   text-decoration-thickness: 0.09em;
 }
 
-/* Why the timeline can be trusted, said before the first event rather than after the last */
+/* What the site is and why the timeline can be trusted, said before the first event rather than
+   after the last. As wide as the page, like the strip under it */
 .promise {
-  max-width: 34em;
   margin: 1.5rem 0 0;
   font-size: 1.125rem;
   line-height: 1.4;
