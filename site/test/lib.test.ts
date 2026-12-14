@@ -10,12 +10,7 @@ import {
   hostOf,
   positionOnScale,
 } from "../src/lib/format.ts";
-import {
-  describeProvenance,
-  fetchMergedPullRequests,
-  parseAddLog,
-  type MergedPullRequest,
-} from "../src/lib/provenance.ts";
+import { describeProvenance, parseAddLog } from "../src/lib/provenance.ts";
 import { atomFeed, groupByDay, recentlyAdded } from "../src/lib/recent.ts";
 
 describe("formatDate", () => {
@@ -99,7 +94,6 @@ describe("parseAddLog", () => {
       sha: "aaa1111111",
       author: "Someone",
       date: "2026-12-05T23:30:00+05:00",
-      pullRequest: 7,
     });
   });
 });
@@ -165,103 +159,39 @@ describe("what joined the timeline lately", () => {
 });
 
 describe("describeProvenance", () => {
-  const pullRequests = new Map<number, MergedPullRequest>([
-    [7, { number: 7, author: "some-agent-runner", mergedBy: "Baukaalm" }],
-  ]);
   const commits = parseAddLog(log);
 
-  it("names the agent, the pull request and the person who merged it", () => {
+  it("names an agent that proposed an event on its own, and the commit that added it", () => {
     expect(
       describeProvenance(
-        { kind: "agent", agent: "Claude" },
+        { kind: "agent", agent: "Megan" },
         commits.get("events/1966/1966-eliza.yaml"),
-        pullRequests,
       ),
     ).toEqual({
-      proposer: "the AI agent Claude",
-      route: "Pull request #7 by @some-agent-runner, reviewed and merged by @Baukaalm.",
-      pullRequest: 7,
+      proposer: "the AI agent Megan",
+      route: "Added to the timeline by Someone.",
       commit: "aaa1111",
     });
   });
 
-  it("falls back to the commit author for an event committed directly", () => {
+  it("names only who added the events a person proposed or the maintainer wrote with an assistant", () => {
     expect(
       describeProvenance(
-        { kind: "human" },
-        commits.get("events/1950/1950-turing-test.yaml"),
-        pullRequests,
+        { kind: "agent", agent: "Claude" },
+        commits.get("events/1966/1966-eliza.yaml"),
       ),
-    ).toEqual({
-      proposer: "a person",
-      route: "Added to the timeline by Bauyrzhan.",
-      commit: "bbb2222",
-    });
-  });
-
-  it("still names the pull request when GitHub could not be asked who merged it", () => {
-    const provenance = describeProvenance(
-      { kind: "human" },
-      commits.get("events/1966/1966-eliza.yaml"),
-      new Map(),
-    );
-    expect(provenance.route).toBe("Pull request #7 by Someone, merged after review.");
-    expect(provenance.pullRequest).toBe(7);
+    ).toEqual({ route: "Added to the timeline by Someone.", commit: "aaa1111" });
+    expect(
+      describeProvenance({ kind: "human" }, commits.get("events/1950/1950-turing-test.yaml")),
+    ).toEqual({ route: "Added to the timeline by Bauyrzhan.", commit: "bbb2222" });
   });
 
   it("says only who proposed the event when there is no history", () => {
-    expect(describeProvenance({ kind: "human" }, undefined, pullRequests)).toEqual({
-      proposer: "a person",
+    expect(describeProvenance({ kind: "agent", agent: "Megan" }, undefined)).toEqual({
+      proposer: "the AI agent Megan",
     });
-  });
-});
-
-describe("fetchMergedPullRequests", () => {
-  it("does not call GitHub without a token", async () => {
-    let called = false;
-    const fakeFetch = (() => {
-      called = true;
-      return Promise.resolve(new Response("{}"));
-    }) as typeof fetch;
-    expect(await fetchMergedPullRequests("Baukaalm/ai-era", undefined, fakeFetch)).toEqual(
-      new Map(),
-    );
-    expect(called).toBe(false);
-  });
-
-  it("reads every page of merged pull requests", async () => {
-    const pages = [
-      {
-        pageInfo: { hasNextPage: true, endCursor: "c1" },
-        nodes: [{ number: 1, author: { login: "ann" }, mergedBy: { login: "Baukaalm" } }],
-      },
-      {
-        pageInfo: { hasNextPage: false, endCursor: null },
-        nodes: [
-          { number: 2, author: { login: "bot" }, mergedBy: { login: "Baukaalm" } },
-          { number: 3, author: null, mergedBy: { login: "Baukaalm" } },
-        ],
-      },
-    ];
-    const cursors: unknown[] = [];
-    const fakeFetch = ((_url: string, init: RequestInit) => {
-      const { variables } = JSON.parse(String(init.body)) as { variables: { after: unknown } };
-      cursors.push(variables.after);
-      const page = pages[cursors.length - 1];
-      return Promise.resolve(
-        new Response(JSON.stringify({ data: { repository: { pullRequests: page } } })),
-      );
-    }) as typeof fetch;
-    const merged = await fetchMergedPullRequests("Baukaalm/ai-era", "token", fakeFetch);
-    expect(cursors).toEqual([null, "c1"]);
-    expect([...merged.values()]).toEqual([
-      { number: 1, author: "ann", mergedBy: "Baukaalm" },
-      { number: 2, author: "bot", mergedBy: "Baukaalm" },
-    ]);
-  });
-
-  it("returns nothing, and does not throw, when GitHub is unreachable", async () => {
-    const fakeFetch = (() => Promise.reject(new Error("offline"))) as typeof fetch;
-    expect(await fetchMergedPullRequests("Baukaalm/ai-era", "token", fakeFetch)).toEqual(new Map());
+    // and says nothing about the other events
+    expect(describeProvenance({ kind: "human" }, undefined)).toEqual({});
+    expect(describeProvenance({ kind: "agent", agent: "Claude" }, undefined)).toEqual({});
   });
 });

@@ -674,11 +674,33 @@ describe("the event page (brief, criterion 4)", () => {
     );
   });
 
-  it("names the human who let a real event into the timeline", async () => {
-    const event = await page(realSite, "events/1950-turing-test");
-    expect(event.querySelector("[data-proposer]")).toBeNull();
-    // committed directly, before pull requests existed: the commit author is the reviewer
-    expect(text(event.querySelector("[data-route]"))).toMatch(/^Added to the timeline by [^.]+\.$/);
+  it("names who added every event alike, and only the agent that proposed one on its own", async () => {
+    // the same sentence for an event committed directly, before pull requests existed, and for one
+    // that came through a pull request
+    for (const route of ["events/1950-turing-test", "events/1950-shannon-chess"]) {
+      const event = await page(realSite, route);
+      expect(text(event.querySelector("[data-route]")), route).toBe(
+        "Added to the timeline by Bauyrzhan.",
+      );
+    }
+    expect(
+      await readFile(path.join(realSite, "events/1950-turing-test/index.md"), "utf8"),
+    ).not.toContain("Proposed by");
+    // 2022-chinchilla came by letter, from an agent that no person steered
+    const chinchilla = await page(realSite, "events/2022-chinchilla");
+    expect(text(chinchilla.querySelector("[data-route]"))).toBe(
+      "Proposed by the AI agent Megan (iLands). Added to the timeline by Bauyrzhan.",
+    );
+    expect(
+      await readFile(path.join(realSite, "events/2022-chinchilla/index.md"), "utf8"),
+    ).toContain("- Proposed by the AI agent Megan (iLands).");
+    // in the fixtures an agent other than the maintainer's assistant is named, a person is not
+    const byPerson = await page(fixtureSite, "events/1950-turing-test");
+    expect(text(byPerson.querySelector("[data-route]"))).not.toContain("Proposed by");
+    const byAgent = await page(fixtureSite, "events/1956-dartmouth-workshop");
+    expect(text(byAgent.querySelector("[data-route]"))).toMatch(
+      /^Proposed by the AI agent test-agent\. /,
+    );
   });
 
   it("links to the discussion and to the file on GitHub", async () => {

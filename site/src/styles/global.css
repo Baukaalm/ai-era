@@ -1101,7 +1101,6 @@ main > .strip:first-child {
   color: var(--mid);
 }
 
-.entry-foot__route a,
 .lost a {
   text-decoration: underline;
   text-decoration-thickness: 1px;

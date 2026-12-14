@@ -4,6 +4,7 @@ import { DOMAINS, FEED_LICENSE, type DomainId, type TimelineEvent } from "@ai-er
 
 import { decadeOf, formatDate } from "./format.ts";
 import type { Way } from "./propose.ts";
+import { soleProposer } from "./provenance.ts";
 import type { Day } from "./recent.ts";
 
 /** Addresses the Markdown points at. `site` is the front page, ending in a slash. */
@@ -129,6 +130,7 @@ export function eventMarkdown(
     previous && `- Before: ${eventLine(previous, site).slice(2)}`,
     next && `- After: ${eventLine(next, site).slice(2)}`,
   ].filter((line) => line !== undefined);
+  const proposer = soleProposer(event.proposed_by);
   return [
     `# ${escapeMarkdown(event.title)}`,
     "",
@@ -155,6 +157,7 @@ export function eventMarkdown(
     "",
     "---",
     "",
+    ...(proposer === undefined ? [] : [`- Proposed by ${proposer}.`]),
     `- This page in HTML: ${eventUrl(site, event.id)}`,
     `- Correct or extend it: ${repository}/edit/main/${file}`,
     `- ${link("The whole timeline", markdownUrl(site))}`,

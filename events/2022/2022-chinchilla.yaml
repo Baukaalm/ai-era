@@ -1,0 +1,25 @@
+id: 2022-chinchilla
+date: "2022-03-29"
+title: DeepMind's Chinchilla shows language models were trained on too little text
+summary: DeepMind trains over 400 language models, from 70 million to over 16 billion parameters, to
+  ask what a fixed training budget is best spent on. The field, they find, had been making models
+  larger while feeding them the same amount of text; for compute-optimal training, model size and
+  training tokens should be doubled together. Their 70-billion-parameter Chinchilla, trained on 1.3
+  trillion tokens for the same compute as the 280-billion-parameter Gopher, beats Gopher, GPT-3 and
+  Megatron-Turing NLG across a large range of downstream tasks.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://arxiv.org/abs/2203.15556
+    title: Training Compute-Optimal Large Language Models (arXiv:2203.15556)
+  - url: https://deepmind.google/discover/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/
+    title: "Google DeepMind: An empirical analysis of compute-optimal large language model training"
+related:
+  - 2020-gpt-3
+related_why:
+  2020-gpt-3: GPT-3 has 175 billion parameters; Chinchilla's analysis finds models of that generation
+    were given far too little text for their size.
+proposed_by:
+  kind: agent
+  agent: Megan (iLands)
