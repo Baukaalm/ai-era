@@ -156,8 +156,8 @@ const structured: JsonLd[] = isHome
       <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />
     ))}
     {/* The site's only script: it applies the chosen theme before the first paint, runs the switch,
-        marks the decade on screen in the jump list and runs the search field above a list of
-        events. The page works without it. */}
+        marks the decade on screen in the jump list, names the stroke of the time strip under the
+        pointer and runs the search field above a list of events. The page works without it. */}
     <script is:inline>
       {
         const root = document.documentElement;
@@ -231,6 +231,108 @@ const structured: JsonLd[] = isHome
             { rootMargin: "-15% 0px -75% 0px" },
           );
           for (const decade of document.querySelectorAll(".decade")) watch.observe(decade);
+        });
+        // The time strip answers the pointer: the stroke nearest to it rises and is named over
+        // the strokes, and a click anywhere on the strip opens that event. A finger drags along
+        // the strip, then taps the name. Without this script each stroke is a link with a title.
+        addEventListener("DOMContentLoaded", () => {
+          const strip = document.querySelector("[data-strip]");
+          if (!strip) return;
+          const ticks = [...strip.querySelectorAll("[data-tick]")].map((node) => {
+            // the title reads "9 October 1986: Backpropagation ..."
+            const [when, ...rest] = node.title.split(": ");
+            return {
+              node,
+              at: Number(node.style.getPropertyValue("--at")),
+              when,
+              title: rest.join(": "),
+            };
+          });
+          if (ticks.length === 0) return;
+          // one link over the whole strip: it leads wherever the nearest stroke leads, so a new
+          // tab, a copied address and the address shown by the browser all work as on any link
+          const go = document.createElement("a");
+          go.className = "strip__go";
+          go.tabIndex = -1;
+          const label = document.createElement("span");
+          label.className = "strip__label";
+          label.hidden = true;
+          const when = document.createElement("time");
+          const what = document.createElement("span");
+          label.append(when, what);
+          go.append(label);
+          strip.append(go);
+          let near;
+          let touch = false;
+          const here = ticks.find((tick) => tick.node.classList.contains("strip__tick--here"))?.at;
+          const point = (x) => {
+            const box = strip.getBoundingClientRect();
+            const at = ((x - box.left) / box.width) * 100;
+            const nearest = (among) => {
+              let found;
+              for (const tick of among) {
+                if (!found || Math.abs(tick.at - at) < Math.abs(found.at - at)) found = tick;
+              }
+              return found;
+            };
+            const lit = ticks.filter((tick) => !tick.node.classList.contains("strip__tick--dim"));
+            // After a search or on a domain's page the reader has chosen what to see: the pointer
+            // finds the lit strokes only. On an event's page every stroke can be opened; a stroke
+            // of the thread wins only within four pixels, so that it can be hit among the rest.
+            let best = nearest(lit.length > 0 ? lit : ticks);
+            if (here !== undefined) {
+              const any = nearest(ticks);
+              const pixels = (tick) => (Math.abs(tick.at - at) / 100) * box.width;
+              if (pixels(best) > 4) best = any;
+            }
+            if (best !== near) {
+              near?.node.classList.remove("strip__tick--near");
+              near = best;
+              near.node.classList.add("strip__tick--near");
+              go.href = near.node.href;
+              when.textContent = near.when;
+              what.textContent = near.title;
+              label.hidden = false;
+            }
+            // the name stands over its stroke and stays inside the strip
+            const width = label.offsetWidth;
+            let left = Math.max(
+              0,
+              Math.min((near.at / 100) * box.width - width / 2, box.width - width),
+            );
+            // on an event's page its own stroke stands the whole height: the name steps aside of it
+            if (here !== undefined) {
+              const x = (here / 100) * box.width;
+              if (x > left - 8 && x < left + width + 8) {
+                left = x + 8 + width <= box.width ? x + 8 : x - 6 - width;
+              }
+            }
+            label.style.left = `${Math.max(0, left)}px`;
+          };
+          const leave = () => {
+            near?.node.classList.remove("strip__tick--near");
+            near = undefined;
+            label.hidden = true;
+            go.removeAttribute("href");
+          };
+          const follow = (event) => {
+            touch = event.pointerType === "touch";
+            // a finger on the name is about to open it: the name stays where it is
+            if (touch && event.target.closest(".strip__label")) return;
+            point(event.clientX);
+          };
+          go.addEventListener("pointerdown", follow);
+          go.addEventListener("pointermove", follow);
+          go.addEventListener("pointerleave", (event) => {
+            if (event.pointerType !== "touch") leave();
+          });
+          // a finger on the strip chooses an event; only a tap on its name opens it
+          go.addEventListener("click", (event) => {
+            if (touch && !event.target.closest(".strip__label")) event.preventDefault();
+          });
+          document.addEventListener("pointerdown", (event) => {
+            if (!strip.contains(event.target)) leave();
+          });
         });
         // The search field above a list of events. It hides what does not match, with the decades
         // left empty, and dims the same strokes on the strip. This script shows the field: without

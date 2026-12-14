@@ -141,7 +141,15 @@ export function eventMarkdown(
     "",
     ...sources,
     ...(related.length > 0
-      ? ["", "## Related events", "", ...related.map((other) => eventLine(other, site))]
+      ? [
+          "",
+          "## Related events",
+          "",
+          ...related.map((other) => {
+            const why = event.related_why?.[other.id] ?? other.related_why?.[event.id];
+            return `${eventLine(other, site)}${why === undefined ? "" : `. Why: ${escapeMarkdown(why)}`}`;
+          }),
+        ]
       : []),
     ...(neighbours.length > 0 ? ["", "## On the timeline", "", ...neighbours] : []),
     "",

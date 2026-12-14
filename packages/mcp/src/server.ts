@@ -50,6 +50,7 @@ function present(event: FeedEvent): Json {
     summary: event.summary,
     sources: event.sources,
     related: event.related,
+    ...(event.related_why === undefined ? {} : { related_why: event.related_why }),
     proposed_by: event.proposed_by,
     url: event.url,
   };
@@ -101,6 +102,12 @@ const eventFields = {
     .optional()
     .describe("At least one: a primary source, or two independent secondary ones."),
   related: z.array(z.string()).optional().describe("Ids of events already on the timeline."),
+  related_why: z
+    .record(z.string(), z.string())
+    .optional()
+    .describe(
+      "Why this event is tied to a related one: the id from related, then one line of plain text, at most 160 characters, worded to read from either event.",
+    ),
 };
 
 const agentName = z

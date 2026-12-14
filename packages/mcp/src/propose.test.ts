@@ -597,6 +597,30 @@ describe("propose_edit", () => {
     expect(String(pull?.body?.body)).toContain("The source gives the year");
   });
 
+  it("keeps the reasons of the links through an edit and takes a new one in the patch", async () => {
+    const { events } = await loadEvents(repoRoot);
+    const duck = events.find(({ event }) => event.id === "1739-vaucanson-digesting-duck")?.event;
+    // the duck's file says why it is tied to Jacquard's loom: an edit of the summary left it there
+    expect(Object.keys(duck?.related_why ?? {})).toEqual(["1804-jacquard-loom"]);
+    const github = fakeGitHub({ login: "ada" });
+    const { call } = await connect(github);
+    const related_why = {
+      "1804-jacquard-loom": "Vaucanson designed the automated loom that Jacquard built on.",
+    };
+    const answer = await call("propose_edit", edit({ related_why }));
+    expect(answer.isError).toBe(false);
+    const [file] = github.sent("PUT", "/contents/events/1739/1739-vaucanson-digesting-duck.yaml");
+    const written = parseEventYaml(Buffer.from(String(file?.body?.content), "base64").toString());
+    expect(written.ok && written.event).toEqual({ ...duck, related_why });
+    // a reason for an event the file does not link to is refused, with the field named
+    const stray = await call(
+      "propose_edit",
+      edit({ related_why: { "1950-turing-test": "Both are about machines." } }),
+    );
+    expect(stray.isError).toBe(true);
+    expect(JSON.stringify(stray.data)).toContain("related_why");
+  });
+
   it("starts from the file in the repository, which may be newer than the published site", async () => {
     const { events } = await loadEvents(repoRoot);
     const duck = events.find(({ event }) => event.id === "1739-vaucanson-digesting-duck")?.event;

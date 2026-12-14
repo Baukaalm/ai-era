@@ -4,7 +4,9 @@ import {
   domainHref,
   domainLabel,
   eventHref,
+  getTimeline,
   proposeHref,
+  relatedTo,
   type TimelineEntry,
 } from "../lib/timeline.ts";
 
@@ -13,6 +15,24 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+// What waits on an event's page and is not in the list: its sources and the events it is tied
+// to. The list says how many, as a reason to open it. Related events are counted over the whole
+// timeline, also on a domain's page.
+const whole = await getTimeline();
+const count = (n: number, one: string, many: string): string =>
+  `${String(n)} ${n === 1 ? one : many}`;
+const inside = new Map(
+  entries.map(({ event }) => {
+    const related = relatedTo(whole, event).length;
+    return [
+      event.id,
+      [
+        count(event.sources.length, "source", "sources"),
+        ...(related > 0 ? [count(related, "related event", "related events")] : []),
+      ].join(" · "),
+    ];
+  }),
+);
 const centuries = groupByDecade(entries, (entry) => entry.event.date);
 /** The anchor of a decade: eraofai.org/#1950s. */
 const decadeId = (decade: number): string => `${String(decade)}s`;
@@ -129,6 +149,9 @@ const hint =
                       {domainLabel(domain)}
                     </a>
                   ))}
+                </p>
+                <p class="entry__inside small" data-inside>
+                  {inside.get(event.id)} →
                 </p>
               </li>
             ))}

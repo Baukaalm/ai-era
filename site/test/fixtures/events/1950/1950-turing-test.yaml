@@ -9,5 +9,7 @@ sources:
     title: Computing Machinery and Intelligence
 related:
   - 1956-dartmouth-workshop
+related_why:
+  1956-dartmouth-workshop: The workshop takes up the question Turing asked & names the field for it.
 proposed_by:
   kind: human

@@ -17,6 +17,11 @@ export function parseEventYaml(text: string): ParseResult {
 
 /** The canonical text of an event file: fixed key order, so two writers produce the same diff. */
 export function serializeEvent(event: TimelineEvent): string {
+  // the reasons follow the order of the links they explain
+  const why = event.related.flatMap((id) => {
+    const reason = event.related_why?.[id];
+    return reason === undefined ? [] : [[id, reason] as const];
+  });
   const ordered = {
     id: event.id,
     date: event.date,
@@ -29,6 +34,7 @@ export function serializeEvent(event: TimelineEvent): string {
       ...(source.archive_url === undefined ? {} : { archive_url: source.archive_url }),
     })),
     ...(event.related.length === 0 ? {} : { related: event.related }),
+    ...(why.length === 0 ? {} : { related_why: Object.fromEntries(why) }),
     proposed_by: event.proposed_by,
   };
   const document = new Document(ordered);

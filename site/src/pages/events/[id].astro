@@ -12,6 +12,8 @@ import {
   getProvenance,
   getTimeline,
   relatedTo,
+  whyRelated,
+  yearHref,
 } from "../../lib/timeline.ts";
 
 export async function getStaticPaths() {
@@ -46,6 +48,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
             </a>
           ))
         }
+      </p>
+      {/* The way back into the list, to the year of this event: the name in the head leads to
+          1700, and a reader who came from a search engine has no "back" to press. */}
+      <p class="article__back small">
+        <a href={yearHref(event.date)} data-in-timeline>
+          ← {event.date.slice(0, 4)} in the timeline
+        </a>
       </p>
     </div>
     <div class="article__main">
@@ -99,6 +108,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
                   <a href={eventHref(other.id)} data-related={other.id}>
                     {other.title}
                   </a>
+                  {whyRelated(event, other) !== undefined && (
+                    <span class="related__why small" data-why>
+                      {whyRelated(event, other)}
+                    </span>
+                  )}
                 </li>
               ),
             )}

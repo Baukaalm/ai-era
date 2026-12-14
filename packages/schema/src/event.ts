@@ -14,6 +14,7 @@ const HTML_TAG_PATTERN = /<\/?[a-z][^>]*>/i;
 export const TITLE_MAX = 120;
 export const SUMMARY_MIN = 40;
 export const SUMMARY_MAX = 600;
+export const RELATED_WHY_MAX = 160;
 
 function isRealDate(value: string): boolean {
   const match = DATE_PATTERN.exec(value);
@@ -108,6 +109,9 @@ export const eventSchema = z
       .max(8)
       .refine(hasNoDuplicates, { error: "must not repeat an event id" })
       .default([]),
+    // Why this event is tied to a related one, by that event's id: one line a reader sees beside
+    // the link on both events' pages, so it is worded to read from either end.
+    related_why: z.record(eventIdSchema, singleLine(RELATED_WHY_MAX)).optional(),
     proposed_by: proposedBySchema,
   })
   .refine((event) => event.id.slice(0, 4) === event.date.slice(0, 4), {
@@ -117,7 +121,14 @@ export const eventSchema = z
   .refine((event) => !event.related.includes(event.id), {
     path: ["related"],
     error: "must not link the event to itself",
-  });
+  })
+  .refine(
+    (event) => Object.keys(event.related_why ?? {}).every((id) => event.related.includes(id)),
+    {
+      path: ["related_why"],
+      error: "must only explain links to events listed in related",
+    },
+  );
 
 export type TimelineEvent = z.infer<typeof eventSchema>;
 export type EventSource = z.infer<typeof sourceSchema>;

@@ -48,6 +48,7 @@ const feedEventSchema = z.looseObject({
     z.looseObject({ url: z.string(), title: z.string(), archive_url: z.string().optional() }),
   ),
   related: z.array(z.string()).default([]),
+  related_why: z.record(z.string(), z.string()).optional(),
   proposed_by: z.looseObject({ kind: z.string(), agent: z.string().optional() }),
   url: z.string(),
 });

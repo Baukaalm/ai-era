@@ -1,6 +1,9 @@
 ---
 // Three centuries drawn to scale, one stroke per event: the empty left and the crowded right
 // are the point. The list below carries the same links for keyboards and screen readers.
+// The script in Base.astro reads `title` and `--at` of each stroke to name the one under the
+// pointer. Why two events are tied is told in the list of related events, not here: a sentence
+// over the strokes hid the drawing and, on a phone, the head of the page.
 import { FIRST_YEAR } from "@ai-era/schema";
 
 import { formatDate, positionOnScale } from "../lib/format.ts";
@@ -17,26 +20,94 @@ interface Props {
 const { entries, lit, here } = Astro.props;
 const to = new Date().getUTCFullYear() + 1;
 const marks = [1700, 1750, 1800, 1850, 1900, 1950, 2000].filter((year) => year >= FIRST_YEAR);
+const at = (date: string): number => positionOnScale(date, FIRST_YEAR, to);
+// On an event's page its thread is drawn, not only lit: a rule over the strokes runs from the
+// earliest event of the thread to the latest, the related strokes rise to it, and each is marked
+// with its year: "1703 ———— | " reads as a link between two dates. The event's own stroke stands
+// through the rule and needs no year: the page says it.
+const hereDate = entries.find(({ event }) => event.id === here)?.event.date;
+const tiedIds = new Set(
+  hereDate === undefined || lit === undefined
+    ? []
+    : entries.map(({ event }) => event.id).filter((id) => id !== here && lit.has(id)),
+);
+const tied = entries
+  .filter(({ event }) => tiedIds.has(event.id))
+  .map(({ event }) => ({ at: at(event.date), year: event.date.slice(0, 4) }));
+const hereAt = hereDate === undefined ? 0 : at(hereDate);
+const thread =
+  tied.length === 0
+    ? undefined
+    : {
+        from: Math.min(hereAt, ...tied.map((stroke) => stroke.at)),
+        till: Math.max(hereAt, ...tied.map((stroke) => stroke.at)),
+      };
+// A year takes room, and strokes can stand a pixel apart: from left to right a year is written
+// only if it clears the one before it and the event's own stroke. A phone's strip is a third as
+// wide, so it has a longer measure, in percent of the strip.
+const clear = (room: number): Set<number> => {
+  const shown = new Set<number>();
+  let last = -Infinity;
+  tied.forEach((stroke, index) => {
+    if (stroke.at - last < room || Math.abs(stroke.at - hereAt) < room / 2) return;
+    shown.add(index);
+    last = stroke.at;
+  });
+  return shown;
+};
+const [wide, narrow] = [clear(4.5), clear(13)];
+const years = tied
+  .map((stroke, index) => ({ ...stroke, wide: wide.has(index), narrow: narrow.has(index) }))
+  .filter((stroke) => stroke.wide || stroke.narrow);
 ---
 
 <div class:list={["strip", { "strip--filtered": lit }]} aria-hidden="true" data-strip>
+  {thread !== undefined && (
+    <span
+      class="strip__thread"
+      data-thread
+      style={`left:${thread.from}%;width:calc(${Math.round((thread.till - thread.from) * 100) / 100}% + 1px)`}
+    />
+  )}
+  {years.map((stroke) => (
+    <span
+      class:list={[
+        "strip__year",
+        {
+          "strip__year--wide": stroke.wide,
+          "strip__year--narrow": stroke.narrow,
+          // at the ends of the strip a year stands to one side of its stroke, inside the strip
+          "strip__year--first": stroke.at < 5,
+          "strip__year--last": stroke.at > 95,
+        },
+      ]}
+      data-year
+      style={`left:${stroke.at}%`}
+    >
+      {stroke.year}
+    </span>
+  ))}
   {entries.map(({ event }) => (
     <a
       href={eventHref(event.id)}
       tabindex="-1"
       data-tick={event.id}
       title={`${formatDate(event.date)}: ${event.title}`}
-      style={`left:${positionOnScale(event.date, FIRST_YEAR, to)}%;--at:${positionOnScale(event.date, FIRST_YEAR, to)}`}
+      style={`left:${at(event.date)}%;--at:${at(event.date)}`}
       class:list={[
         "strip__tick",
-        { "strip__tick--here": here === event.id, "strip__tick--dim": lit && !lit.has(event.id) },
+        {
+          "strip__tick--here": here === event.id,
+          "strip__tick--tied": tiedIds.has(event.id),
+          "strip__tick--dim": lit && !lit.has(event.id),
+        },
       ]}
     />
   ))}
 </div>
 <div class="strip__scale" aria-hidden="true">
   {marks.map((year) => (
-    <span style={`left:${positionOnScale(String(year), FIRST_YEAR, to)}%`}>{year}</span>
+    <span style={`left:${at(String(year))}%`}>{year}</span>
   ))}
   <span style="left:100%">today</span>
 </div>

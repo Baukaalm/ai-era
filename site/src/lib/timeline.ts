@@ -39,6 +39,14 @@ export function eventHref(id: string): string {
   return href(`events/${id}/`);
 }
 
+/**
+ * The place of a year in the full timeline: the list on the front page gives the first event of
+ * every year that year as its anchor (`Timeline.astro`).
+ */
+export function yearHref(date: string): string {
+  return `${href()}#${date.slice(0, 4)}`;
+}
+
 export function domainHref(id: DomainId): string {
   return href(`domain/${id}/`);
 }
@@ -76,6 +84,14 @@ export function relatedTo(
         other.id !== event.id &&
         (event.related.includes(other.id) || other.related.includes(event.id)),
     );
+}
+
+/**
+ * Why two related events are tied, if either file says so. Like the link itself, the reason is
+ * written once, in the event that names the other, and read from both.
+ */
+export function whyRelated(event: TimelineEvent, other: TimelineEvent): string | undefined {
+  return event.related_why?.[other.id] ?? other.related_why?.[event.id];
 }
 
 let addLog: Promise<Map<string, AddingCommit>> | undefined;

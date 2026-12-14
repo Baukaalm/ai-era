@@ -29,7 +29,15 @@ export const RATIONALE_MAX = 1000;
 const PULLS_AT_ONCE = 10;
 
 /** The fields an edit may change. The id is fixed for life, and who proposed an event is history. */
-export const EDITABLE_FIELDS = ["date", "title", "summary", "domains", "sources", "related"];
+export const EDITABLE_FIELDS = [
+  "date",
+  "title",
+  "summary",
+  "domains",
+  "sources",
+  "related",
+  "related_why",
+];
 
 export interface OpenPullCandidate {
   reason: "open_pull_request";
@@ -173,6 +181,7 @@ function fromFeed(event: FeedEvent): TimelineEvent | undefined {
       ...(source.archive_url === undefined ? {} : { archive_url: source.archive_url }),
     })),
     related: event.related,
+    ...(event.related_why === undefined ? {} : { related_why: event.related_why }),
     proposed_by: event.proposed_by,
   });
   return parsed.ok ? parsed.event : undefined;

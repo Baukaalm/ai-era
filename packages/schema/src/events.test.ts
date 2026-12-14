@@ -178,3 +178,76 @@ describe("eventFilePath", () => {
     expect(eventFilePath("1843-lovelace-notes")).toBe("events/1843/1843-lovelace-notes.yaml");
   });
 });
+
+describe("the reason of a link", () => {
+  const event = (extra: string): string =>
+    [
+      "id: 1956-dartmouth-workshop",
+      'date: "1956"',
+      "title: The Dartmouth workshop names the field",
+      "summary: Ten researchers spend a summer at Dartmouth College and give the field its name.",
+      "domains:",
+      "  - foundations",
+      "sources:",
+      "  - url: https://example.org/dartmouth",
+      "    title: A proposal",
+      extra,
+      "proposed_by:",
+      "  kind: human",
+      "",
+    ].join("\n");
+
+  it("is kept beside the link it explains and written back in the order of the links", () => {
+    const parsed = parseEventYaml(
+      event(
+        [
+          "related:",
+          "  - 1950-turing-test",
+          "  - 1943-neuron-model",
+          "related_why:",
+          "  1943-neuron-model: The proposal lists neuron nets among its topics.",
+          "  1950-turing-test: The workshop takes up the question Turing asked.",
+        ].join("\n"),
+      ),
+    );
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.problems));
+    expect(parsed.event.related_why).toEqual({
+      "1943-neuron-model": "The proposal lists neuron nets among its topics.",
+      "1950-turing-test": "The workshop takes up the question Turing asked.",
+    });
+    const text = serializeEvent(parsed.event);
+    expect(text.indexOf("  1950-turing-test: The workshop")).toBeGreaterThan(0);
+    expect(text.indexOf("  1950-turing-test: The workshop")).toBeLessThan(
+      text.indexOf("  1943-neuron-model: The proposal"),
+    );
+    expect(text.indexOf("related_why:")).toBeLessThan(text.indexOf("proposed_by:"));
+    expect(serializeEvent(parsed.event)).toBe(text);
+  });
+
+  it("is left out of a file that gives none", () => {
+    const parsed = parseEventYaml(event("related:\n  - 1950-turing-test"));
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.problems));
+    expect(parsed.event.related_why).toBeUndefined();
+    expect(serializeEvent(parsed.event)).not.toContain("related_why");
+  });
+
+  it("is rejected for an event that is not among the links, and when it is not one plain line", () => {
+    const stray = parseEventYaml(
+      event("related:\n  - 1950-turing-test\nrelated_why:\n  1943-neuron-model: Not linked."),
+    );
+    expect(stray).toEqual({
+      ok: false,
+      problems: [
+        {
+          field: "related_why",
+          message: "must only explain links to events listed in related",
+        },
+      ],
+    });
+    const long = parseEventYaml(
+      event(`related:\n  - 1950-turing-test\nrelated_why:\n  1950-turing-test: ${"a".repeat(161)}`),
+    );
+    expect(long.ok).toBe(false);
+    if (!long.ok) expect(long.problems[0]?.field).toBe("related_why.1950-turing-test");
+  });
+});

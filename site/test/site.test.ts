@@ -69,6 +69,25 @@ afterAll(async () => {
 });
 
 describe("the timeline (brief, criterion 2)", () => {
+  it("keeps an entry to three lines and says what its page holds beyond them", async () => {
+    const home = await page(fixtureSite, "");
+    // sources and related events are what the list leaves for the event's page
+    expect(home.querySelectorAll(".entry [data-inside]").map((inside) => text(inside))).toEqual([
+      "1 source · 1 related event →",
+      "2 sources · 1 related event →",
+      "1 source →",
+    ]);
+    // related events are counted over the whole timeline, also where the list shows one domain
+    const vision = await page(fixtureSite, "domain/vision");
+    expect(vision.querySelectorAll(".entry [data-inside]").map((inside) => text(inside))).toEqual([
+      "1 source →",
+    ]);
+    // the paragraph stays whole in the page and is cut on screen, two lines on a phone
+    const css = await styles(fixtureSite);
+    expect(css).toMatch(/\.entry__summary\{[^}]*-webkit-line-clamp:1/);
+    expect(css).toMatch(/@media \(width<=44rem\)\{.*\.entry__summary\{[^}]*-webkit-line-clamp:2/s);
+  });
+
   it("lists events oldest first", async () => {
     const home = await page(fixtureSite, "");
     expect(ids(home)).toEqual(["1950-turing-test", "1956-dartmouth-workshop", "2012-alexnet"]);
@@ -172,6 +191,29 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(script).toContain('sessionStorage.getItem("drawn")');
   });
 
+  it("names the stroke under the pointer with a script that leaves the page whole", async () => {
+    for (const route of ["", "events/2012-alexnet", "domain/vision"]) {
+      const html = await page(fixtureSite, route);
+      // the script reads the date and title of a stroke from its title
+      expect(
+        html.querySelectorAll("[data-strip] a").map((stroke) => stroke.getAttribute("title")),
+        route,
+      ).toEqual([
+        "October 1950: Turing proposes the imitation game",
+        "1956: The Dartmouth workshop names the field",
+        "30 September 2012: AlexNet wins ImageNet & starts the deep learning boom",
+      ]);
+      // the link over the strip and the name are added by the script, never built in
+      expect(html.querySelector(".strip__go, .strip__label"), route).toBeNull();
+      const script = text(html.querySelector("head script:not([src]):not([type])"));
+      expect(script, route).toContain('go.className = "strip__go"');
+    }
+    const css = await styles(fixtureSite);
+    // a finger drags along the strip without stopping the page from scrolling
+    expect(css).toMatch(/\.strip__go\{[^}]*touch-action:pan-y/);
+    expect(css).toMatch(/\.strip__label\{[^}]*text-overflow:ellipsis/);
+  });
+
   it("lights only the strokes of the chosen domain", async () => {
     const vision = await page(fixtureSite, "domain/vision/");
     const lit = vision
@@ -203,6 +245,49 @@ describe("the timeline (brief, criterion 2)", () => {
         .querySelectorAll("[data-strip] .strip__tick--here")
         .map((a) => a.getAttribute("href")),
     ).toEqual([`${BASE}events/1956-dartmouth-workshop/`]);
+  });
+
+  it("draws an event's thread over the strip: a rule to its related events, each with its year", async () => {
+    const drawn = async (route: string, site = fixtureSite) => {
+      const html = await page(site, route);
+      const place = (node: { getAttribute(name: string): string | undefined }): number =>
+        Number(/left:([\d.]+)%/.exec(node.getAttribute("style") ?? "")?.[1]);
+      return {
+        lit: html.querySelectorAll("[data-strip] a:not(.strip__tick--dim)").map(place),
+        tied: html.querySelectorAll("[data-strip] a.strip__tick--tied").map(place),
+        thread: html.querySelector("[data-strip] [data-thread]")?.getAttribute("style"),
+        years: html
+          .querySelectorAll("[data-strip] [data-year]")
+          .map((year) => ({ year: text(year), at: place(year) })),
+      };
+    };
+    // the link is written once, in the newer event, and drawn from both ends: the rule runs from
+    // the earlier stroke to the later one, and the other event is named by its year
+    const turing = await drawn("events/1950-turing-test");
+    const [first = 0, second = 0] = turing.lit;
+    const span = String(Math.round((second - first) * 100) / 100);
+    expect(turing.thread).toBe(`left:${String(first)}%;width:calc(${span}% + 1px)`);
+    expect(turing.tied).toEqual([second]);
+    // six years apart the two strokes stand too close for a year to be written between them
+    expect(turing.years).toEqual([]);
+    const dartmouth = await drawn("events/1956-dartmouth-workshop");
+    expect(dartmouth.thread).toBe(turing.thread);
+    expect(dartmouth.tied).toEqual([first]);
+    expect(dartmouth.years).toEqual([]);
+    // across two centuries there is room: the other end of the thread is named by its year
+    const zuse = await drawn("events/1941-zuse-z3", realSite);
+    expect(zuse.years).toEqual([{ year: "1703", at: zuse.tied[0] }]);
+    expect((await drawn("events/1703-leibniz-binary-arithmetic", realSite)).years).toEqual([
+      { year: "1941", at: zuse.lit[1] },
+    ]);
+    // an event with no related events, the front page and a domain's page have nothing to join
+    for (const route of ["events/2012-alexnet", "", "domain/vision"]) {
+      const html = await page(fixtureSite, route);
+      expect(
+        html.querySelector("[data-thread], [data-year], .strip__tick--tied"),
+        route,
+      ).toBeNull();
+    }
   });
 
   it("escapes event text instead of rendering it as markup", async () => {
@@ -453,6 +538,15 @@ describe("the event page (brief, criterion 4)", () => {
     const event = await page(fixtureSite, "events/1950-turing-test");
     expect(text(event.querySelector("h1"))).toBe("Turing proposes the imitation game");
     expect(text(event.querySelector(".article__date"))).toBe("October 1950");
+    // the way back into the list lands on the year of the event, which the list anchors
+    const back = event.querySelector(".article__side a[data-in-timeline]");
+    expect(text(back)).toBe("← 1950 in the timeline");
+    expect(back?.getAttribute("href")).toBe(`${BASE}#1950`);
+    expect((await page(fixtureSite, "")).querySelector('.entry[id="1950"]')).not.toBeNull();
+    // the date, the domains and the way back stay in view beside the text, on a wide screen only
+    const css = await styles(fixtureSite);
+    expect(css).toMatch(/\.article__side\{[^}]*position:sticky/);
+    expect(css).toMatch(/@media \(width<=44rem\)\{.*\.article__side\{[^}]*position:static/s);
     expect(text(event.querySelector(".article__summary"))).toBe(
       "Alan Turing asks whether machines can think and replaces the question with a test based on conversation.",
     );
@@ -478,6 +572,39 @@ describe("the event page (brief, criterion 4)", () => {
       "- October 1950: [Turing proposes the imitation game](https://eraofai.org/events/1950-turing-test/index.md) (Foundations)",
     );
     expect(workshop.querySelector('a[data-related="1956-dartmouth-workshop"]')).toBeNull();
+    // why the two are tied is written once too, beside the link, and read on both pages;
+    // like all event text it is escaped, not rendered
+    const why = "The workshop takes up the question Turing asked & names the field for it.";
+    const turing = await page(fixtureSite, "events/1950-turing-test");
+    for (const [document, other] of [
+      [turing, "1956-dartmouth-workshop"],
+      [workshop, "1950-turing-test"],
+    ] as const) {
+      const row = document.querySelector(`a[data-related="${other}"]`)?.parentNode;
+      expect(text(row?.querySelector("[data-why]")), other).toBe(why);
+    }
+    expect(
+      await readFile(path.join(fixtureSite, "events/1956-dartmouth-workshop/index.md"), "utf8"),
+    ).toContain(`(Foundations). Why: ${why}`);
+    // on the timeline every link has its reason, on a page that names none of its links too:
+    // the ten events that grew out of backpropagation each say why on its page
+    const hub = await page(realSite, "events/1986-backpropagation");
+    const tied = hub.querySelectorAll("a[data-related]");
+    expect(tied.length).toBeGreaterThanOrEqual(10);
+    expect(hub.querySelectorAll(".related [data-why]")).toHaveLength(tied.length);
+    expect(
+      text(
+        hub.querySelector('a[data-related="1989-alvinn"]')?.parentNode?.querySelector("[data-why]"),
+      ),
+    ).toBe("ALVINN is a three-layer network trained by backpropagation.");
+    // the strip draws the thread and leaves the words to the list
+    expect(hub.querySelector("[data-strip] [data-why]")).toBeNull();
+    const published = JSON.parse(await readFile(path.join(fixtureSite, "events.json"), "utf8")) as {
+      events: { id: string; related_why?: Record<string, string> }[];
+    };
+    expect(published.events.find((one) => one.id === "1950-turing-test")?.related_why).toEqual({
+      "1956-dartmouth-workshop": why,
+    });
     // the page's own event stands in its place among the related ones, as a row without a link
     const rows = (document: HTMLElement): string[] =>
       document
@@ -587,6 +714,10 @@ describe("events.json", () => {
         },
       ],
       related: ["1956-dartmouth-workshop"],
+      related_why: {
+        "1956-dartmouth-workshop":
+          "The workshop takes up the question Turing asked & names the field for it.",
+      },
       proposed_by: { kind: "human" },
       url: "https://eraofai.org/events/1950-turing-test/",
     });

@@ -170,6 +170,11 @@ describe("get_event", () => {
       date: "1950-10",
       domains: ["foundations"],
       related: ["1936-turing-machine"],
+      // why the two are tied, as the event's file says it
+      related_why: {
+        "1936-turing-machine":
+          "Alan Turing wrote both papers. The first defines what a machine can compute, the second asks whether it can think.",
+      },
       proposed_by: { kind: "agent", agent: "Claude" },
       url: `${SITE}events/1950-turing-test/`,
     });

@@ -28,11 +28,15 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
   is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen,
-  the search field above a list of events, which that script also unhides); every page works
-  without it. The one loaded script is the GoatCounter visit counter
+  the name of the time strip's stroke under the pointer, the search field above a list of
+  events, which that script also unhides); every page works without it. The one loaded script is the GoatCounter visit counter
   (`eraai.goatcounter.com`, no cookies); dashboard access is the owner's.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
+- A list of events (`site/src/components/Timeline.astro`) shows an entry in three lines: the date
+  and domains, the title, the first line of the paragraph, and what the event's page adds (its
+  sources and related events, counted). The whole paragraph stays in the HTML, cut by CSS: the
+  search reads it.
 - Every page has a Markdown twin at its address plus `index.md`, written by
   `site/src/lib/markdown.ts` from the same events; `llms.txt`, `robots.txt` and `sitemap.xml` are
   endpoints in `site/src/pages`. A new kind of page gets its twin in the same change.
@@ -72,6 +76,12 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   editing the file in place.
 - `related` reads both ways on the site (`relatedTo` in `site/src/lib/timeline.ts`): a page lists
   the events it names and the events that name it. Write a link once, in the newer event.
+- `related_why` says in one line why an event is tied to a related one, keyed by that event's
+  id. Like the link it is written once and shown on both pages (`whyRelated`), so it is worded to
+  read from either end: a fact that ties the two, both named, no "this paper", no praise. Every
+  link on the timeline has one; the event's page shows it in the list of related events, and the
+  time strip does not (a sentence over the strokes hid the drawing). Optional in the schema: a
+  link without a reason is shown as before.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
 - The site's look is its own: graphite on off-white (`#111` on `#fafafa`, dark `#f0f0f0` on
   `#121212`), no accent colour, no UI kit, no CSS framework. Two self-hosted faces from
@@ -79,7 +89,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   `scripts/og-image.ts` and `site/public/favicon.svg` use the same. Its one ornament is the time
   strip
   (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
-  Its strokes rise once per visit, in CSS alone: no animation or drawing library.
+  Its strokes rise once per visit, in CSS alone: no animation or drawing library. On an event's
+  page its thread is drawn over the strokes: a rule to the related events, each with its year.
 - Agents propose, humans publish: every write path ends in a pull request.
 
 ## Boundaries

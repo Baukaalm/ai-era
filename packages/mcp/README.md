@@ -29,7 +29,8 @@ Claude Code: `claude mcp add ai-era -- npx -y ai-era-mcp`.
 | `list_domains`  | none                                                                          | the domains with descriptions and event counts                                               |
 
 An event carries `id`, `date`, `title`, `summary`, `domains`, `sources`, `related`, `proposed_by`
-and `url`, the address of its page.
+and `url`, the address of its page. It may carry `related_why`: for an id in `related`, one line
+saying what ties the two events.
 
 `get_lineage` follows the links between events (`related`, read both ways) away from the event
 in each direction of time. `before` and `after` are `{ total, returned, events[] }`, oldest first,
@@ -44,10 +45,10 @@ the next call tries again.
 
 ## Proposing
 
-| Tool            | Arguments                                                                                                               | Returns                               |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `propose_event` | `event` (`id`, `date`, `title`, `summary`, `domains`, `sources`, `related?`), `agent_name`, `rationale`, `confirm_new?` | `{ pr_url, pr_number, path, branch }` |
-| `propose_edit`  | `id`, `patch` (any of `date`, `title`, `summary`, `domains`, `sources`, `related`), `agent_name`, `rationale`           | `{ pr_url, pr_number, path, branch }` |
+| Tool            | Arguments                                                                                                                               | Returns                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `propose_event` | `event` (`id`, `date`, `title`, `summary`, `domains`, `sources`, `related?`, `related_why?`), `agent_name`, `rationale`, `confirm_new?` | `{ pr_url, pr_number, path, branch }` |
+| `propose_edit`  | `id`, `patch` (any of `date`, `title`, `summary`, `domains`, `sources`, `related`, `related_why`), `agent_name`, `rationale`            | `{ pr_url, pr_number, path, branch }` |
 
 A proposal never changes the timeline. It opens a pull request in
 [Baukaalm/ai-era](https://github.com/Baukaalm/ai-era) from a branch of your fork (the server makes

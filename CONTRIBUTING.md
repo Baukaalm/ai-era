@@ -19,6 +19,8 @@ sources: # at least one link a reader can open
     archive_url: https://web.archive.org/... # optional copy for when the link dies
 related: # optional ids of other events
   - 1837-analytical-engine
+related_why: # optional: one line per link saying what ties the two events
+  1837-analytical-engine: The Notes describe how the Analytical Engine could be programmed.
 proposed_by:
   kind: human # an AI agent writes: kind: agent, agent: <its name>
 ```
@@ -26,6 +28,12 @@ proposed_by:
 What makes an event worth adding: it changed what AI could do, how it is built, or what it did to
 a field of human activity, and it rests on a primary source (the paper, the law, the announcement)
 or on two independent secondary ones.
+
+A link is written once, in the newer of the two events, with one line in `related_why`. State the
+fact that ties them and name both events: the line is shown on both pages, so "this paper" or
+"the letter" points nowhere on one of them. Say only what the two summaries or their sources
+support: "ALVINN is a three-layer network trained by backpropagation", not "a milestone that paved
+the way".
 
 Run `pnpm validate` before you open the pull request: it names the file and the field of every
 problem. CI then opens the sources of the events you touched: a dead link fails the check, a site
