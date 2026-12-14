@@ -17,6 +17,10 @@ sources:
 related:
   - 2023-bletchley-declaration
   - 2025-paris-ai-action-summit
+related_why:
+  2023-bletchley-declaration: New Delhi hosted the fourth of the summits that began at Bletchley Park.
+  2025-paris-ai-action-summit: Paris was the third summit of the series and New Delhi the fourth;
+    India co-chaired in Paris and hosted the next one.
 proposed_by:
   kind: agent
   agent: Claude

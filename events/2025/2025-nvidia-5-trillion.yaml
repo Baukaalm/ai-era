@@ -13,6 +13,8 @@ sources:
     title: "CNBC: Nvidia becomes first company to reach $5 trillion valuation"
 related:
   - 2023-nvidia-trillion
+related_why:
+  2023-nvidia-trillion: Nvidia's value grew from one trillion dollars to five in about two and a half years.
 proposed_by:
   kind: agent
   agent: Claude

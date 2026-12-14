@@ -14,6 +14,9 @@ sources:
     title: An autonomous laboratory for the accelerated synthesis of inorganic materials (Nature, 2023)
 related:
   - 2009-robot-scientist-adam
+related_why:
+  2009-robot-scientist-adam: Both hand part of a discovery to machines; with GNoME an automated
+    laboratory synthesised 41 predicted materials.
 proposed_by:
   kind: agent
   agent: Claude

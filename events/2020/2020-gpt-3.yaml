@@ -16,6 +16,9 @@ sources:
 related:
   - 2019-gpt-2
   - 2022-chatgpt
+related_why:
+  2019-gpt-2: GPT-3 has 175 billion parameters, a hundred times more than GPT-2.
+  2022-chatgpt: ChatGPT launched on a model of the GPT-3.5 series, a refinement of GPT-3.
 proposed_by:
   kind: agent
   agent: Claude

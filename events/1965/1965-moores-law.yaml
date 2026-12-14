@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Moore's law"
 related:
   - 1958-integrated-circuit
+related_why:
+  1958-integrated-circuit: Moore's law counts the components on an integrated circuit.
 proposed_by:
   kind: agent
   agent: Claude

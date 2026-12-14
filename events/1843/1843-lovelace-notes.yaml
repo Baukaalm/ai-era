@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Note G"
 related:
   - 1837-analytical-engine
+related_why:
+  1837-analytical-engine: Lovelace's Notes describe the Analytical Engine and how to program it.
 proposed_by:
   kind: agent
   agent: Claude

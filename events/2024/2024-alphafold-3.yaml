@@ -15,6 +15,10 @@ sources:
 related:
   - 2021-alphafold-database
   - 2015-diffusion-models
+related_why:
+  2021-alphafold-database: AlphaFold 2 predicts the shape of a protein; AlphaFold 3 predicts how it
+    binds DNA, RNA and small molecules.
+  2015-diffusion-models: AlphaFold 3 builds structures by a diffusion process, the method proposed in 2015.
 proposed_by:
   kind: agent
   agent: Claude

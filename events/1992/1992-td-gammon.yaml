@@ -16,6 +16,10 @@ sources:
 related:
   - 1959-samuel-checkers
   - 1979-bkg-backgammon
+related_why:
+  1959-samuel-checkers: Both learn a board game by playing against themselves and adjusting how they score positions.
+  1979-bkg-backgammon: BKG 9.8 beat the backgammon world champion in 1979; TD-Gammon reached
+    world-class play in 1992 by teaching itself.
 proposed_by:
   kind: agent
   agent: Claude

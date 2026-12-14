@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Universal approximation theorem"
 related:
   - 1969-perceptrons-book
+related_why:
+  1969-perceptrons-book: Minsky and Papert showed what one layer cannot compute; Cybenko proved that
+    one hidden layer can approximate any continuous function.
 proposed_by:
   kind: agent
   agent: Claude

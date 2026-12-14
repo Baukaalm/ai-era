@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Robot Scientist"
 related:
   - 1965-dendral
+related_why:
+  1965-dendral: DENDRAL inferred molecular structures from data; Adam also forms the hypotheses and
+    runs the experiments.
 proposed_by:
   kind: agent
   agent: Claude

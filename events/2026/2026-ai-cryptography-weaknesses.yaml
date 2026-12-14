@@ -17,6 +17,9 @@ sources:
     title: "BankInfoSecurity: OpenAI, Anthropic uncover cryptographic weaknesses"
 related:
   - 2026-claude-mythos-preview
+related_why:
+  2026-claude-mythos-preview: Mythos found flaws in software; later unreleased models found weaknesses
+    in the mathematics of cryptography itself.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: General Data Protection Regulation"
 related:
   - 2024-eu-ai-act
+related_why:
+  2024-eu-ai-act: The GDPR limits decisions made solely by automated processing; the EU's AI Act
+    regulates the systems themselves.
 proposed_by:
   kind: agent
   agent: Claude

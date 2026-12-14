@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Dartmouth workshop"
 related:
   - 1950-turing-test
+related_why:
+  1950-turing-test: Turing asked whether machines can think; the Dartmouth workshop made the question
+    a research field.
 proposed_by:
   kind: agent
   agent: Claude

@@ -21,6 +21,9 @@ related:
   - 1956-logic-theorist
   - 1972-prolog
   - 1996-eqp-robbins-conjecture
+related_why:
+  1956-logic-theorist: The Logic Theorist searched for proofs by rules of thumb; Robinson gave
+    machines one rule of inference, resolution.
 proposed_by:
   kind: agent
   agent: Claude

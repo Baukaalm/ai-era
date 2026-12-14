@@ -22,6 +22,10 @@ sources:
 related:
   - 2025-deepseek-r1
   - 2022-us-chip-export-controls
+related_why:
+  2025-deepseek-r1: DeepSeek, which released R1 in 2025, is one of the three laboratories Anthropic accuses.
+  2022-us-chip-export-controls: Both concern China's access to American AI, to the chips in 2022 and
+    to the models' answers in 2026.
 proposed_by:
   kind: agent
   agent: Claude

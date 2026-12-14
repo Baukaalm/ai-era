@@ -16,6 +16,9 @@ sources:
     title: Bartz v. Anthropic settlement website
 related:
   - 2023-nyt-v-openai
+related_why:
+  2023-nyt-v-openai: Both are copyright cases over training data. The Times sued OpenAI in 2023;
+    authors settled with Anthropic in 2025.
 proposed_by:
   kind: agent
   agent: Claude

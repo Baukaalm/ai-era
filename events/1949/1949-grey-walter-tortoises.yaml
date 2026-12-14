@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Turtle (robot)"
 related:
   - 1948-wiener-cybernetics
+related_why:
+  1948-wiener-cybernetics: Wiener's book describes purposeful behaviour that comes from feedback; Grey
+    Walter's tortoises show it.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,9 @@ sources:
 related:
   - 1879-frege-begriffsschrift
   - 1936-turing-machine
+related_why:
+  1879-frege-begriffsschrift: Gödel proved the limits of formal systems of the kind Frege founded.
+  1936-turing-machine: Gödel's coding of statements as numbers prepared the ground for Turing's machine.
 proposed_by:
   kind: agent
   agent: Claude

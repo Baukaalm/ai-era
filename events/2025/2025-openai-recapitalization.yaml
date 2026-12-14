@@ -18,6 +18,9 @@ sources:
     title: "Microsoft: The next chapter of the Microsoft–OpenAI partnership"
 related:
   - 2015-openai-founded
+related_why:
+  2015-openai-founded: The laboratory founded in 2015 as a non-profit can, from 2025, raise capital
+    like an ordinary corporation.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Organization of Behavior"
 related:
   - 1943-mcculloch-pitts-neuron
+related_why:
+  1943-mcculloch-pitts-neuron: McCulloch and Pitts modelled the neuron; Hebb proposed how the connections between neurons learn.
 proposed_by:
   kind: agent
   agent: Claude

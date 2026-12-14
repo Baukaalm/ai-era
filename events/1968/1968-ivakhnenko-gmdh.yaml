@@ -23,6 +23,11 @@ sources:
 related:
   - 1958-perceptron
   - 1805-legendre-least-squares
+related_why:
+  1958-perceptron: The perceptron has one layer of learned weights; Ivakhnenko's method grows a
+    network of many layers.
+  1805-legendre-least-squares: Each unit of Ivakhnenko's network is a small polynomial fitted by least
+    squares, Legendre's method.
 proposed_by:
   kind: agent
   agent: Claude

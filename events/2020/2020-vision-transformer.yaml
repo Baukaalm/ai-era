@@ -15,6 +15,10 @@ sources:
 related:
   - 2017-transformer
   - 2012-alexnet
+related_why:
+  2017-transformer: The vision transformer feeds image patches to a standard transformer as if they were words.
+  2012-alexnet: The vision transformer matched the convolutional networks that had led computer vision
+    since AlexNet.
 proposed_by:
   kind: agent
   agent: Claude

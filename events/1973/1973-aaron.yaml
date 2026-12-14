@@ -20,6 +20,8 @@ sources:
 related:
   - 2018-edmond-de-belamy
   - 2022-theatre-dopera-spatial
+related_why:
+  2022-theatre-dopera-spatial: Both raise the question of who the author is when a program makes the picture.
 proposed_by:
   kind: agent
   agent: Claude

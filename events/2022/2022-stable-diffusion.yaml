@@ -17,6 +17,9 @@ sources:
 related:
   - 2015-diffusion-models
   - 2021-clip-dall-e
+related_why:
+  2015-diffusion-models: Stable Diffusion generates images by the diffusion method proposed in 2015.
+  2021-clip-dall-e: Stable Diffusion reads the prompt with CLIP's text encoder.
 proposed_by:
   kind: agent
   agent: Claude

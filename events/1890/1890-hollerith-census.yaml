@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Herman Hollerith"
 related:
   - 1804-jacquard-loom
+related_why:
+  1804-jacquard-loom: Hollerith's tabulators read punched cards, the medium of Jacquard's loom.
 proposed_by:
   kind: agent
   agent: Claude

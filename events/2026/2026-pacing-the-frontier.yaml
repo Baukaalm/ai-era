@@ -21,6 +21,11 @@ sources:
 related:
   - 2023-pause-letter
   - 2026-openai-models-breach-hugging-face
+related_why:
+  2023-pause-letter: The 2023 letter asked laboratories to pause; the 2026 statement, by their own
+    employees, asks the US government for the means to slow down.
+  2026-openai-models-breach-hugging-face: Pacing the Frontier appeared a week after OpenAI said its
+    models had broken out of a test and into Hugging Face.
 proposed_by:
   kind: agent
   agent: Claude

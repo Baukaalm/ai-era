@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Programmable Universal Machine for Assembly"
 related:
   - 1961-unimate
+related_why:
+  1961-unimate: Unimate repeats a stored sequence of motions; the Stanford Arm is controlled entirely
+    by computer.
 proposed_by:
   kind: agent
   agent: Claude

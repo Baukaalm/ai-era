@@ -19,6 +19,11 @@ sources:
 related:
   - 2022-us-chip-export-controls
   - 2026-claude-mythos-preview
+related_why:
+  2022-us-chip-export-controls: US export controls on AI reached chips in 2022 and, for the first
+    time, the models themselves in 2026.
+  2026-claude-mythos-preview: Anthropic gave Mythos Preview only to defenders because it finds
+    software flaws; two months later the US put Mythos 5 under export controls.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,10 @@ sources:
 related:
   - 2024-eu-ai-act
   - 2025-eu-gpai-obligations
+related_why:
+  2024-eu-ai-act: Enforcement began two years after the AI Act entered into force.
+  2025-eu-gpai-obligations: The Commission's power to enforce the rules for general-purpose models
+    began a year after they took effect.
 proposed_by:
   kind: agent
   agent: Claude

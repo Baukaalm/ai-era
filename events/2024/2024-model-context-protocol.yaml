@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Model Context Protocol"
 related:
   - 2023-gpt-4
+related_why:
+  2023-gpt-4: Once models like GPT-4 were built into other software, each connection needed custom
+    work; the protocol standardises it.
 proposed_by:
   kind: agent
   agent: Claude

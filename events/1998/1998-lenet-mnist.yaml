@@ -16,6 +16,9 @@ sources:
 related:
   - 1989-lecun-zip-codes
   - 1980-neocognitron
+related_why:
+  1989-lecun-zip-codes: LeNet-5 is the mature form of the network that read zip codes in 1989.
+  1980-neocognitron: LeNet-5 is a convolutional network, a design descended from the neocognitron.
 proposed_by:
   kind: agent
   agent: Claude

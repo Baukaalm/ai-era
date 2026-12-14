@@ -15,6 +15,11 @@ sources:
 related:
   - 1950-turing-test
   - 1972-dreyfus-what-computers-cant-do
+related_why:
+  1950-turing-test: Searle answers Turing's test with a program that could pass for a Chinese speaker
+    and understand nothing.
+  1972-dreyfus-what-computers-cant-do: Dreyfus says intelligence is not rule-following; Searle says
+    following rules is not understanding.
 proposed_by:
   kind: agent
   agent: Claude

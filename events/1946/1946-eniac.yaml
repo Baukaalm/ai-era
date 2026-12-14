@@ -14,6 +14,9 @@ sources:
     title: "Computer History Museum: ENIAC"
 related:
   - 1945-von-neumann-first-draft
+related_why:
+  1945-von-neumann-first-draft: The EDVAC report came out of the ENIAC project and describes the
+    machine planned as its successor.
 proposed_by:
   kind: agent
   agent: Claude

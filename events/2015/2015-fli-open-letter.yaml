@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Open letter on artificial intelligence (2015)"
 related:
   - 2014-superintelligence-book
+related_why:
+  2014-superintelligence-book: Bostrom's book made the case for AI safety research; the letter, months
+    later, called for it and listed priorities.
 proposed_by:
   kind: agent
   agent: Claude

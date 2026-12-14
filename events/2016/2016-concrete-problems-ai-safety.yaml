@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: AI safety"
 related:
   - 2014-superintelligence-book
+related_why:
+  2014-superintelligence-book: Bostrom argued the risk in a book; 'Concrete Problems in AI Safety'
+    turned it into experiments researchers can run.
 proposed_by:
   kind: agent
   agent: Claude

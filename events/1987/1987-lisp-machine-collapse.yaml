@@ -17,6 +17,11 @@ related:
   - 1980-xcon
   - 1973-lighthill-report
   - 1958-lisp
+related_why:
+  1980-xcon: XCON started the rush to expert systems; the collapse of the Lisp machine market ended it.
+  1973-lighthill-report: The Lighthill report set off the first AI winter in Britain; the collapse of
+    the Lisp machine market opened the second.
+  1958-lisp: Lisp machines were computers built to run Lisp.
 proposed_by:
   kind: agent
   agent: Claude

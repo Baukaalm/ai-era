@@ -16,6 +16,9 @@ sources:
 related:
   - 2023-gpt-4
   - 2022-chatgpt
+related_why:
+  2023-gpt-4: GPT-5 succeeded the GPT-4 line, which had served ChatGPT for two years.
+  2022-chatgpt: GPT-5 became the default model of ChatGPT, by then used by some 700 million people a week.
 proposed_by:
   kind: agent
   agent: Claude

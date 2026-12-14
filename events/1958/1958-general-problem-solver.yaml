@@ -17,6 +17,8 @@ sources:
     title: "Wikipedia: General Problem Solver"
 related:
   - 1956-logic-theorist
+related_why:
+  1956-logic-theorist: The General Problem Solver grew out of the Logic Theorist, by the same three authors.
 proposed_by:
   kind: agent
   agent: Claude

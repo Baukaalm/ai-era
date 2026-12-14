@@ -19,6 +19,9 @@ sources:
     title: "Wikipedia: The Engine"
 related:
   - 1818-frankenstein
+related_why:
+  1818-frankenstein: Swift laughs at a machine that writes books; a century later Shelley takes a
+    man-made creature seriously.
 proposed_by:
   kind: agent
   agent: Claude

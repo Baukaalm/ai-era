@@ -15,6 +15,10 @@ sources:
 related:
   - 2017-alphago-zero
   - 2013-dqn-atari
+related_why:
+  2017-alphago-zero: AlphaZero is given the rules of the game; MuZero learns its own model of the game
+    and matches AlphaZero's play.
+  2013-dqn-atari: Both learn Atari games from the screen; MuZero set a new record.
 proposed_by:
   kind: agent
   agent: Claude

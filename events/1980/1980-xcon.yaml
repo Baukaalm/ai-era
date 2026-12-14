@@ -15,6 +15,8 @@ sources:
 related:
   - 1976-mycin
   - 1991-dart-gulf-war
+related_why:
+  1976-mycin: MYCIN never left the laboratory; XCON put an expert system to daily work at a company.
 proposed_by:
   kind: agent
   agent: Claude

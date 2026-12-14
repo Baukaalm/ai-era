@@ -18,6 +18,8 @@ sources:
     title: "Jürgen Schmidhuber: Who Invented Backpropagation?"
 related:
   - 1958-perceptron
+related_why:
+  1958-perceptron: The perceptron learns one layer of weights; backpropagation trains every layer of a network.
 proposed_by:
   kind: agent
   agent: Claude

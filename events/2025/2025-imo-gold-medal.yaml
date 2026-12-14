@@ -15,6 +15,9 @@ sources:
       standard at the International Mathematical Olympiad"
 related:
   - 2024-alphaproof-imo
+related_why:
+  2024-alphaproof-imo: Silver in 2024, with a formal language and days of computing; gold in 2025, in
+    plain language and within contest time.
 proposed_by:
   kind: agent
   agent: Claude

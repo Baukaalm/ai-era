@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Honda E series"
 related:
   - 1973-wabot-1
+related_why:
+  1973-wabot-1: WABOT-1 started the Japanese line of humanoid robots that leads to ASIMO.
 proposed_by:
   kind: agent
   agent: Claude

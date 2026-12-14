@@ -13,6 +13,8 @@ sources:
     title: "Wikipedia: Konrad Zuse"
 related:
   - 1703-leibniz-binary-arithmetic
+related_why:
+  1703-leibniz-binary-arithmetic: The Z3 computes in the binary arithmetic Leibniz set out.
 proposed_by:
   kind: agent
   agent: Claude

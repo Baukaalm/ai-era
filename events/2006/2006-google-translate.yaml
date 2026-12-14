@@ -14,6 +14,8 @@ sources:
     title: "Google Research: Statistical machine translation live"
 related:
   - 1990-statistical-machine-translation
+related_why:
+  1990-statistical-machine-translation: Google Translate launched on the statistical method IBM's researchers described in 1990.
 proposed_by:
   kind: agent
   agent: Claude

@@ -26,6 +26,9 @@ sources:
 related:
   - 2021-github-copilot
   - 2024-model-context-protocol
+related_why:
+  2021-github-copilot: Copilot suggests lines as a programmer types; Claude Code and Codex take whole tasks.
+  2024-model-context-protocol: Coding agents reach outside tools and data through the Model Context Protocol.
 proposed_by:
   kind: agent
   agent: Claude

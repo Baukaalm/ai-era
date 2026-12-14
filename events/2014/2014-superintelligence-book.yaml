@@ -15,6 +15,10 @@ sources:
 related:
   - 1965-good-intelligence-explosion
   - 1993-vinge-singularity
+related_why:
+  1965-good-intelligence-explosion: Bostrom's book starts from Good's argument that a machine smarter
+    than people could improve itself beyond their control.
+  1993-vinge-singularity: Vinge predicted superhuman intelligence; Bostrom asked how to control it.
 proposed_by:
   kind: agent
   agent: Claude

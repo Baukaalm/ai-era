@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Word2vec"
 related:
   - 2003-neural-language-model
+related_why:
+  2003-neural-language-model: Bengio's model learned a vector for every word; word2vec made such
+    vectors fast to train on billions of words.
 proposed_by:
   kind: agent
   agent: Claude

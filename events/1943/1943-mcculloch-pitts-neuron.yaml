@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Artificial neuron"
 related:
   - 1854-boole-laws-of-thought
+related_why:
+  1854-boole-laws-of-thought: McCulloch and Pitts proved that networks of model neurons can compute
+    any expression of Boole's logic.
 proposed_by:
   kind: agent
   agent: Claude

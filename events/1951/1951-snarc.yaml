@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Marvin Minsky"
 related:
   - 1949-hebb-organization-of-behavior
+related_why:
+  1949-hebb-organization-of-behavior: SNARC strengthens the connections that lead to success, the kind of learning Hebb proposed.
 proposed_by:
   kind: agent
   agent: Claude

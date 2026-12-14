@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Maschinenmensch"
 related:
   - 1921-rur-robot
+related_why:
+  1921-rur-robot: Čapek's play named the robot; Lang's film gave it a face on screen.
 proposed_by:
   kind: agent
   agent: Claude

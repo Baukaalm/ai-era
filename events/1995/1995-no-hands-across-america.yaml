@@ -15,6 +15,10 @@ sources:
 related:
   - 1989-alvinn
   - 1987-vamors-autobahn
+related_why:
+  1989-alvinn: Both drove Carnegie Mellon's Navlab vehicles, and Dean Pomerleau worked on both.
+  1987-vamors-autobahn: In 1995 Dickmanns's group, the builders of VaMoRs, drove from Munich to
+    Denmark and back, the year Navlab 5 crossed the United States.
 proposed_by:
   kind: agent
   agent: Claude

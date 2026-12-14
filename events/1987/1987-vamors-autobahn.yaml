@@ -21,6 +21,8 @@ related:
   - 1979-stanford-cart
   - 1989-alvinn
   - 1995-no-hands-across-america
+related_why:
+  1979-stanford-cart: Both vehicles drive by camera. The Cart took five hours to cross a room; VaMoRs reached 96 km/h.
 proposed_by:
   kind: agent
   agent: Claude

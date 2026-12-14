@@ -17,6 +17,8 @@ sources:
 related:
   - 2020-gpt-3
   - 2025-claude-code
+related_why:
+  2020-gpt-3: Copilot launched on Codex, a GPT-3 model trained further on public code.
 proposed_by:
   kind: agent
   agent: Claude

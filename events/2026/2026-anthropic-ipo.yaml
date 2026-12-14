@@ -17,6 +17,9 @@ sources:
     title: "The Next Web: Anthropic shares close 17% above their IPO price on first day of trading"
 related:
   - 2025-openai-recapitalization
+related_why:
+  2025-openai-recapitalization: OpenAI restructured in 2025 so that it could raise capital like an
+    ordinary company; Anthropic went public a year later.
 proposed_by:
   kind: agent
   agent: Claude

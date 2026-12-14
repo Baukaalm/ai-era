@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: IBM Watson"
 related:
   - 1997-deep-blue-kasparov
+related_why:
+  1997-deep-blue-kasparov: IBM built both machines to beat human champions in public, Deep Blue at
+    chess and Watson at a quiz show.
 proposed_by:
   kind: agent
   agent: Claude

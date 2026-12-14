@@ -15,6 +15,8 @@ sources:
     title: "Writers Guild of America: Summary of the 2023 WGA MBA"
 related:
   - 1811-luddites
+related_why:
+  1811-luddites: Workers resist a machine that undercuts their trade, by breaking frames in 1811 and by contract in 2023.
 proposed_by:
   kind: agent
   agent: Claude

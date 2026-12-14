@@ -15,6 +15,9 @@ sources:
     title: "United Nations: General Assembly meeting coverage GA/12751"
 related:
   - 2021-unesco-ethics-recommendation
+related_why:
+  2021-unesco-ethics-recommendation: UNESCO, a UN agency, adopted an ethics recommendation on AI in
+    2021; the General Assembly appointed a scientific panel in 2026.
 proposed_by:
   kind: agent
   agent: Claude

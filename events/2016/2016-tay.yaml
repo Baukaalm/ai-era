@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Tay (chatbot)"
 related:
   - 1966-eliza
+related_why:
+  1966-eliza: Both chatbots are remembered for what people did with them. They confided in ELIZA and
+    corrupted Tay.
 proposed_by:
   kind: agent
   agent: Claude

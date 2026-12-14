@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Stanley (vehicle)"
 related:
   - 1995-no-hands-across-america
+related_why:
+  1995-no-hands-across-america: In 1995 a car steered itself while people worked the pedals; in 2005
+    five cars finished a desert course with no one aboard.
 proposed_by:
   kind: agent
   agent: Claude

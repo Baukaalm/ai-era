@@ -21,6 +21,9 @@ sources:
 related:
   - 2009-imagenet
   - 1989-lecun-zip-codes
+related_why:
+  2009-imagenet: AlexNet won the recognition challenge built on ImageNet.
+  1989-lecun-zip-codes: AlexNet is a convolutional network, the design LeCun trained on zip codes in 1989, grown deeper.
 proposed_by:
   kind: agent
   agent: Claude

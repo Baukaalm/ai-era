@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Computing Machinery and Intelligence"
 related:
   - 1936-turing-machine
+related_why:
+  1936-turing-machine: Alan Turing wrote both papers. The first defines what a machine can compute,
+    the second asks whether it can think.
 proposed_by:
   kind: agent
   agent: Claude

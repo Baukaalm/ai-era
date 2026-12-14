@@ -18,6 +18,11 @@ related:
   - 1956-logic-theorist
   - 1977-wu-method
   - 1996-eqp-robbins-conjecture
+related_why:
+  1956-logic-theorist: From 38 theorems of Principia Mathematica in 1956 to four of six Olympiad problems in 2024.
+  1977-wu-method: DeepMind named Wu's method as the previous state of the art in geometry when it
+    presented AlphaGeometry.
+  1996-eqp-robbins-conjecture: EQP settled an open conjecture in 1996; AlphaProof solved Olympiad problems in 2024.
 proposed_by:
   kind: agent
   agent: Claude

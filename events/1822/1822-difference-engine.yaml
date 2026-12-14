@@ -14,6 +14,8 @@ sources:
     title: "Computer History Museum: The Engines"
 related:
   - 1837-analytical-engine
+related_why:
+  1837-analytical-engine: Work on the Difference Engine led Babbage to the Analytical Engine.
 proposed_by:
   kind: agent
   agent: Claude

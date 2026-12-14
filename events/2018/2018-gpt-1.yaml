@@ -16,6 +16,9 @@ sources:
 related:
   - 2017-transformer
   - 2022-chatgpt
+related_why:
+  2017-transformer: GPT is a transformer trained to predict the next word.
+  2022-chatgpt: GPT's recipe, pre-train once and adapt, scaled up over four years into ChatGPT.
 proposed_by:
   kind: agent
   agent: Claude

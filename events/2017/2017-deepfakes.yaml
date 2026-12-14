@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Deepfake"
 related:
   - 2014-generative-adversarial-networks
+related_why:
+  2014-generative-adversarial-networks: GANs made photorealistic fake faces possible; deepfakes
+    brought fake video of real people to the public.
 proposed_by:
   kind: agent
   agent: Claude

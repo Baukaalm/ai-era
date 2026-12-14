@@ -16,6 +16,8 @@ sources:
     title: "Decrypt: Boston Dynamics unveils first commercial Atlas humanoid robot"
 related:
   - 2023-rt-2
+related_why:
+  2023-rt-2: Atlas is to reason with Google DeepMind's foundation models, the line of work RT-2 began.
 proposed_by:
   kind: agent
   agent: Claude

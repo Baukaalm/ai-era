@@ -22,6 +22,10 @@ sources:
 related:
   - 2025-imo-gold-medal
   - 2025-alphaevolve
+related_why:
+  2025-imo-gold-medal: From contest problems in 2025 to a claimed proof of a Millennium Prize problem in 2026.
+  2025-alphaevolve: AlphaEvolve advanced several open problems in mathematics; OpenAI claimed a full
+    proof of one of the best known.
 proposed_by:
   kind: agent
   agent: Claude

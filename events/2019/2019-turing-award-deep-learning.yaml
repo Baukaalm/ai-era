@@ -15,6 +15,10 @@ sources:
 related:
   - 1986-backpropagation
   - 2012-alexnet
+related_why:
+  1986-backpropagation: The award honours Hinton, a co-author of the 1986 backpropagation paper.
+  2012-alexnet: AlexNet, from Hinton's group, is the result that brought the laureates' approach into
+    the mainstream.
 proposed_by:
   kind: agent
   agent: Claude

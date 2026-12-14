@@ -15,6 +15,9 @@ sources:
     title: "US National Transportation Safety Board: investigation HWY18MH010"
 related:
   - 2005-darpa-grand-challenge
+related_why:
+  2005-darpa-grand-challenge: Engineers of the Grand Challenge founded the self-driving industry; the
+    Uber crash of 2018 was its first pedestrian death.
 proposed_by:
   kind: agent
   agent: Claude

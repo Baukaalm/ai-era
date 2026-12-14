@@ -18,6 +18,11 @@ related:
   - 1958-general-problem-solver
   - 1973-lighthill-report
   - 1980-chinese-room
+related_why:
+  1958-general-problem-solver: Dreyfus's target is programs like the General Problem Solver, which
+    reduce intelligence to formal rules and search.
+  1973-lighthill-report: A year apart a philosopher's book and a government report say that AI has not
+    delivered what it promised.
 proposed_by:
   kind: agent
   agent: Claude

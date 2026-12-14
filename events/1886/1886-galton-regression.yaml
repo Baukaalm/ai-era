@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Regression toward the mean"
 related:
   - 1805-legendre-least-squares
+related_why:
+  1805-legendre-least-squares: Legendre gave the method for fitting a line to data; Galton gave regression its name.
 proposed_by:
   kind: agent
   agent: Claude

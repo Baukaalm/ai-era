@@ -18,6 +18,10 @@ sources:
 related:
   - 2022-us-chip-export-controls
   - 2023-nvidia-trillion
+related_why:
+  2022-us-chip-export-controls: DeepSeek built R1 in China under the US chip controls and said it cost
+    a fraction of American models.
+  2023-nvidia-trillion: On the news of R1 Nvidia lost nearly 600 billion dollars of market value in a day.
 proposed_by:
   kind: agent
   agent: Claude

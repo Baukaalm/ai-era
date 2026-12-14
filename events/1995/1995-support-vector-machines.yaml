@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Support vector machine"
 related:
   - 1971-vapnik-chervonenkis-theory
+related_why:
+  1971-vapnik-chervonenkis-theory: Support vector machines put Vapnik's statistical learning theory into a working classifier.
 proposed_by:
   kind: agent
   agent: Claude

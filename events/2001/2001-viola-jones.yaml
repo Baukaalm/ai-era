@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Viola–Jones object detection framework"
 related:
   - 1997-adaboost
+related_why:
+  1997-adaboost: The detector's brightness tests are chosen by boosting, the method of AdaBoost.
 proposed_by:
   kind: agent
   agent: Claude

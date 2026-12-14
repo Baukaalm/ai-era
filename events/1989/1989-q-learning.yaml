@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Q-learning"
 related:
   - 1959-samuel-checkers
+related_why:
+  1959-samuel-checkers: Samuel's program learned from the difference between successive predictions;
+    Q-learning applies the same idea to the value of each action.
 proposed_by:
   kind: agent
   agent: Claude

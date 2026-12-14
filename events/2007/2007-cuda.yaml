@@ -15,6 +15,9 @@ sources:
 related:
   - 1999-geforce-256
   - 2012-alexnet
+related_why:
+  1999-geforce-256: CUDA opens Nvidia's graphics chips, the line begun by the GeForce 256, to any calculation.
+  2012-alexnet: AlexNet was trained on two Nvidia graphics cards programmed through CUDA.
 proposed_by:
   kind: agent
   agent: Claude

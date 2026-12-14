@@ -16,6 +16,10 @@ sources:
 related:
   - 1989-q-learning
   - 1992-td-gammon
+related_why:
+  1989-q-learning: DQN is Q-learning with a deep network in place of a table of values.
+  1992-td-gammon: Both pair reinforcement learning with a neural network, TD-Gammon for backgammon and
+    DQN for Atari games.
 proposed_by:
   kind: agent
   agent: Claude

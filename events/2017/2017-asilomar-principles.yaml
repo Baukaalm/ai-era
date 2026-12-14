@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Asilomar Conference on Beneficial AI"
 related:
   - 2015-fli-open-letter
+related_why:
+  2015-fli-open-letter: The Future of Life Institute organised both, a call for safety research in
+    2015 and 23 principles in 2017.
 proposed_by:
   kind: agent
   agent: Claude

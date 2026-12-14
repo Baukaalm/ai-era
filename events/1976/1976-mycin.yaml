@@ -16,6 +16,9 @@ sources:
       (JAMA, 1979)"
 related:
   - 1965-dendral
+related_why:
+  1965-dendral: Both are Stanford expert systems built on specialists' rules, DENDRAL for chemistry
+    and MYCIN for medicine.
 proposed_by:
   kind: agent
   agent: Claude

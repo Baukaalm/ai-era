@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Terry Winograd"
 related:
   - 1966-eliza
+related_why:
+  1966-eliza: ELIZA answers by matching keywords; SHRDLU, also from MIT, reasons about its world of blocks.
 proposed_by:
   kind: agent
   agent: Claude

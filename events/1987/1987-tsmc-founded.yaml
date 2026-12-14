@@ -24,6 +24,11 @@ related:
   - 1965-moores-law
   - 1999-geforce-256
   - 2022-us-chip-export-controls
+related_why:
+  1958-integrated-circuit: TSMC makes integrated circuits that other companies design.
+  1965-moores-law: Keeping to Moore's law made chip factories ever costlier; TSMC's foundry lets a
+    company design chips without owning one.
+  1999-geforce-256: TSMC manufactured the GeForce 256; Nvidia designs its chips and owns no factory.
 proposed_by:
   kind: agent
   agent: Claude

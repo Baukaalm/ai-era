@@ -13,6 +13,8 @@ sources:
     title: "Adam: A Method for Stochastic Optimization (arXiv:1412.6980)"
 related:
   - 1986-backpropagation
+related_why:
+  1986-backpropagation: Backpropagation computes the gradients; Adam decides how far to step along them.
 proposed_by:
   kind: agent
   agent: Claude

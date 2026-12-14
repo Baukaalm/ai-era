@@ -16,6 +16,8 @@ sources:
 related:
   - 1770-the-turk
   - 1950-shannon-chess
+related_why:
+  1770-the-turk: The Turk played chess with a human master hidden inside; El Ajedrecista played by itself.
 proposed_by:
   kind: agent
   agent: Claude

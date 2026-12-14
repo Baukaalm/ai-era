@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: I. J. Good"
 related:
   - 1863-darwin-among-the-machines
+related_why:
+  1863-darwin-among-the-machines: Butler warned that machines may outgrow humans; Good described how,
+    with a machine that designs better machines.
 proposed_by:
   kind: agent
   agent: Claude

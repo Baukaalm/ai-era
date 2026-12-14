@@ -15,6 +15,9 @@ sources:
 related:
   - 2016-alphago-lee-sedol
   - 1992-td-gammon
+related_why:
+  2016-alphago-lee-sedol: AlphaGo Zero won 100 games to 0 against the version of AlphaGo that had defeated Lee Sedol.
+  1992-td-gammon: Both start from random play and learn only by playing themselves.
 proposed_by:
   kind: agent
   agent: Claude

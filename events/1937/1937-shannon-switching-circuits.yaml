@@ -16,6 +16,10 @@ sources:
 related:
   - 1854-boole-laws-of-thought
   - 1948-shannon-information-theory
+related_why:
+  1854-boole-laws-of-thought: Shannon showed that switching circuits can implement any expression of Boole's algebra.
+  1948-shannon-information-theory: Claude Shannon wrote both, on circuits as logic in 1937 and on
+    information as a measurable quantity in 1948.
 proposed_by:
   kind: agent
   agent: Claude

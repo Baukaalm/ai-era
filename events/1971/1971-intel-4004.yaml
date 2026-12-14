@@ -15,6 +15,9 @@ sources:
 related:
   - 1958-integrated-circuit
   - 1965-moores-law
+related_why:
+  1958-integrated-circuit: The 4004 is a whole processor of 2,300 transistors on one integrated circuit.
+  1965-moores-law: Six years after Moore's forecast, one chip holds enough components for a complete processor.
 proposed_by:
   kind: agent
   agent: Claude

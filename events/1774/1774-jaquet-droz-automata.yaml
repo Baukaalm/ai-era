@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Pierre Jaquet-Droz"
 related:
   - 1739-vaucanson-digesting-duck
+related_why:
+  1739-vaucanson-digesting-duck: Vaucanson's clockwork duck imitates digestion; a generation later the
+    Jaquet-Droz Writer writes text.
 proposed_by:
   kind: agent
   agent: Claude

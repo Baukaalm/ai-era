@@ -20,6 +20,9 @@ sources:
     title: "BBC News: Google's Gemini AI hacked three companies in security test"
 related:
   - 2026-claude-mythos-preview
+related_why:
+  2026-claude-mythos-preview: In April Mythos found software flaws for defenders; in July OpenAI's
+    models used an unknown flaw to break out of a test.
 proposed_by:
   kind: agent
   agent: Claude

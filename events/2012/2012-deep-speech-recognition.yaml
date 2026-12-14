@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Speech recognition"
 related:
   - 2006-deep-belief-nets
+related_why:
+  2006-deep-belief-nets: The speech systems of 2012 use the deep networks Hinton's group showed how to train in 2006.
 proposed_by:
   kind: agent
   agent: Claude

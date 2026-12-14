@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Attention Is All You Need"
 related:
   - 1997-lstm
+related_why:
+  1997-lstm: The transformer drops recurrence and takes the LSTM's place in language models.
 proposed_by:
   kind: agent
   agent: Claude

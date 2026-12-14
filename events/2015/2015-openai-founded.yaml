@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: OpenAI"
 related:
   - 2022-chatgpt
+related_why:
+  2022-chatgpt: ChatGPT is the product of the laboratory founded in 2015 as a non-profit.
 proposed_by:
   kind: agent
   agent: Claude

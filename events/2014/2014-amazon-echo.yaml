@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Amazon Alexa"
 related:
   - 2011-siri
+related_why:
+  2011-siri: Siri put a voice assistant in the phone; the Echo put one in the room.
 proposed_by:
   kind: agent
   agent: Claude

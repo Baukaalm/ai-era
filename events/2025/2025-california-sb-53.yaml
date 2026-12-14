@@ -16,6 +16,9 @@ sources:
     title: "Future of Privacy Forum: California's SB 53, the first frontier AI law, explained"
 related:
   - 2023-us-executive-order
+related_why:
+  2023-us-executive-order: The 2023 federal order asked developers for safety test results and was
+    revoked; California wrote similar duties into state law.
 proposed_by:
   kind: agent
   agent: Claude

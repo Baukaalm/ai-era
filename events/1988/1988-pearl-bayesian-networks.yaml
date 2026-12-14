@@ -16,6 +16,9 @@ sources:
 related:
   - 1763-bayes-essay
   - 1976-mycin
+related_why:
+  1763-bayes-essay: Pearl's networks update beliefs by Bayes' theorem.
+  1976-mycin: Bayesian networks displaced ad hoc certainty factors of the kind MYCIN used.
 proposed_by:
   kind: agent
   agent: Claude

@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Arthur Samuel (computer scientist)"
 related:
   - 1950-shannon-chess
+related_why:
+  1950-shannon-chess: Samuel's program scores positions, as Shannon proposed, and learns the scoring by playing itself.
 proposed_by:
   kind: agent
   agent: Claude

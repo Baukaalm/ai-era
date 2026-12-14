@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: Deep Blue versus Garry Kasparov"
 related:
   - 1950-shannon-chess
+related_why:
+  1950-shannon-chess: Deep Blue plays by Shannon's scheme, searching ahead and scoring the positions it reaches.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Long short-term memory"
 related:
   - 1986-backpropagation
+related_why:
+  1986-backpropagation: Error signals fade as backpropagation runs over long sequences; the LSTM's gates keep them alive.
 proposed_by:
   kind: agent
   agent: Claude

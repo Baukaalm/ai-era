@@ -21,6 +21,12 @@ related:
   - 1965-robinson-resolution
   - 1977-wu-method
   - 2024-alphaproof-imo
+related_why:
+  1956-logic-theorist: The Logic Theorist re-proved known theorems; forty years later EQP proved one
+    that mathematicians could not.
+  1965-robinson-resolution: Both come from Argonne National Laboratory, where Robinson worked out
+    resolution and McCune wrote EQP.
+  1977-wu-method: Both prove theorems by machine; EQP's proof settled a problem mathematicians had left open.
 proposed_by:
   kind: agent
   agent: Claude

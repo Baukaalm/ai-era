@@ -16,6 +16,9 @@ sources:
     title: "Latham & Watkins: English High Court rejects secondary copyright claim"
 related:
   - 2022-stable-diffusion
+related_why:
+  2022-stable-diffusion: Getty Images sued over the photographs used to train Stable Diffusion; the
+    English High Court gave its judgment in 2025.
 proposed_by:
   kind: agent
   agent: Claude

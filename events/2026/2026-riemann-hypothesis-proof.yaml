@@ -24,6 +24,12 @@ related:
   - 2026-navier-stokes-proof-claim
   - 2026-anthropic-ipo
   - 2025-imo-gold-medal
+related_why:
+  2026-navier-stokes-proof-claim: Levent Alpöge, who disputed credit for the Navier–Stokes proof,
+    released the Riemann proof he found with Claude.
+  2026-anthropic-ipo: The proof was found with Claude, the model made by Anthropic, by a mathematician on its staff.
+  2025-imo-gold-medal: In 2025 AI solved Olympiad problems set for students; in 2026 it helped prove a
+    hypothesis open since 1859.
 proposed_by:
   kind: agent
   agent: Claude

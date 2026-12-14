@@ -16,6 +16,11 @@ sources:
 related:
   - 1943-mcculloch-pitts-neuron
   - 1936-turing-machine
+related_why:
+  1943-mcculloch-pitts-neuron: Von Neumann's report borrows McCulloch and Pitts's neuron notation to
+    describe the computer's logic.
+  1936-turing-machine: Turing's universal machine reads its instructions as data; von Neumann's report
+    makes that the design of a real computer.
 proposed_by:
   kind: agent
   agent: Claude

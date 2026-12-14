@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Neocognitron"
 related:
   - 1989-lecun-zip-codes
+related_why:
+  1989-lecun-zip-codes: The neocognitron's layers of local feature detectors return in LeCun's
+    network, now trained by backpropagation.
 proposed_by:
   kind: agent
   agent: Claude

@@ -17,6 +17,11 @@ sources:
 related:
   - 2022-alphatensor
   - 1975-genetic-algorithms
+related_why:
+  2022-alphatensor: AlphaTensor found faster ways to multiply matrices; AlphaEvolve found one for
+    4-by-4 complex matrices, where Strassen's 1969 method still stood.
+  1975-genetic-algorithms: AlphaEvolve works as a genetic algorithm does. Programs are varied and
+    scored, and the best are bred further.
 proposed_by:
   kind: agent
   agent: Claude

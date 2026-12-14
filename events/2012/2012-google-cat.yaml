@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Google Brain"
 related:
   - 2006-deep-belief-nets
+related_why:
+  2006-deep-belief-nets: Both train deep networks on data without labels; Google's does it on ten million video frames.
 proposed_by:
   kind: agent
   agent: Claude

@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Regulation of artificial intelligence"
 related:
   - 2019-oecd-ai-principles
+related_why:
+  2019-oecd-ai-principles: The OECD principles were adopted by 42 countries; UNESCO's recommendation
+    by all 193 of its member states.
 proposed_by:
   kind: agent
   agent: Claude

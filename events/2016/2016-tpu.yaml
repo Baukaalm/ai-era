@@ -16,6 +16,11 @@ related:
   - 2016-alphago-lee-sedol
   - 2007-cuda
   - 2015-tensorflow
+related_why:
+  2016-alphago-lee-sedol: TPUs powered AlphaGo in its match against Lee Sedol.
+  2007-cuda: Through CUDA neural networks ran on chips made for graphics; the TPU is a chip designed
+    for them alone.
+  2015-tensorflow: The Tensor Processing Unit is named after TensorFlow and built to run it.
 proposed_by:
   kind: agent
   agent: Claude

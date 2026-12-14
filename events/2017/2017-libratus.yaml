@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Libratus"
 related:
   - 2016-alphago-lee-sedol
+related_why:
+  2016-alphago-lee-sedol: A year apart, programs beat top professionals at Go, where everything is
+    visible, and at poker, where cards are hidden.
 proposed_by:
   kind: agent
   agent: Claude

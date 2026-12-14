@@ -16,6 +16,8 @@ sources:
     title: "Anthropic: Donating MCP to the Agentic AI Foundation"
 related:
   - 2024-model-context-protocol
+related_why:
+  2024-model-context-protocol: A year after publishing the Model Context Protocol, Anthropic gave it to a foundation.
 proposed_by:
   kind: agent
   agent: Claude

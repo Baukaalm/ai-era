@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Regulation of artificial intelligence"
 related:
   - 2024-eu-ai-act
+related_why:
+  2024-eu-ai-act: The AI Act takes up the OECD's definition of an AI system.
 proposed_by:
   kind: agent
   agent: Claude

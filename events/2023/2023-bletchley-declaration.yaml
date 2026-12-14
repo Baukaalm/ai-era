@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: AI Safety Summit"
 related:
   - 2023-pause-letter
+related_why:
+  2023-pause-letter: The pause letter put AI risk before governments in March 2023; that November, 28
+    countries and the EU signed a declaration on it.
 proposed_by:
   kind: agent
   agent: Claude

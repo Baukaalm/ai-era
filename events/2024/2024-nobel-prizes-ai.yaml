@@ -17,6 +17,9 @@ sources:
 related:
   - 2020-alphafold-casp14
   - 1986-backpropagation
+related_why:
+  2020-alphafold-casp14: Half of the 2024 Nobel Prize in Chemistry went to Hassabis and Jumper for AlphaFold.
+  1986-backpropagation: Hinton, a co-author of the 1986 backpropagation paper, shared the 2024 Nobel Prize in Physics.
 proposed_by:
   kind: agent
   agent: Claude

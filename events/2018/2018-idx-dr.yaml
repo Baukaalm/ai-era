@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Artificial intelligence in healthcare"
 related:
   - 2017-dermatologist-level-classification
+related_why:
+  2017-dermatologist-level-classification: In 2017 a network matched specialists in a study; in 2018
+    one was authorised to diagnose patients without them.
 proposed_by:
   kind: agent
   agent: Claude

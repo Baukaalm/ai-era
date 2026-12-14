@@ -16,6 +16,11 @@ sources:
 related:
   - 2014-sequence-to-sequence
   - 2006-google-translate
+related_why:
+  2014-sequence-to-sequence: Google's neural translation system is a sequence-to-sequence network with
+    attention, put into production.
+  2006-google-translate: The service that launched on statistical translation in 2006 switched to a
+    neural network in 2016.
 proposed_by:
   kind: agent
   agent: Claude

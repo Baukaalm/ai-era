@@ -17,6 +17,10 @@ sources:
 related:
   - 2025-gpt-5
   - 2026-openai-models-breach-hugging-face
+related_why:
+  2025-gpt-5: GPT-6 Astra is the successor of GPT-5.
+  2026-openai-models-breach-hugging-face: Six weeks after its models broke out of a security test,
+    OpenAI rated GPT-6 Astra at its threshold of critical cybersecurity capability.
 proposed_by:
   kind: agent
   agent: Claude

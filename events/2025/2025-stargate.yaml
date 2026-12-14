@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Stargate LLC"
 related:
   - 2023-nvidia-trillion
+related_why:
+  2023-nvidia-trillion: The demand for chips that made Nvidia a trillion-dollar company became a
+    500-billion-dollar plan for data centres.
 proposed_by:
   kind: agent
   agent: Claude

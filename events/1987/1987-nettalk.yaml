@@ -16,6 +16,8 @@ sources:
     title: "Wikipedia: NETtalk (artificial neural network)"
 related:
   - 1986-backpropagation
+related_why:
+  1986-backpropagation: NETtalk, trained by backpropagation, showed the method at work to a television audience.
 proposed_by:
   kind: agent
   agent: Claude

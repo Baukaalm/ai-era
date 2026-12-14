@@ -14,6 +14,8 @@ sources:
     title: "Wikipedia: Théâtre D'opéra Spatial"
 related:
   - 2018-edmond-de-belamy
+related_why:
+  2018-edmond-de-belamy: Machine-made images enter the art world, sold at auction in 2018 and awarded a prize in 2022.
 proposed_by:
   kind: agent
   agent: Claude

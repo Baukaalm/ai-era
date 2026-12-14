@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Chomsky hierarchy"
 related:
   - 1906-markov-chains
+related_why:
+  1906-markov-chains: Chomsky argued that statistical models of word sequences, which began with
+    Markov, cannot capture grammar.
 proposed_by:
   kind: agent
   agent: Claude

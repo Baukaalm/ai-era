@@ -15,6 +15,9 @@ sources:
 related:
   - 1958-perceptron
   - 1986-backpropagation
+related_why:
+  1958-perceptron: Minsky and Papert proved what Rosenblatt's single-layer perceptron cannot compute.
+  1986-backpropagation: The book doubted that multilayer networks could be trained; backpropagation showed how.
 proposed_by:
   kind: agent
   agent: Claude

@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Lisp (programming language)"
 related:
   - 1956-dartmouth-workshop
+related_why:
+  1956-dartmouth-workshop: McCarthy organised the workshop and designed Lisp two years later; it
+    became the main language of AI research.
 proposed_by:
   kind: agent
   agent: Claude

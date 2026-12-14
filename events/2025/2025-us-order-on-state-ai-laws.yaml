@@ -13,6 +13,9 @@ sources:
     title: "The White House: Ensuring a National Policy Framework for Artificial Intelligence"
 related:
   - 2025-california-sb-53
+related_why:
+  2025-california-sb-53: The order came ten weeks after California's law and creates a task force to
+    challenge such state laws in court.
 proposed_by:
   kind: agent
   agent: Claude

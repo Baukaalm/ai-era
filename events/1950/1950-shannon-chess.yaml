@@ -25,6 +25,8 @@ related:
   - 1912-el-ajedrecista
   - 1959-samuel-checkers
   - 1997-deep-blue-kasparov
+related_why:
+  1912-el-ajedrecista: El Ajedrecista played one endgame by fixed rules; Shannon showed how to program the whole game.
 proposed_by:
   kind: agent
   agent: Claude

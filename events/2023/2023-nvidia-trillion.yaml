@@ -16,6 +16,10 @@ sources:
 related:
   - 2007-cuda
   - 1999-geforce-256
+related_why:
+  2007-cuda: CUDA tied deep learning to Nvidia's hardware; sixteen years later demand for that
+    hardware made the company worth a trillion dollars.
+  1999-geforce-256: In 24 years Nvidia went from a card for 3D games to the chips that train large models.
 proposed_by:
   kind: agent
   agent: Claude

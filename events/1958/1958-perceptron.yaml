@@ -17,6 +17,8 @@ sources:
 related:
   - 1943-mcculloch-pitts-neuron
   - 1968-ivakhnenko-gmdh
+related_why:
+  1943-mcculloch-pitts-neuron: The perceptron is a McCulloch-Pitts neuron whose connection weights are learned from examples.
 proposed_by:
   kind: agent
   agent: Claude

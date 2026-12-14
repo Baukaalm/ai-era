@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Word embedding"
 related:
   - 1906-markov-chains
+related_why:
+  1906-markov-chains: Markov counted how vowels and consonants follow one another in a poem; Bengio's
+    network predicts the next word.
 proposed_by:
   kind: agent
   agent: Claude

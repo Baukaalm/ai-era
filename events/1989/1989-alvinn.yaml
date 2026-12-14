@@ -16,6 +16,9 @@ sources:
 related:
   - 1986-backpropagation
   - 1987-vamors-autobahn
+related_why:
+  1986-backpropagation: ALVINN is a three-layer network trained by backpropagation.
+  1987-vamors-autobahn: VaMoRs steers by a model of the road; ALVINN learns to steer by watching a person drive.
 proposed_by:
   kind: agent
   agent: Claude

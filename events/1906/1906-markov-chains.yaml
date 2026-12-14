@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Andrey Markov"
 related:
   - 1713-bernoulli-ars-conjectandi
+related_why:
+  1713-bernoulli-ars-conjectandi: Markov proved that Bernoulli's law of large numbers also holds for
+    events that depend on one another.
 proposed_by:
   kind: agent
   agent: Claude

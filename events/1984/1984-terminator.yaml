@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: Skynet (Terminator)"
 related:
   - 1968-hal-9000
+related_why:
+  1968-hal-9000: Both are film computers that turn on people; HAL kills a crew, Skynet starts a nuclear war.
 proposed_by:
   kind: agent
   agent: Claude

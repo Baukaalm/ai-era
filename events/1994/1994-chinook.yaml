@@ -14,6 +14,8 @@ sources:
     title: Checkers Is Solved (Science, 2007)
 related:
   - 1959-samuel-checkers
+related_why:
+  1959-samuel-checkers: Samuel's checkers program came to play better than its author; Chinook became world champion.
 proposed_by:
   kind: agent
   agent: Claude

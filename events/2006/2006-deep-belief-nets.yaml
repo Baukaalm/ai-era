@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Deep belief network"
 related:
   - 1986-backpropagation
+related_why:
+  1986-backpropagation: Backpropagation alone struggled with many layers; training one layer at a time
+    first made deep networks work.
 proposed_by:
   kind: agent
   agent: Claude

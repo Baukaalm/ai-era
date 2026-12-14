@@ -15,6 +15,8 @@ sources:
     title: "Wikipedia: AIBO"
 related:
   - 1997-robocup
+related_why:
+  1997-robocup: From 1999 RoboCup had a league played by teams of AIBO robot dogs.
 proposed_by:
   kind: agent
   agent: Claude

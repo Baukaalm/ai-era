@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Artificial Intelligence Act"
 related:
   - 2024-eu-ai-act
+related_why:
+  2024-eu-ai-act: The AI Act's duties for providers of general-purpose models began to apply a year
+    after the act entered into force.
 proposed_by:
   kind: agent
   agent: Claude

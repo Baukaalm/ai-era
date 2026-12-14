@@ -15,6 +15,10 @@ sources:
 related:
   - 2023-gpt-4
   - 2015-fli-open-letter
+related_why:
+  2023-gpt-4: The letter asks laboratories to pause the training of systems more powerful than GPT-4.
+  2015-fli-open-letter: The Future of Life Institute published both open letters, for safety research
+    in 2015 and for a pause in 2023.
 proposed_by:
   kind: agent
   agent: Claude

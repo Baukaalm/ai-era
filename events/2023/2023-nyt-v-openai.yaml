@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: Artificial intelligence and copyright"
 related:
   - 2022-stable-diffusion
+related_why:
+  2022-stable-diffusion: Both were sued over training on copyrighted work, Stable Diffusion's maker
+    for images and OpenAI for newspaper articles.
 proposed_by:
   kind: agent
   agent: Claude

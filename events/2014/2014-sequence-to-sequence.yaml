@@ -17,6 +17,10 @@ sources:
 related:
   - 1997-lstm
   - 2017-transformer
+related_why:
+  1997-lstm: Sutskever, Vinyals and Le built their translating network of 2014 from LSTM units.
+  2017-transformer: The transformer is built entirely from attention, the mechanism added to
+    translation networks in 2014.
 proposed_by:
   kind: agent
   agent: Claude

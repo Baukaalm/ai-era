@@ -16,6 +16,9 @@ sources:
 related:
   - 1879-frege-begriffsschrift
   - 1965-robinson-resolution
+related_why:
+  1879-frege-begriffsschrift: A Prolog program is written in a part of the predicate logic that Frege founded.
+  1965-robinson-resolution: Running a Prolog program means proving a query by Robinson's resolution.
 proposed_by:
   kind: agent
   agent: Claude

@@ -16,6 +16,9 @@ sources:
     title: "Wikipedia: AlphaGo versus Lee Sedol"
 related:
   - 1997-deep-blue-kasparov
+related_why:
+  1997-deep-blue-kasparov: Deep Blue won at chess by search on special chips; AlphaGo won at Go with
+    networks that learned to play.
 proposed_by:
   kind: agent
   agent: Claude

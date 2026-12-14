@@ -16,6 +16,10 @@ sources:
 related:
   - 2014-generative-adversarial-networks
   - 1973-aaron
+related_why:
+  2014-generative-adversarial-networks: The portrait was produced with a generative adversarial network.
+  1973-aaron: AARON drew by rules its painter wrote; the Belamy portrait came from a generative
+    adversarial network.
 proposed_by:
   kind: agent
   agent: Claude

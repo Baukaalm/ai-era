@@ -24,6 +24,9 @@ sources:
     title: "Kyoto Prize 2025: Shun-ichi Amari"
 related:
   - 2024-nobel-prizes-ai
+related_why:
+  2024-nobel-prizes-ai: Hopfield shared the 2024 Nobel Prize in Physics with Hinton, for work that
+    includes his 1982 associative memory network.
 proposed_by:
   kind: agent
   agent: Claude

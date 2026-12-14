@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: History of machine translation"
 related:
   - 1954-georgetown-ibm-experiment
+related_why:
+  1954-georgetown-ibm-experiment: The Georgetown demonstration promised machine translation within
+    three to five years; the ALPAC report judged the decade that followed.
 proposed_by:
   kind: agent
   agent: Claude

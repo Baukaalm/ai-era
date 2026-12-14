@@ -18,6 +18,10 @@ sources:
 related:
   - 2017-china-ai-development-plan
   - 1987-tsmc-founded
+related_why:
+  2017-china-ai-development-plan: China planned to lead in AI by 2030; the United States cut off its
+    supply of the most capable AI chips.
+  1987-tsmc-founded: The controls cover the most capable processors, which TSMC manufactures for Nvidia.
 proposed_by:
   kind: agent
   agent: Claude

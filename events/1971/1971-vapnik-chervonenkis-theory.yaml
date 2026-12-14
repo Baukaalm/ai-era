@@ -26,6 +26,8 @@ sources:
 related:
   - 1713-bernoulli-ars-conjectandi
   - 1995-support-vector-machines
+related_why:
+  1713-bernoulli-ars-conjectandi: Vapnik and Chervonenkis extended Bernoulli's theorem from one event to a whole class of events.
 proposed_by:
   kind: agent
   agent: Claude

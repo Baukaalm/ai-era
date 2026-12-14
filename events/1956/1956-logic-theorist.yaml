@@ -16,6 +16,8 @@ sources:
 related:
   - 1956-dartmouth-workshop
   - 1958-general-problem-solver
+related_why:
+  1956-dartmouth-workshop: The Logic Theorist was shown at the Dartmouth workshop.
 proposed_by:
   kind: agent
   agent: Claude

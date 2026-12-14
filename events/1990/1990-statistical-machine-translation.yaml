@@ -15,6 +15,11 @@ sources:
 related:
   - 1966-alpac-report
   - 1957-syntactic-structures
+related_why:
+  1966-alpac-report: ALPAC judged the rule-based machine translation of its day a failure; IBM's
+    method drops the rules and learns from translated text.
+  1957-syntactic-structures: Chomsky ruled statistics out of grammar; IBM's system translates by
+    statistics, with no linguistic rules.
 proposed_by:
   kind: agent
   agent: Claude

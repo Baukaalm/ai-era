@@ -15,6 +15,10 @@ sources:
 related:
   - 2020-alphafold-casp14
   - 2024-nobel-prizes-ai
+related_why:
+  2020-alphafold-casp14: The database holds structures predicted by AlphaFold 2, the system that won CASP14.
+  2024-nobel-prizes-ai: The prize for AlphaFold came three years after its code and predicted
+    structures were opened to all researchers.
 proposed_by:
   kind: agent
   agent: Claude

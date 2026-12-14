@@ -16,6 +16,10 @@ sources:
 related:
   - 1958-perceptron
   - 1805-legendre-least-squares
+related_why:
+  1958-perceptron: Both are single model neurons that learn from examples; ADALINE adjusts its weights
+    in proportion to its error.
+  1805-legendre-least-squares: ADALINE's learning rule minimises the mean squared error, Legendre's criterion.
 proposed_by:
   kind: agent
   agent: Claude

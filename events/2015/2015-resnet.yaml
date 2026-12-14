@@ -21,6 +21,9 @@ sources:
 related:
   - 2012-alexnet
   - 2009-imagenet
+related_why:
+  2012-alexnet: AlexNet had 8 layers, ResNet 152; shortcut connections made that depth trainable.
+  2009-imagenet: ResNet won the 2015 ImageNet contest with an error below the estimated human rate.
 proposed_by:
   kind: agent
   agent: Claude

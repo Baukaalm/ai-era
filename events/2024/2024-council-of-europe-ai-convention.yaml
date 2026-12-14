@@ -14,6 +14,9 @@ sources:
     title: "Wikipedia: Framework Convention on Artificial Intelligence"
 related:
   - 2024-eu-ai-act
+related_why:
+  2024-eu-ai-act: Both date from 2024. The AI Act is a regulation for the EU's market; the convention
+    is a treaty open to other states.
 proposed_by:
   kind: agent
   agent: Claude

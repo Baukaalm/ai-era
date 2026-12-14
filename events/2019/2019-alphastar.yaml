@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: AlphaStar (software)"
 related:
   - 2016-alphago-lee-sedol
+related_why:
+  2016-alphago-lee-sedol: DeepMind went from Go, a board game with nothing hidden, to StarCraft II,
+    played in real time with hidden information.
 proposed_by:
   kind: agent
   agent: Claude

@@ -15,6 +15,9 @@ sources:
     title: "Wikipedia: Sora (text-to-video model)"
 related:
   - 2022-stable-diffusion
+related_why:
+  2022-stable-diffusion: A written prompt produces a picture in Stable Diffusion and, two years later,
+    a minute of video in Sora.
 proposed_by:
   kind: agent
   agent: Claude
