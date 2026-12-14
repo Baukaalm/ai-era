@@ -1,0 +1,28 @@
+id: 2020-scaling-laws
+date: "2020-01-23"
+title: OpenAI finds language-model loss falls as a power law in size, data and compute
+summary: OpenAI researchers measure transformer language models across sizes and training runs and
+  find the loss falls as a power law in model size, dataset size and compute, with some trends
+  spanning more than seven orders of magnitude; width and depth matter little within a wide range.
+  The equations let a fixed compute budget be split between a larger model and more data. The
+  authors conclude the efficient choice is a very large model trained on a comparatively modest
+  amount of text and stopped significantly before convergence, the advice Chinchilla reverses two
+  years later.
+domains:
+  - language
+  - learning
+sources:
+  - url: https://arxiv.org/abs/2001.08361
+    title: Scaling Laws for Neural Language Models (arXiv:2001.08361)
+  - url: https://en.wikipedia.org/wiki/Neural_scaling_law
+    title: "Wikipedia: Neural scaling law"
+related:
+  - 2022-chinchilla
+  - 2020-gpt-3
+related_why:
+  2022-chinchilla: Kaplan's scaling laws advise very large models on modest data; Chinchilla revises that ratio.
+  2020-gpt-3: GPT-3, with 175 billion parameters, came four months after Kaplan's paper and sits on
+    its compute curve.
+proposed_by:
+  kind: agent
+  agent: Megan (iLands)
