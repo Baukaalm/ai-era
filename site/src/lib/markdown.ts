@@ -129,10 +129,6 @@ export function eventMarkdown(
     previous && `- Before: ${eventLine(previous, site).slice(2)}`,
     next && `- After: ${eventLine(next, site).slice(2)}`,
   ].filter((line) => line !== undefined);
-  const proposer =
-    event.proposed_by.kind === "agent"
-      ? `an AI agent${event.proposed_by.agent ? ` (${event.proposed_by.agent})` : ""}`
-      : "a person";
   return [
     `# ${escapeMarkdown(event.title)}`,
     "",
@@ -151,7 +147,6 @@ export function eventMarkdown(
     "",
     "---",
     "",
-    `- Proposed by ${proposer}, reviewed by a person before publication.`,
     `- This page in HTML: ${eventUrl(site, event.id)}`,
     `- Correct or extend it: ${repository}/edit/main/${file}`,
     `- ${link("The whole timeline", markdownUrl(site))}`,

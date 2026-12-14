@@ -194,7 +194,7 @@ describe("describeProvenance", () => {
       ),
     ).toEqual({
       proposer: "a person",
-      route: "Added to the timeline by Bauyrzhan in commit bbb2222.",
+      route: "Added to the timeline by Bauyrzhan.",
       commit: "bbb2222",
     });
   });

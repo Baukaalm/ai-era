@@ -78,7 +78,7 @@ export function describeProvenance(
   }
   return {
     proposer,
-    route: `Added to the timeline by ${commit.author} in commit ${short}.`,
+    route: `Added to the timeline by ${commit.author}.`,
     commit: short,
   };
 }

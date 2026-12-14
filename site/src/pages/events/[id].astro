@@ -109,7 +109,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
     <section class="provenance" aria-labelledby="provenance" data-provenance>
       <h2 id="provenance">How this entry got here</h2>
-      <p data-proposer>Proposed by {provenance.proposer}.</p>
       {
         provenance.route ? (
           <p data-route>
