@@ -275,7 +275,7 @@ describe("the timeline (brief, criterion 2)", () => {
     for (const route of ["", "events/1950-turing-test", "domain/vision"]) {
       const feedback = (await page(fixtureSite, route)).querySelector(".foot a[data-feedback]");
       expect(feedback?.getAttribute("href")).toBe("mailto:baur3dn@gmail.com?subject=AI%20Era");
-      expect(text(feedback)).toBe("Feedback");
+      expect(text(feedback)).toBe("Send feedback");
     }
   });
 
@@ -373,11 +373,11 @@ describe("the domain filter (brief, criterion 3)", () => {
     );
   });
 
-  it("says so when a domain has no events and offers to propose one", async () => {
+  it("says so when a field has no events and offers to propose one", async () => {
     const robotics = await page(fixtureSite, "domain/robotics");
     expect(ids(robotics)).toEqual([]);
     const empty = robotics.querySelector("[data-empty]");
-    expect(text(empty)).toContain("No events in this domain yet.");
+    expect(text(empty)).toContain("No events in this field yet.");
     const propose = empty?.querySelector("a");
     expect(text(propose)).toBe("Propose an event");
     expect(propose?.getAttribute("href")).toBe(`${BASE}propose/`);
@@ -469,11 +469,11 @@ describe("what joined the timeline lately", () => {
   it("says so where the build has no history to read", async () => {
     const recent = await page(fixtureSite, "recent");
     expect(text(recent.querySelector("[data-empty]"))).toBe(
-      "The history of additions is not available in this build.",
+      "This copy of the site does not record when events were added.",
     );
     expect(recent.querySelector("[data-recent]")).toBeNull();
     expect(await read(fixtureSite, "recent/index.md")).toContain(
-      "> The history of additions is not available in this build.",
+      "> This copy of the site does not record when events were added.",
     );
     // and the front page does not name a day it does not know
     expect((await page(fixtureSite, "")).querySelector("[data-last-added]")).toBeNull();
@@ -988,23 +988,25 @@ describe("the site as a whole", () => {
     }
   });
 
-  it("says what the site is and how events are sourced and reviewed under the heading, before the strip", async () => {
+  it("says what an event is and who proposes and reviews it under the heading, before the strip", async () => {
     const home = await page(realSite, "/");
     const promise = home.querySelector("main h1 + p.promise");
-    // two lines in one paragraph: what the site is, then who proposes and who reviews
+    // two lines in one paragraph: what the site holds, then who proposes and who reviews. The years
+    // are in the heading above, so they are not said again here
     const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
     expect(rest).toEqual([]);
     expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
-      "An open timeline of artificial intelligence, from its origins in 1700 to today.",
-      "People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
+      "An open timeline of artificial intelligence: every event has a date, a paragraph and its sources.",
+      "People and AI agents propose new ones, and a person opens the sources before anything is published.",
     ]);
     // where the screen is too narrow for a line each, the break is taken away and the paragraph reads
     // on, with a space between the two sentences
     expect(text(promise).replace(/\s+/g, " ")).toBe(
-      "An open timeline of artificial intelligence, from its origins in 1700 to today. People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
+      "An open timeline of artificial intelligence: every event has a date, a paragraph and its sources. People and AI agents propose new ones, and a person opens the sources before anything is published.",
     );
-    // the footer says the same. The promise names who reviews: a person, as the README does, until
-    // a community does
+    // the footer says the same in its own words. The promise names who reviews: a person, as the
+    // README does, until a community does
+    expect(text(promise)).toContain("a person opens the sources");
     expect(text(home.querySelector(".foot p"))).toContain(
       "reviewed by a person before publication",
     );
@@ -1015,7 +1017,7 @@ describe("the site as a whole", () => {
     expect(promise?.nextElementSibling?.classList.contains("strip")).toBe(true);
   });
 
-  it("puts the shape of the strip into numbers under it, on the front page only", async () => {
+  it("names a stroke and puts the shape of the strip into numbers under it, on the front page only", async () => {
     const home = await page(realSite, "/");
     const feed = JSON.parse(await readFile(path.join(realSite, "events.json"), "utf8")) as {
       events: { date: string }[];
@@ -1026,7 +1028,7 @@ describe("the site as a whole", () => {
     const note = home.querySelector(".strip__scale + p.strip__note");
     expect(text(note).replace(/\s+/g, " ")).toMatch(
       new RegExp(
-        `^${String(before1800)} events before 1800\\. ${String(since2000)} events since 2000\\. Last added on \\d{1,2} \\w+ \\d{4} ?\\.$`,
+        `^One stroke per event: ${String(before1800)} before 1800, ${String(since2000)} since 2000\\. Last added on \\d{1,2} \\w+ \\d{4} ?\\.$`,
       ),
     );
     const event = await page(realSite, "/events/1950-turing-test/");
@@ -1405,7 +1407,7 @@ describe("the technologies map", () => {
     }
     expect(text(map.querySelector("h1"))).toMatch(/^Technologies\.\s*When each appeared/);
     expect(text(map.querySelector(".strip__note")).replace(/\s+/g, " ")).toMatch(
-      /^On the map: 1 of 3 events\. The rest are laws, critiques, companies and moments of culture, which belong to none\.$/,
+      /^On the map: 1 of 3 events\. The rest are laws, companies, novels and films, and events that only react to a technology, such as a report, an accident or a market collapse\.$/,
     );
   });
 
@@ -1448,7 +1450,7 @@ describe("the technologies map", () => {
     const vision = await page(fixtureSite, "technologies/computer-vision");
     // no row of domains there: it opens pages of another kind and filters nothing, and every event
     // of the list names its own domains
-    expect(vision.querySelector('nav[aria-label="Domains"]')).toBeNull();
+    expect(vision.querySelector('nav[aria-label="Fields"]')).toBeNull();
     const row = vision.querySelector("[data-technologies-nav]");
     const links = row?.querySelectorAll("a").map((a) => a.getAttribute("href"));
     expect(links).toHaveLength(TECHNOLOGIES.length + 1);
@@ -1463,7 +1465,7 @@ describe("the technologies map", () => {
     const map = await page(fixtureSite, "technologies");
     // on the map itself the lanes are the row of technologies: no second row above them
     expect(map.querySelector("[data-technologies-nav]")).toBeNull();
-    expect(map.querySelector('nav[aria-label="Domains"]')).toBeNull();
+    expect(map.querySelector('nav[aria-label="Fields"]')).toBeNull();
 
     for (const route of ["", "domain/vision/", "events/2012-alexnet/", "recent/", "propose/"]) {
       expect(
@@ -1547,7 +1549,7 @@ describe("the technologies map", () => {
     const map = await read(fixtureSite, "technologies/index.md");
     expect(map.startsWith("# Technologies on the AI Era timeline\n")).toBe(true);
     expect(map).toContain(
-      "On the map: 1 of 3 events, in 17 technologies. The rest are laws, critiques, companies and moments of culture, which belong to none.",
+      "On the map: 1 of 3 events, in 17 technologies. The rest are laws, companies, novels and films, and events that only react to a technology, such as a report, an accident or a market collapse.",
     );
     expect(map).toContain(
       "## Neural networks and deep learning\n\n> Networks of simple units trained on data, from artificial neurons to deep learning.\n\n1 event, 2012 to 2012. [The technology's page in HTML](https://eraofai.org/technologies/neural-networks/)",
@@ -1598,7 +1600,7 @@ describe("the technologies map", () => {
     // an event that names no technology is on no page of a technology
     expect(seen.size).toBeLessThan(file.events.length);
     expect(text(map.querySelector(".strip__note")).replace(/\s+/g, " ")).toBe(
-      `On the map: ${String(seen.size)} of ${String(file.events.length)} events. The rest are laws, critiques, companies and moments of culture, which belong to none.`,
+      `On the map: ${String(seen.size)} of ${String(file.events.length)} events. The rest are laws, companies, novels and films, and events that only react to a technology, such as a report, an accident or a market collapse.`,
     );
   });
 
@@ -1659,7 +1661,7 @@ describe("the technologies map", () => {
     );
     expect([...dashed].sort()).toEqual(recent);
     expect(text(map.querySelector(".tmap__legend")).replace(/\s+/g, " ")).toBe(
-      "Three eras, each drawn to its own scale. A dashed stroke marks an event of the last two years, too recent to be settled.",
+      "Three eras, each drawn to its own scale. A dashed stroke marks an event of the last two years, with less time to be judged than the rest.",
     );
   });
 

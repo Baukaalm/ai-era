@@ -37,7 +37,7 @@ const provenance = (await getProvenance())(entry);
 // the sentence over the actions of an event's footer
 const howItGotHere = [
   provenance.proposer === undefined ? undefined : `Proposed by ${provenance.proposer}.`,
-  provenance.route ?? "Its history is not available in this build.",
+  provenance.route ?? "Who added this event is not recorded in this copy of the site.",
 ]
   .filter((part) => part !== undefined)
   .join(" ");

@@ -42,7 +42,7 @@ export function waysToPropose(to: { form: string; repository: string; email: str
     {
       id: "email",
       name: "Email",
-      text: "No account needed. The letter opens with the same questions.",
+      text: "No account needed. The email opens with the three questions above, ready to fill in.",
       link: { text: `Write to ${to.email}`, url: proposeMailto(to.email) },
     },
     {

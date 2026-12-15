@@ -10,7 +10,7 @@ const rows = await getTechnologyRows();
 // how many events stand on the map at all: the rest belong to no technology
 const classified = timeline.filter(({ event }) => (event.technologies?.length ?? 0) > 0).length;
 const events = (count: number): string => `${String(count)} ${count === 1 ? "event" : "events"}`;
-const description = `${TECHNOLOGIES_TITLE}: when each appeared and what came before it. ${String(rows.length)} technologies, ${events(classified)} of ${events(timeline.length)}.`;
+const description = `${String(rows.length)} technologies from 1700 to today: when each appeared and what came before it. ${String(classified)} of ${String(timeline.length)} events are on the map.`;
 // the year of an event: what the line from the first event of a technology to its latest one names
 const yearOf = (date: string): string => date.slice(0, 4);
 ---
@@ -20,8 +20,9 @@ const yearOf = (date: string): string => date.slice(0, 4);
     Technologies. <span class="statement--plain">When each appeared, and what came before it.</span>
   </h1>
   <p class="strip__note" slot="strip-note">
-    On the map: {classified} of {events(timeline.length)}. The rest are laws, critiques, companies
-    and moments of culture, which belong to none.
+    On the map: {classified} of {events(timeline.length)}. The rest are laws, companies, novels and
+    films, and events that only react to a technology, such as a report, an accident or a market
+    collapse.
   </p>
   <TechnologyMap rows={rows} />
   {/* the same technologies as a list, under the map: for a reader who cannot point at a stroke, with

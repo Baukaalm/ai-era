@@ -126,6 +126,8 @@ const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(eve
   <p class="tmap__legend small">
     {"Three eras, each drawn to its own scale. "}
     <span class="tmap__fresh" aria-hidden="true" />
-    {" A dashed stroke marks an event of the last two years, too recent to be settled."}
+    {
+      " A dashed stroke marks an event of the last two years, with less time to be judged than the rest."
+    }
   </p>
 )}

@@ -3,10 +3,10 @@ date: "1971"
 title: Nilsson's Problem-Solving Methods in Artificial Intelligence sets out AI as search
 summary: "Nils Nilsson of the Stanford Research Institute publishes Problem-Solving Methods in
   Artificial Intelligence with McGraw-Hill. Written for the graduate courses in artificial
-  intelligence then being offered, it treats the field as the search for solutions, in three
-  approaches: search in a state space, reduction to subproblems and deduction in formal logic, with
-  puzzles and problems such as the 15-puzzle, the Tower of Hanoi and the travelling salesman problem
-  for examples. A Russian translation is published by Mir in Moscow in 1973."
+  intelligence then on offer, it treats the field as the search for solutions, in three
+  approaches: search in a state space, reduction to subproblems and deduction in formal logic.
+  Among its examples are the 15-puzzle, the Tower of Hanoi and the travelling salesman problem;
+  a Russian translation follows from Mir in Moscow in 1973."
 domains:
   - foundations
 technologies:

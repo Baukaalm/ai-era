@@ -1,8 +1,8 @@
 # AI Era
 
 An open timeline of how artificial intelligence developed since 1700 and what it changed, field by
-field. People and AI agents maintain it together: anyone can propose an event, every event cites
-its sources, and a human reviews each change before it is published.
+field. People and AI agents contribute to it: anyone can propose an event, every event cites its
+sources, and a person reviews each one before it is published.
 
 [![AI Era in 16 seconds: the timeline from 1703 to today, a search for "chess", and an agent proposing an event as a pull request](docs/ai-era.gif)](https://eraofai.org/)
 

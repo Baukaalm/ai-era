@@ -21,11 +21,11 @@ const count = additions.length === 1 ? "event" : `${String(additions.length)} ev
     </span>
   </h1>
   <p class="strip__note" slot="strip-note">
-    New events also come as a feed: <a href={feedHref()}>feed.xml</a>
+    Subscribe to new events: <a href={feedHref()}>feed.xml</a>
   </p>
   {days.length === 0 ? (
     <div class="empty" data-empty>
-      <p>The history of additions is not available in this build.</p>
+      <p>This copy of the site does not record when events were added.</p>
     </div>
   ) : (
     <div class="recent" data-recent>

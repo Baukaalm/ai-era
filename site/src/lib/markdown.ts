@@ -211,7 +211,7 @@ export function recentMarkdown(days: readonly Day[], { site }: Addresses): strin
     "# Recently added",
     "",
     count === 0
-      ? "> The history of additions is not available in this build."
+      ? "> This copy of the site does not record when events were added."
       : `> The last ${count === 1 ? "event" : `${String(count)} events`} to join the AI Era timeline, newest first, under the day each was added.`,
     ...days.flatMap(({ day, additions }) => [
       "",
@@ -240,9 +240,9 @@ export function technologiesMarkdown<Item>(
   return [
     "# Technologies on the AI Era timeline",
     "",
-    "> When each technology appeared on the timeline, and what came before it: every technology from 1700 to today, in three eras each drawn to its own scale.",
+    "> When each technology appeared on the timeline, and what came before it: every technology from 1700 to today.",
     "",
-    `On the map: ${String(classified)} of ${String(total)} events, in ${String(rows.length)} technologies. The rest are laws, critiques, companies and moments of culture, which belong to none.`,
+    `On the map: ${String(classified)} of ${String(total)} events, in ${String(rows.length)} technologies. The rest are laws, companies, novels and films, and events that only react to a technology, such as a report, an accident or a market collapse.`,
     "",
     `- ${link("The whole timeline", markdownUrl(site))}`,
     ...rows.flatMap(({ technology, events: ofTechnology }) => {
@@ -320,7 +320,7 @@ export function llmsText(
     "",
     `> ${description}`,
     "",
-    `${span(events)} Each event has a date, a title, a paragraph, the fields it belongs to, the technologies it belongs to and its sources. People and AI agents propose events as pull requests; a person reviews each one before it is published. Data under ${FEED_LICENSE}.`,
+    `${span(events)} Each event has a date, a title, a paragraph, the fields it belongs to, the technologies it belongs to and its sources. People and AI agents propose events; a person reviews each one before it is published. Data under ${FEED_LICENSE}.`,
     "",
     `Every page has a Markdown twin at the same address plus \`index.md\`: ${eventUrl(site, "<id>")}index.md for an event, ${site}domain/<field>/index.md for a field, ${site}technologies/<technology>/index.md for a technology.`,
     "",
