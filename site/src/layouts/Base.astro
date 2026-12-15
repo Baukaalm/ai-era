@@ -10,6 +10,7 @@ import spaceGroteskExt from "@fontsource-variable/space-grotesk/files/space-grot
 import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 import geistMonoExt from "@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2?url";
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 import TimeStrip from "../components/TimeStrip.astro";
 import {
   describeDomain,
@@ -53,6 +54,8 @@ interface Props {
   litEvents?: readonly string[];
   /** The map of technologies: its row of words stands under the domains, with "All" marked. */
   isTechnologies?: boolean;
+  /** The page that says how to propose an event: its link in the head is marked. */
+  isPropose?: boolean;
   /** The technology page being shown: marked in the row of technologies, its events lit on the strip. */
   currentTechnology?: TechnologyId;
   /** The 404 page: it has no address of its own and stays out of search engines. */
@@ -84,6 +87,7 @@ const {
   currentEvent,
   litEvents,
   isTechnologies = false,
+  isPropose = false,
   currentTechnology,
   notFound = false,
 } = Astro.props;
@@ -254,12 +258,13 @@ const structured: JsonLd[] = isHome
         addEventListener("DOMContentLoaded", () => {
           const button = document.querySelector("[data-theme-switch]");
           if (!button) return;
+          // the icon and the tip name the theme a click chooses, and so does the label
           const label = () => {
-            button.textContent = shown() === "dark" ? "Light" : "Dark";
-            button.setAttribute(
-              "aria-label",
-              `Switch to ${button.textContent.toLowerCase()} theme`,
-            );
+            const to = shown() === "dark" ? "light" : "dark";
+            const words = `Switch to ${to} theme`;
+            button.dataset.to = to;
+            button.setAttribute("aria-label", words);
+            button.title = words;
           };
           button.addEventListener("click", () => {
             root.dataset.theme = shown() === "dark" ? "light" : "dark";
@@ -565,17 +570,27 @@ const structured: JsonLd[] = isHome
               </a>
             </li>
             <li>
-              <a href={proposeHref()}>Propose an event</a>
-            </li>
-            <li>
-              <a href={REPOSITORY_URL}>GitHub</a>
+              <a href={proposeHref()} aria-current={isPropose ? "page" : undefined}>
+                Propose an event
+              </a>
             </li>
           </ul>
+          {/* the two icons of the head, set as the links are: on a phone they stay beside the name,
+              where the links take a line of their own */}
           <ul class="head__links head__tools">
             <li>
-              {/* shown by the script: without it the page follows the system and needs no switch */}
-              <button type="button" class="theme" data-theme-switch hidden>
-                Dark
+              {/* the repository, as an icon: the word it stands for is the name of the link and
+                  its tip */}
+              <a class="head__icon" href={REPOSITORY_URL} aria-label="GitHub" title="GitHub">
+                <Icon name="github" />
+              </a>
+            </li>
+            <li>
+              {/* shown by the script: without it the page follows the system and needs no switch.
+                  Of its two icons the script shows the theme a click chooses */}
+              <button type="button" class="theme head__icon" data-theme-switch hidden>
+                <Icon name="moon" class="theme__dark" />
+                <Icon name="sun" class="theme__light" />
               </button>
             </li>
           </ul>

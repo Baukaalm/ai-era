@@ -263,6 +263,54 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(css).toMatch(/\.head__links a\[aria-current=page\]\{[^}]*text-decoration:underline/);
   });
 
+  it("shows the repository and the theme switch as icons, each named in words", async () => {
+    const home = await page(realSite, "");
+    // the word "GitHub" gave way to an icon: the name of the link and its tip keep it
+    const repository = home.querySelector(`.head__links a[href="${REPO}"]`);
+    expect(text(repository)).toBe("");
+    expect(repository?.getAttribute("aria-label")).toBe("GitHub");
+    expect(repository?.getAttribute("title")).toBe("GitHub");
+    const drawn = repository?.querySelector("svg.icon");
+    expect(drawn?.getAttribute("aria-hidden")).toBe("true");
+    // the mark of GitHub is filled, as GitHub draws it, and not drawn as a line
+    expect(drawn?.getAttribute("fill")).toBe("currentColor");
+    expect(drawn?.hasAttribute("stroke")).toBe(false);
+    // the repository and the switch stand in one list, apart from the links: on a phone that list
+    // stays beside the name, where the links take a line of their own
+    const lists = home.querySelectorAll(".head__end > ul");
+    expect(lists).toHaveLength(2);
+    expect(lists[0]?.querySelectorAll("li")).toHaveLength(2);
+    expect(lists[1]?.getAttribute("class")).toBe("head__links head__tools");
+    expect(lists[1]?.querySelectorAll("li")).toHaveLength(2);
+    expect(repository?.parentNode?.parentNode).toBe(lists[1]);
+    // the switch carries the icon of each theme: the script shows the one a click chooses, and
+    // names it in the label and the tip
+    const button = home.querySelector("button[data-theme-switch]");
+    expect(button?.querySelectorAll("svg.icon").map((icon) => icon.getAttribute("class"))).toEqual([
+      "icon theme__dark",
+      "icon theme__light",
+    ]);
+    expect(text(button)).toBe("");
+    const script = home.querySelector("script:not([src]):not([type])")?.textContent ?? "";
+    expect(script).toContain("button.dataset.to = to");
+    expect(script).toContain('button.setAttribute("aria-label", words)');
+    expect(script).toContain("button.title = words");
+    const css = await styles(realSite);
+    expect(css).toMatch(
+      /\.theme\[data-to=light\] \.theme__dark,\.theme\[data-to=dark\] \.theme__light\{display:none\}/,
+    );
+    // an icon takes the line of the words beside it, and its box the air on either side for a thumb
+    expect(css).toMatch(/\.icon\{[^}]*vertical-align:-\.125em/);
+    expect(css).toMatch(/\.head__links \.head__icon\{[^}]*padding-inline:\.5rem/);
+    // an icon has no look of its own under a pointer and no transition: a line under it, a fade
+    // and a growth were each out of place in the head
+    expect(css).not.toMatch(/\.head__icon:hover/);
+    expect(css).not.toMatch(/\.icon\{[^}]*transition/);
+    // the name and the links stand by the middle of their lines, not by the baseline: set smaller,
+    // the links sat under the middle of the name
+    expect(css).toMatch(/\.head\{[^}]*align-items:center/);
+  });
+
   it("lights only the strokes of the chosen domain", async () => {
     const vision = await page(fixtureSite, "domain/vision/");
     const lit = vision
@@ -529,13 +577,15 @@ describe("what joined the timeline lately", () => {
 });
 
 describe("proposing an event", () => {
-  it("opens the site's own page from the head of every page", async () => {
-    for (const route of ["", "events/1950-turing-test", "domain/vision", "recent"]) {
+  it("opens the site's own page from the head of every page, and marks the link on that page", async () => {
+    for (const route of ["", "events/1950-turing-test", "domain/vision", "recent", "propose/"]) {
       const link = (await page(fixtureSite, route)).querySelector(
         '.head__links a[href$="propose/"]',
       );
       expect(text(link), route).toBe("Propose an event");
       expect(link?.getAttribute("href"), route).toBe(`${BASE}propose/`);
+      // marked as open there, as the map of technologies is on its own page
+      expect(link?.hasAttribute("aria-current"), route).toBe(route === "propose/");
     }
   });
 
@@ -1354,17 +1404,21 @@ describe("the technologies map", () => {
     const scale = mapScale(new Date().getUTCFullYear() + 1);
     const at = positionOnMap("2012-09-30", scale);
     expect(onLane?.getAttribute("style")).toBe(`left:${String(at)}%;--at:${String(at)}`);
-    // the eras are named by their years over the lanes, each on the width it takes, and the guides
-    // and the years under the lanes stand on the same scale
+    // the scale is named over the lanes: each era by the year it begins, on the width it takes, so
+    // that the year stands where its guide does, and by the word "today" at the end of the lanes
     expect(
       map
         .querySelectorAll(".tmap__eras > span")
         .map((era) => [text(era), era.getAttribute("style")]),
     ).toEqual([
-      ["1700–1940", "width:13%"],
-      ["1940–2010", "width:34%"],
-      ["2010–today", "width:53%"],
+      ["1700", "width:13%"],
+      ["1940", "width:34%"],
+      ["2010", "width:53%"],
+      ["today", undefined],
     ]);
+    expect(map.querySelector(".tmap__eras > span:last-child")?.getAttribute("class")).toBe(
+      "tmap__today",
+    );
     const place = (year: number): string | null =>
       `left:${String(positionOnMap(String(year), scale))}%`;
     const years = [
@@ -1394,6 +1448,9 @@ describe("the technologies map", () => {
         [place(2010), true],
       ]);
     }
+    // the round years under the lanes stand on the same scale, each where its guide is, and the
+    // word "today" ends their row, as it ends the eras over the lanes. The last round year is left
+    // without a name: it would stand on the word
     expect(
       map
         .querySelectorAll(".tmap__axis span")
@@ -1528,17 +1585,28 @@ describe("the technologies map", () => {
     expect(script).toContain("row.scrollLeft !== 0");
   });
 
-  it("gives the links of the head a line of their own on a phone", async () => {
-    // the name, three links and the switch do not fit one line 320 to 480 pixels wide. The links
-    // stand from edge to edge: the first under the name, the last under the switch
+  it("keeps the name, the links and the icons of the head on one line on a phone, and gives the links a line of their own on the smallest", async () => {
     const css = await styles(realSite);
-    expect(css).toMatch(/@media \(width<=29\.999rem\)\{[^@]*\.head__end\{display:contents\}/);
+    // 360 to 480 pixels wide the links fit beside the name only set as small as a note of the site,
+    // a step closer to the name and to one another: at the size of the site they wrapped under it
+    // the bundler leaves the two ends of the range as two conditions
+    const phone = "@media \\(width>=22\\.5rem\\) and \\(width<=29\\.999rem\\)\\{";
+    expect(css).toMatch(new RegExp(`${phone}[^@]*\\.head\\{gap:1rem\\}`));
+    expect(css).toMatch(new RegExp(`${phone}[^@]*\\.head__links\\{[^}]*font-size:\\.8125rem`));
+    expect(css).toMatch(new RegExp(`${phone}[^@]*\\.head__links\\{[^}]*gap:\\.75rem`));
+    // the icons keep a step between them: closer, the boxes of a thumb overlap
+    expect(css).toMatch(new RegExp(`${phone}[^@]*\\.head__tools\\{[^}]*gap:1rem`));
+    // set at the smaller size, the line of the icons sits higher over its baseline: the icon goes
+    // lower on it, to keep the middle of the letters
+    expect(css).toMatch(new RegExp(`${phone}[^@]*\\.head \\.icon\\{vertical-align:-\\.275em\\}`));
+    // the smallest phones have no room for all of it: the icons stay beside the name, and the links
+    // take a line of their own, from their start
+    const smallest = "@media \\(width<=22\\.499rem\\)\\{";
+    expect(css).toMatch(new RegExp(`${smallest}[^@]*\\.head__end\\{display:contents\\}`));
     // the minifier writes the declarations of a rule in its own order: each is asked for alone
-    for (const declaration of ["flex-basis:100%", "justify-content:space-between"]) {
+    for (const declaration of ["flex-basis:100%", "justify-content:flex-start", "gap:1rem"]) {
       expect(css).toMatch(
-        new RegExp(
-          `@media \\(width<=29\\.999rem\\)\\{[^@]*\\.head__links\\{[^}]*${declaration.replaceAll(".", "\\.")}`,
-        ),
+        new RegExp(`${smallest}[^@]*\\.head__links\\{[^}]*${declaration.replaceAll(".", "\\.")}`),
       );
     }
   });
@@ -1818,7 +1886,17 @@ describe("the technologies map", () => {
       [...narrow.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, selectors]) =>
         selectors?.split(",").includes(selector),
       )?.[2] ?? "";
-    expect(phone(".tmap__till")).toContain("display:none");
+    // "today" ends the scale where the lanes end, at every width: it stands over the eras, which
+    // fill the row, at the right edge of the row, which begins where the lanes do
+    const today = declarations(".tmap__eras>.tmap__today");
+    expect(declarations(".tmap__eras")).toContain("position:relative");
+    expect(today).toContain("position:absolute");
+    expect(today).toContain("right:0");
+    expect(today).toContain("padding-right:0");
+    // on a phone nothing stands under the lanes, neither the years, which would collide, nor the
+    // "today" that ends their row, which stood alone after the text of the last row: the eras over
+    // the lanes name the scale from 1700 to "today"
+    expect(phone(".tmap__axis")).toContain("display:none");
     // on a phone the guides of the body are not drawn: the names stand over their lanes there, and
     // the guides would run through them. Each lane draws its own
     expect(phone(".tmap__guides")).toContain("display:none");

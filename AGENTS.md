@@ -60,7 +60,9 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   (`[data-technologies-nav]`), and the map its lanes. The link to the map
   stands in the head of every page, marked open on the map itself. A row of words is one line
   that moves sideways on a phone (`47.999rem` and under), where the script keeps the open page's
-  link in view; on a phone narrower than `30rem` the links of the head take a line of their own.
+  link in view; from `22.5rem` to `30rem` the links of the head are set as small as a note, to stand
+  on one line with the name and the two icons, and on a phone narrower than `22.5rem` they take a
+  line of their own.
 - `site/public/96266e5abd77b68820d4e10758c3e026.txt` is the site's IndexNow key: search engines read it to accept the
   list of changed addresses sent to `api.indexnow.org`. Keep the file and its name.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the

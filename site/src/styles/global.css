@@ -91,12 +91,14 @@ a:focus-visible {
   color: var(--mid);
 }
 
-/* Head: the name on the left, the pages of the site and the switch on the right */
+/* Head: the name on the left, the pages of the site, the repository and the switch on the right */
 
 .head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  /* by the middle of the line, not by the baseline: the links are set smaller than the name on a
+     phone, and on the baseline they sat under the middle of the name */
+  align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 0 0;
 }
@@ -118,7 +120,7 @@ a:focus-visible {
   list-style: none;
 }
 
-/* the links and the switch, with the same air between them as between two links */
+/* the pages and the two icons, with the same air between them as between two links */
 .head__end {
   display: flex;
   gap: 1.5rem;
@@ -152,15 +154,32 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.theme:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
 .theme:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
+}
+
+/* The icons of the head, the repository and the switch: set on the line of the words with their
+   middle at the middle of the letters. Their boxes take in the air beside them for a thumb, and
+   the margins give that room back */
+.head__links .head__icon {
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -0.125em;
+}
+
+/* An icon of the head has no look of its own under a pointer: a line under it, a fade and a
+   growth were each out of place here. A keyboard still sees where it is by the focus ring */
+
+/* the switch shows the theme a click chooses: the moon in the light, the sun in the dark */
+.theme[data-to="light"] .theme__dark,
+.theme[data-to="dark"] .theme__light {
+  display: none;
 }
 
 /* The statement */
@@ -537,6 +556,7 @@ main > .strip:first-child {
 
 /* the eras over the lanes, each on the width it takes: a rule opens the map, as it opens a list */
 .tmap__eras {
+  position: relative;
   display: flex;
   margin: 0 0 0 calc(var(--name) + var(--gap));
   border-top: 1px solid var(--fg);
@@ -548,6 +568,15 @@ main > .strip:first-child {
   font-size: 0.75rem;
   line-height: 1.1rem;
   white-space: nowrap;
+}
+
+/* "today" ends the scale where the lanes end. The three eras fill the row, so the word stands
+   over the last of them, at the right edge of the row, which ends where the lanes do */
+.tmap__eras > .tmap__today {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding-right: 0;
 }
 
 .tmap__body {
@@ -701,6 +730,7 @@ main > .strip:first-child {
   color: var(--mid);
 }
 
+/* "today" ends the row of the years where the lanes end, as it ends the eras over them */
 .tmap__axis span:last-child {
   transform: translateX(-100%);
 }
@@ -764,11 +794,6 @@ main > .strip:first-child {
 
   .tmap__eras > span {
     padding-right: 0.2rem;
-  }
-
-  /* the first year of each era says enough: the name of the whole era would not fit its width */
-  .tmap__till {
-    display: none;
   }
 
   /* the guides of the body would run through the names, which stand over their lanes here: a
@@ -859,8 +884,9 @@ main > .strip:first-child {
     display: none;
   }
 
-  /* the years under the lanes would collide: the eras over them name the scale */
-  .tmap__axis span:not(:last-child) {
+  /* the years under the lanes would collide here, and their "today" stood alone after the text
+     of the last row: the eras over the lanes name the scale, from 1700 to "today" */
+  .tmap__axis {
     display: none;
   }
 }
@@ -1929,10 +1955,34 @@ main > .strip:first-child {
   }
 }
 
-/* A phone has no room for the name, three links and the switch on one line: the switch stays
-   beside the name, and the links take a line of their own, each as tall as a decade of the line
-   under the list */
-@media (max-width: 29.999rem) {
+/* On a phone the name, the two links and the two icons fit one line only with the links set as
+   small as a note of the site, a step closer to the name and to one another */
+@media (min-width: 22.5rem) and (max-width: 29.999rem) {
+  .head {
+    gap: 1rem;
+  }
+
+  .head__links {
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  /* the two icons keep a step between them: closer, the boxes of a thumb overlap */
+  .head__tools {
+    gap: 1rem;
+  }
+
+  /* set at the smaller size, the line of the icons sits higher over its baseline: the icon goes
+     lower on it, to keep the middle of the letters */
+  .head .icon {
+    vertical-align: -0.275em;
+  }
+}
+
+/* The smallest phones, narrower than 22.5rem, have no room for all of it on one line: the icons
+   stay beside the name, and the links take a line of their own, each as tall as a decade of the
+   line under the list */
+@media (max-width: 22.499rem) {
   /* the air between the two lines is the margin of the list of links, not the gap of the head */
   .head {
     flex-wrap: wrap;
@@ -1943,26 +1993,26 @@ main > .strip:first-child {
     display: contents;
   }
 
-  /* the first link stands under the name and the last under the switch: two lines, both from
-     edge to edge */
+  /* the links stand from the start of their line, a step apart, as on a wide screen */
   .head__links {
     order: 3;
     flex-basis: 100%;
-    justify-content: space-between;
-    gap: 0.5rem;
+    justify-content: flex-start;
+    gap: 1rem;
     margin: 0.875rem 0 0;
   }
 
-  /* the switch is a list of the links' own class: it stays a thing of the first line */
+  /* the two icons are a list of the links' own class: they stay things of the first line, a step
+     apart as the links are */
   .head__tools {
     order: 2;
     flex-basis: auto;
+    gap: 1rem;
     margin: 0;
   }
 
-  /* the switch takes the air over its line for a thumb, and leaves the air under it to the last
-     link */
-  .head__tools .theme {
+  /* each icon takes the air over its line for a thumb, and leaves the air under it to the links */
+  .head__tools .head__icon {
     padding-bottom: 0.25rem;
     margin-bottom: -0.25rem;
   }

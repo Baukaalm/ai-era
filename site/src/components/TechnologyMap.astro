@@ -1,11 +1,13 @@
 ---
 // The map of technologies: one lane per technology, a stroke per event and a rule from the first
-// event to the last, on a scale in three eras, each drawn to its own (lib/scale.ts). The eras are
-// named over the lanes, on their own width, and the round years under them: both stand on the
-// width of the lanes alone, so a stroke is where the years say. The name of a lane opens the
-// technology's page, which carries the same events as a list for keyboards and screen readers. The
-// script in Base.astro names the stroke under the pointer, as it does on the strip: it reads `--at`
-// of a stroke, its place on this scale. A stroke of the last two years is dashed.
+// event to the last, on a scale in three eras, each drawn to its own (lib/scale.ts). The scale is
+// named over the lanes: the year each era begins stands where the era begins, and the word "today"
+// where the lanes end. The round years stand under the lanes on a wide screen, with "today" at
+// their end too; on a tablet or a phone the eras alone name the scale. Both stand on the width of
+// the lanes alone, so a stroke is where the years say. The name of a lane opens the technology's
+// page, which carries the same events as a list for keyboards and screen readers. The script in
+// Base.astro names the stroke under the pointer, as it does on the strip: it reads `--at` of a
+// stroke, its place on this scale. A stroke of the last two years is dashed.
 // Each lane holds the guides where the eras begin, for a screen that does not show the guides of
 // the whole body (under 56rem they would cross the names, which stand over their lanes there), and
 // under it stand the years of its rule, which a wide screen says under the name, and the text of
@@ -52,21 +54,17 @@ const guides = [
 ]
   .filter((year) => year < scale.to)
   .sort((a, b) => a - b);
-/** The guides named under the lanes, where a name clears its neighbours and the word "today"; on a phone the eras alone name the scale. */
+/** The guides named under the lanes, where a name clears its neighbours and the word "today" at the end; on a phone the eras alone name the years. */
 const named = new Set([1800, 1900, 1950, 1970, 1990, 2015, 2020]);
 const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(event.date)));
 ---
 
 <div class="tmap" data-tmap>
   <div class="tmap__eras" aria-hidden="true">
-    {scale.eras.map((era, index) => (
-      <span style={`width:${era.width}%`}>
-        {String(era.from)}
-        <span class="tmap__till">
-          {index === scale.eras.length - 1 ? "–today" : `–${String(era.to)}`}
-        </span>
-      </span>
+    {scale.eras.map((era) => (
+      <span style={`width:${era.width}%`}>{String(era.from)}</span>
     ))}
+    <span class="tmap__today">today</span>
   </div>
   <div class="tmap__body">
     <div class="tmap__guides" aria-hidden="true">
