@@ -79,6 +79,17 @@ const hint =
     : `Type a word, e.g. ${examples.join(", ")}`;
 ---
 
+{/* From the top of the page straight to the latest year: the list starts in 1700, and most of
+    it lies between a reader and today. In the corner on a wide screen, where CSS takes it away
+    once the page has been scrolled; on a phone a line of its own over the list, where in the
+    corner it lay over the end of a row of words and over the search field. */}
+{latest && (
+  <a class="to-latest" href={`#${latest}`} data-latest>
+    <span class="to-latest__lead">Jump to </span>
+    {latest} ↓
+  </a>
+)}
+
 {/* Shown by the script that runs it (Base.astro): without script the list is whole, with no field */}
 <form class="find" role="search" data-find hidden>
   <label class="vh" for="find">
@@ -161,14 +172,6 @@ const hint =
     </section>
   ))}
 </div>
-{/* From the top of the page straight to the latest year: the list starts in 1700, and most of
-    it lies between a reader and today. A plain link in the corner; CSS takes it away once the
-    page has been scrolled, where the link back to the top takes the same corner. */}
-{latest && (
-  <a class="to-latest" href={`#${latest}`} data-latest>
-    {latest} ↓
-  </a>
-)}
 <div class="empty find__none" data-find-empty hidden>
   <p>
     No event matches these words. <a href={proposeHref()}>Propose the one that is missing</a>

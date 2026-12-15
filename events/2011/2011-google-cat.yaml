@@ -1,5 +1,5 @@
-id: 2012-google-cat
-date: "2012-06"
+id: 2011-google-cat
+date: "2011-12-29"
 title: A Google network discovers cats by watching YouTube
 summary: Quoc Le, Andrew Ng, Jeff Dean and colleagues train a network with a billion connections on
   ten million unlabelled video frames using 16,000 processor cores. Without being told what anything
@@ -13,7 +13,8 @@ technologies:
   - computer-vision
 sources:
   - url: https://arxiv.org/abs/1112.6209
-    title: Building High-level Features Using Large Scale Unsupervised Learning (arXiv:1112.6209)
+    title: Building High-level Features Using Large Scale Unsupervised Learning (arXiv:1112.6209, posted
+      29 December 2011)
   - url: https://en.wikipedia.org/wiki/Google_Brain
     title: "Wikipedia: Google Brain"
 related:

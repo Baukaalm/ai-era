@@ -1,5 +1,5 @@
-id: 2020-muzero
-date: "2020-12-23"
+id: 2019-muzero
+date: "2019-11-19"
 title: MuZero masters games without being told the rules
 summary: DeepMind publishes an agent that learns its own model of how a game responds to its moves
   and plans with it. Without being given the rules, it matches AlphaZero at Go, chess and shogi and
@@ -12,6 +12,9 @@ technologies:
   - neural-networks
   - search-and-planning
 sources:
+  - url: https://arxiv.org/abs/1911.08265
+    title: Mastering Atari, Go, chess and shogi by planning with a learned model (arXiv:1911.08265,
+      posted 19 November 2019)
   - url: https://doi.org/10.1038/s41586-020-03051-4
     title: Mastering Atari, Go, chess and shogi by planning with a learned model (Nature, 2020)
   - url: https://en.wikipedia.org/wiki/MuZero

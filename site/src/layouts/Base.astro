@@ -1,8 +1,14 @@
 ---
 import { DOMAINS, type DomainId, type TechnologyId } from "@ai-era/schema";
 
-import "@fontsource-variable/space-grotesk/wght.css";
-import "@fontsource-variable/geist-mono/wght.css";
+// The faces of the two fonts are written below, not taken from the packages: the packages swap
+// a face in when it arrives, and a moment after the first paint the lines wrapped anew. optional
+// keeps a page as it was first drawn, and the latin files are preloaded, so that on all but the
+// slowest lines the face is there before that first paint.
+import spaceGrotesk from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import spaceGroteskExt from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2?url";
+import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import geistMonoExt from "@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2?url";
 import "../styles/global.css";
 import TimeStrip from "../components/TimeStrip.astro";
 import {
@@ -56,6 +62,20 @@ interface Props {
 /** The card a link to the site unfolds into; `scripts/og-image.ts` draws it. */
 const CARD = { file: "og.png", width: 1200, height: 630 };
 
+/** The letters each file of a font holds: the latin file, and the one beside it for the rest of Europe's. */
+const LATIN =
+  "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const LATIN_EXT =
+  "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+const face = (family: string, weight: string, file: string, letters: string): string =>
+  `@font-face{font-family:"${family}";font-style:normal;font-display:optional;font-weight:${weight};src:url("${file}") format("woff2-variations");unicode-range:${letters}}`;
+const fontFaces = [
+  face("Space Grotesk Variable", "300 700", spaceGrotesk, LATIN),
+  face("Space Grotesk Variable", "300 700", spaceGroteskExt, LATIN_EXT),
+  face("Geist Mono Variable", "100 900", geistMono, LATIN),
+  face("Geist Mono Variable", "100 900", geistMonoExt, LATIN_EXT),
+].join("");
+
 const {
   title,
   description,
@@ -74,10 +94,12 @@ for (const { event } of timeline) {
 }
 // every technology with its events, oldest first: the row of words and the map are written from it
 const technologies = technologyRows(timeline, ({ event }) => event);
-// on a technology's page the row of words stands under the domains, in place of the line that leads
-// to the map from every other page; on the map itself the lanes are that row, and the line would
-// lead where the reader already is
+// The pages of technologies carry no row of domains: there it opens pages of another kind and
+// filters nothing, and every event in their lists names its own domains. A technology's page has
+// the row of technologies in its place; on the map itself the lanes are that row, and a second one
+// would repeat them. The head of every page leads to the map.
 const byTechnology = currentTechnology !== undefined;
+const inTechnologies = byTechnology || isTechnologies;
 // on an event's page its related events stay lit beside it: the thread it belongs to, to scale
 const hereEntry = timeline.find(({ event }) => event.id === currentEvent);
 const here = hereEntry?.event;
@@ -152,6 +174,11 @@ const structured: JsonLd[] = isHome
     {/* A reader can zoom the page: the search field is set at 16px or more (global.css), so a
         touch on it does not enlarge a phone's page */}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* The latin files first of all. The faces below are optional: a page is drawn once, in them
+        where they are there in time and in the reserve faces where not, and not drawn again. */}
+    <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {notFound ? (
@@ -189,8 +216,9 @@ const structured: JsonLd[] = isHome
       <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />
     ))}
     {/* The site's only script: it applies the chosen theme before the first paint, runs the switch,
-        marks the decade on screen in the jump list, names the stroke of the time strip under the
-        pointer and runs the search field above a list of events. The page works without it. */}
+        marks the decade on screen in the jump list, keeps the page's own link in view in a row of
+        words, names the stroke of the time strip under the pointer and runs the search field above
+        a list of events. The page works without it. */}
     <script is:inline>
       {
         const root = document.documentElement;
@@ -284,6 +312,19 @@ const structured: JsonLd[] = isHome
             { rootMargin: "-15% 0px -75% 0px" },
           );
           for (const decade of document.querySelectorAll(".decade")) watch.observe(decade);
+        });
+        // A row of words on a phone is one line that moves sideways, and starts at its first word:
+        // the link of the page itself, marked with aria-current, is brought into view
+        addEventListener("DOMContentLoaded", () => {
+          for (const row of document.querySelectorAll(".domains")) {
+            const here = row.querySelector('a[aria-current="page"]');
+            if (!here || row.scrollWidth <= row.clientWidth) continue;
+            const line = row.getBoundingClientRect();
+            const link = here.getBoundingClientRect();
+            row.scrollTo({
+              left: link.left - line.left + row.scrollLeft - (row.clientWidth - link.width) / 2,
+            });
+          }
         });
         // The time strip, and every lane of the map of technologies, answer the pointer: the
         // stroke nearest to it rises and is named over the strokes, and a click anywhere on the
@@ -500,55 +541,68 @@ const structured: JsonLd[] = isHome
         <p class="head__name">
           <a href={href()}>AI Era</a>
         </p>
-        <ul class="head__links">
-          <li>
-            <a href={proposeHref()}>Propose an event</a>
-          </li>
-          <li>
-            <a href={REPOSITORY_URL}>GitHub</a>
-          </li>
-          <li>
-            {/* shown by the script: without it the page follows the system and needs no switch */}
-            <button type="button" class="theme" data-theme-switch hidden>
-              Dark
-            </button>
-          </li>
-        </ul>
+        <div class="head__end">
+          <ul class="head__links">
+            <li>
+              {/* the timeline seen by technology: one of the site's own pages, so it stands in the
+                  head, where a reader looks for the pages of a site */}
+              <a href={technologiesHref()} aria-current={isTechnologies ? "page" : undefined}>
+                Technologies
+              </a>
+            </li>
+            <li>
+              <a href={proposeHref()}>Propose an event</a>
+            </li>
+            <li>
+              <a href={REPOSITORY_URL}>GitHub</a>
+            </li>
+          </ul>
+          <ul class="head__links head__tools">
+            <li>
+              {/* shown by the script: without it the page follows the system and needs no switch */}
+              <button type="button" class="theme" data-theme-switch hidden>
+                Dark
+              </button>
+            </li>
+          </ul>
+        </div>
       </header>
       <main>
         <slot name="statement" />
         <TimeStrip entries={timeline} lit={lit} here={currentEvent} />
         <slot name="strip-note" />
-        <nav aria-label="Domains">
-          <ul class="domains">
-            <li>
-              <a href={href()} aria-current={isHome ? "page" : undefined}>
-                All{" "}
-                <sup>
-                  {timeline.length}
-                  <span class="vh"> events</span>
-                </sup>
-              </a>
-            </li>
-            {DOMAINS.map((domain) => (
+        {!inTechnologies && (
+          <nav aria-label="Domains">
+            <ul class="domains">
               <li>
-                <a
-                  href={domainHref(domain.id)}
-                  aria-current={currentDomain === domain.id ? "page" : undefined}
-                >
-                  {domain.label}
+                <a href={href()} aria-current={isHome ? "page" : undefined}>
+                  All{" "}
                   <sup>
-                    {counts.get(domain.id) ?? 0}
+                    {timeline.length}
                     <span class="vh"> events</span>
                   </sup>
                 </a>
               </li>
-            ))}
-          </ul>
-        </nav>
-        {byTechnology ? (
+              {DOMAINS.map((domain) => (
+                <li>
+                  <a
+                    href={domainHref(domain.id)}
+                    aria-current={currentDomain === domain.id ? "page" : undefined}
+                  >
+                    {domain.label}
+                    <sup>
+                      {counts.get(domain.id) ?? 0}
+                      <span class="vh"> events</span>
+                    </sup>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {byTechnology && (
           <nav aria-label="Technologies" data-technologies-nav>
-            <ul class="domains domains--after">
+            <ul class="domains">
               <li>
                 <a href={technologiesHref()} aria-current={isTechnologies ? "page" : undefined}>
                   Technologies{" "}
@@ -574,11 +628,6 @@ const structured: JsonLd[] = isHome
               ))}
             </ul>
           </nav>
-        ) : isTechnologies ? null : (
-          <p class="views small">
-            <a href={technologiesHref()}>Technologies</a>: when each appeared, and what came before
-            it
-          </p>
         )}
         <div id="content">
           <slot />
@@ -586,8 +635,8 @@ const structured: JsonLd[] = isHome
       </main>
       <footer class="foot small">
         <p>
-          Every event is sourced. People and AI agents can propose events. All submissions are
-          reviewed by the community before publication. Code under MIT, data under CC BY 4.0.
+          Every event is sourced and reviewed by a person before publication. People and AI agents
+          can propose events. Code under MIT, data under CC BY 4.0.
         </p>
         <p class="foot__links">
           <a href={`mailto:${FEEDBACK_EMAIL}?subject=AI%20Era`} data-feedback>

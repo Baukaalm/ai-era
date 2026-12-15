@@ -91,7 +91,7 @@ a:focus-visible {
   color: var(--mid);
 }
 
-/* Head: the name on the left, two links on the right */
+/* Head: the name on the left, the pages of the site and the switch on the right */
 
 .head {
   display: flex;
@@ -104,7 +104,7 @@ a:focus-visible {
 .head__name {
   margin: 0;
   white-space: nowrap;
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -116,6 +116,29 @@ a:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* the links and the switch, with the same air between them as between two links */
+.head__end {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+}
+
+/* A link of the head is as tall as a thumb without taking room for one: its box takes in the air
+   over and under its line, and the margin gives that room back */
+.head__links a,
+.head__links .theme {
+  display: inline-block;
+  padding: 0.625rem 0;
+  margin: -0.625rem 0;
+}
+
+/* the page of the head that is open, marked as a link of a row of words is */
+.head__links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 /* The theme switch reads as one more link of the head */
@@ -415,20 +438,86 @@ main > .strip:first-child {
   font-size: 0.65rem;
 }
 
-/* The way to the map of technologies from every page that has none: one quiet line under the
-   fields. On a page of the technologies the row of words takes its place, close under the fields. */
-.views {
-  margin: 0.6rem 0 0;
-}
+/* A row of words on a phone is one line that moves sideways under a finger, like the line of
+   decades below: wrapped, the domains took five lines above the content, the technologies eight */
+@media (max-width: 47.999rem) {
+  .domains {
+    flex-wrap: nowrap;
+    gap: 0;
+    /* the links stand on one baseline, and so does the arrow on the fade: aligned by the top of
+       its line, it stood above the words, which a count as superscript lifts in the line */
+    align-items: baseline;
+    /* the hidden words of a count ("events", for a screen reader) are placed by the row, which
+       clips them: placed by the page, as they are without a position here, they reached past the
+       edge of the screen and made the page scroll sideways */
+    position: relative;
+    /* the row closes up on a phone, and so does the air around it */
+    margin-top: 1.5rem;
+    /* the first link keeps its padding for a thumb and still starts at the edge of the text */
+    margin-left: -0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* a finger that lands on the line moves the line, however slanted its stroke */
+    touch-action: pan-x pinch-zoom;
+  }
 
-.views a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
+  .domains::-webkit-scrollbar {
+    display: none;
+  }
 
-.domains--after {
-  margin-top: 0.6rem;
+  .domains li {
+    flex: none;
+  }
+
+  /* the line of the wrapped row: forty-four pixels of air around words of sixteen looked loose */
+  .domains a {
+    padding: 0 0.5rem;
+    line-height: 2.25rem;
+  }
+
+  .find,
+  .timeline {
+    margin-top: 2rem;
+  }
+
+  /* The line fades at its right edge: there is more that way. The fade is the last item of the
+     line and stays at that edge; at the end of the line it is the room the last word comes out
+     into. */
+  .domains::after {
+    content: "";
+    position: sticky;
+    right: 0;
+    flex: none;
+    width: 2.5rem;
+    background: linear-gradient(to right, transparent, var(--bg) 60%);
+    font-family: var(--mono);
+    /* the size of the row's words, so that the arrow stands at their middle; its line is a bar
+       high, so that with their baseline it also covers the height of the row */
+    font-size: 1rem;
+    line-height: var(--bar);
+    text-align: right;
+    color: var(--mid);
+    pointer-events: none;
+  }
+
+  /* An arrow on the fade says the same in a word, and leaves once the line has reached its end
+     (the keyframes are those of the line of decades) */
+  @supports (animation-timeline: scroll()) {
+    .domains::after {
+      content: "→";
+      opacity: 0;
+      animation-name: years-more;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    /* a rule of its own: the minifier would fold a timeline into the animation shorthand, which
+       Chrome then drops */
+    .domains::after {
+      animation-timeline: scroll(nearest inline);
+    }
+  }
 }
 
 /* The map of technologies: one lane per technology, a stroke per event and a rule from the first
@@ -1468,6 +1557,11 @@ main > .strip:first-child {
   display: none;
 }
 
+/* in the corner the link is the year alone */
+.to-latest__lead {
+  display: none;
+}
+
 @supports (animation-timeline: scroll()) {
   .to-latest {
     bottom: 1rem;
@@ -1666,7 +1760,8 @@ main > .strip:first-child {
     margin: 0 0 0.6rem;
   }
 
-  .head__links {
+  .head__links,
+  .head__end {
     gap: 1rem;
   }
 
@@ -1727,19 +1822,78 @@ main > .strip:first-child {
   }
 }
 
-/* The smallest phones, 320 pixels wide: the head stays one line */
+/* The smallest phones, 320 pixels wide: a year is set smaller, to keep the room counted for a
+   phone's strip */
 @media (max-width: 22.5rem) {
-  .head {
-    gap: 0.75rem;
-  }
-
-  .head__links {
-    gap: 0.75rem;
-  }
-
-  /* a year is set smaller, to keep the room counted for a phone's strip */
   .strip__year {
     padding: 0 0.2em;
     font-size: 0.6875rem;
+  }
+}
+
+/* A phone has no room for the name, three links and the switch on one line: the switch stays
+   beside the name, and the links take a line of their own, each as tall as a decade of the line
+   under the list */
+@media (max-width: 29.999rem) {
+  /* the air between the two lines is the margin of the list of links, not the gap of the head */
+  .head {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .head__end {
+    display: contents;
+  }
+
+  /* the first link stands under the name and the last under the switch: two lines, both from
+     edge to edge */
+  .head__links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0.875rem 0 0;
+  }
+
+  /* the switch is a list of the links' own class: it stays a thing of the first line */
+  .head__tools {
+    order: 2;
+    flex-basis: auto;
+    margin: 0;
+  }
+
+  /* the switch takes the air over its line for a thumb, and leaves the air under it to the last
+     link */
+  .head__tools .theme {
+    padding-bottom: 0.25rem;
+    margin-bottom: -0.25rem;
+  }
+}
+
+/* On a phone the jump to the latest year is a line of its own over the list: fixed in the
+   corner, it lay over the end of a row of words and over the search field. It does not leave on
+   scrolling: in the flow it covers nothing. After the rules of the corner, which it undoes. */
+@media (max-width: 47.999rem) {
+  :root .to-latest {
+    position: static;
+    display: inline-block;
+    min-height: 0;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    animation: none;
+  }
+
+  :root .to-latest[hidden] {
+    display: none;
+  }
+
+  .to-latest__lead {
+    display: inline;
   }
 }

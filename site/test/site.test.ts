@@ -233,8 +233,34 @@ describe("the timeline (brief, criterion 2)", () => {
     expect(css).toMatch(
       /@media \(width<=64rem\)\{[^@]*\.strip__year:not\(\.strip__year--narrow\)\{display:none\}/,
     );
-    // the head stays one line on the smallest phone
+    // the name of the site stays on one line on the smallest phone, where the links of the head
+    // take a line of their own
     expect(css).toMatch(/\.head__name\{[^}]*white-space:nowrap/);
+  });
+
+  it("leads to the map of technologies from the head of every page, and nowhere twice", async () => {
+    // the map is one of the site's own pages: its link stands in the head, where a reader looks
+    // for them. A quiet line under the fields carried it alone, at the size of a note.
+    for (const route of [
+      "",
+      "events/1950-turing-test",
+      "domain/vision/",
+      "technologies/computer-vision",
+      "technologies/",
+      "recent/",
+      "propose/",
+    ]) {
+      const document = await page(fixtureSite, route);
+      const link = document.querySelector('.head__links a[href$="technologies/"]');
+      expect(text(link), route).toBe("Technologies");
+      // marked as open on the map itself, as "All" is on the whole timeline
+      expect(link?.hasAttribute("aria-current"), route).toBe(route === "technologies/");
+      expect(document.querySelector(".views"), route).toBeNull();
+    }
+    // a link of the head has the height of a thumb: its box takes in the air over and under its line
+    const css = await styles(fixtureSite);
+    expect(css).toMatch(/\.head__links a,\s*\.head__links \.theme\{[^}]*padding:\.625rem 0/);
+    expect(css).toMatch(/\.head__links a\[aria-current=page\]\{[^}]*text-decoration:underline/);
   });
 
   it("lights only the strokes of the chosen domain", async () => {
@@ -505,7 +531,9 @@ describe("what joined the timeline lately", () => {
 describe("proposing an event", () => {
   it("opens the site's own page from the head of every page", async () => {
     for (const route of ["", "events/1950-turing-test", "domain/vision", "recent"]) {
-      const link = (await page(fixtureSite, route)).querySelector(".head__links a");
+      const link = (await page(fixtureSite, route)).querySelector(
+        '.head__links a[href$="propose/"]',
+      );
       expect(text(link), route).toBe("Propose an event");
       expect(link?.getAttribute("href"), route).toBe(`${BASE}propose/`);
     }
@@ -967,14 +995,20 @@ describe("the site as a whole", () => {
     const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
     expect(rest).toEqual([]);
     expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
-      "An open timeline of artificial intelligence, from its origins in 1700 to today. Every event is sourced.",
-      "People and AI agents can propose events. All submissions are reviewed by the community before publication.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today.",
+      "People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
     ]);
     // where the screen is too narrow for a line each, the break is taken away and the paragraph reads
     // on, with a space between the two sentences
     expect(text(promise).replace(/\s+/g, " ")).toBe(
-      "An open timeline of artificial intelligence, from its origins in 1700 to today. Every event is sourced. People and AI agents can propose events. All submissions are reviewed by the community before publication.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today. People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
     );
+    // the footer says the same. The promise names who reviews: a person, as the README does, until
+    // a community does
+    expect(text(home.querySelector(".foot p"))).toContain(
+      "reviewed by a person before publication",
+    );
+    expect(text(home)).not.toContain("reviewed by the community");
     const css = await styles(fixtureSite);
     expect(css).toMatch(/\.promise br\{display:none\}/);
     expect(css).toMatch(/@media \(width>=64\.001rem\)\{[^@]*\.promise br\{display:inline\}/);
@@ -1066,11 +1100,14 @@ describe("the site as a whole", () => {
       }
       const latest = yearOf(entries.at(-1) as HTMLElement);
       expect(latest, address).toMatch(/^\d{4}$/);
-      // one link in the corner, one as a row of the rail, right above the way back to the top
+      // one link to the latest year, one as a row of the rail, right above the way back to the top
       const corner = document.querySelectorAll("a.to-latest");
       expect(corner, address).toHaveLength(1);
       expect(corner[0]?.getAttribute("href"), address).toBe(`#${latest}`);
-      expect(text(corner[0]), address).toBe(`${latest} ↓`);
+      // it says where it goes in words; the corner shows the year alone
+      expect(text(corner[0]), address).toBe(`Jump to ${latest} ↓`);
+      // over the list, where it is read before the list: a keyboard and a reader meet it first
+      expect(corner[0]?.nextElementSibling?.classList.contains("find"), address).toBe(true);
       const rail = document.querySelectorAll("nav.years .years__rail > a");
       expect(
         rail.map((link) => link.getAttribute("class")),
@@ -1089,6 +1126,12 @@ describe("the site as a whole", () => {
     expect(css).toMatch(/\.years \.years__latest,\.years \.years__top\{display:none\}/);
     // the corner link leaves as the page scrolls, where the browser can tell
     expect(css).toMatch(/\.to-latest\{[^}]*animation-name:to-latest-leave/);
+    // on a phone it is a line of the page instead: in the corner it lay over the rows of words
+    expect(css).toMatch(/@media \(width<=47\.999rem\)\{:root \.to-latest\{[^}]*position:static/);
+    expect(css).toMatch(/@media \(width<=47\.999rem\)\{:root \.to-latest\{[^}]*animation:none/);
+    expect(css).toMatch(
+      /@media \(width<=47\.999rem\)\{[^@]*:root \.to-latest\[hidden\]\{display:none\}/,
+    );
     // a jump on a phone lands below the line of decades
     expect(css).toMatch(/\.decade,\.entry\[id\]\{scroll-margin-top:var\(--bar\)\}/);
   });
@@ -1230,6 +1273,19 @@ describe("the site as a whole", () => {
         `^Machines that sense and act in the physical world\\. ${String(entries.length)} events from \\d{4} to \\d{4} on the AI Era timeline`,
       ),
     );
+  });
+
+  it("draws a page once: the faces of its two fonts are optional and their latin files preloaded", async () => {
+    // a face that swaps in when it arrives rewraps every line a moment after the first paint
+    const home = await page(realSite, "/");
+    const preloaded = home
+      .querySelectorAll('link[rel="preload"][as="font"]')
+      .map((link) => link.getAttribute("href"));
+    expect(preloaded).toHaveLength(2);
+    const faces = [...home.querySelectorAll("style")].map((style) => text(style)).join("");
+    expect(faces.match(/font-display:optional/g)).toHaveLength(4);
+    expect(faces).not.toContain("font-display:swap");
+    for (const file of preloaded) expect(faces).toContain(file ?? "!");
   });
 
   it("ships one inline script, for the theme switch, the decade on screen and the search, and loads only the visit counter", async () => {
@@ -1388,11 +1444,11 @@ describe("the technologies map", () => {
     );
   });
 
-  it("keeps the fields in reach on a technology's page and leads every other page to the map", async () => {
+  it("keeps the fields in reach on a technology's page, and the map free of the row it draws", async () => {
     const vision = await page(fixtureSite, "technologies/computer-vision");
-    expect(vision.querySelectorAll('nav[aria-label="Domains"] a')).toHaveLength(11);
-    expect(vision.querySelector('nav[aria-label="Domains"] a[aria-current="page"]')).toBeNull();
-    expect(vision.querySelector(".views")).toBeNull();
+    // no row of domains there: it opens pages of another kind and filters nothing, and every event
+    // of the list names its own domains
+    expect(vision.querySelector('nav[aria-label="Domains"]')).toBeNull();
     const row = vision.querySelector("[data-technologies-nav]");
     const links = row?.querySelectorAll("a").map((a) => a.getAttribute("href"));
     expect(links).toHaveLength(TECHNOLOGIES.length + 1);
@@ -1405,21 +1461,53 @@ describe("the technologies map", () => {
     }
 
     const map = await page(fixtureSite, "technologies");
-    // on the map itself the lanes are the row of technologies: no second row above them, and no
-    // line that would lead where the reader already is
+    // on the map itself the lanes are the row of technologies: no second row above them
     expect(map.querySelector("[data-technologies-nav]")).toBeNull();
-    expect(map.querySelector(".views")).toBeNull();
-    expect(map.querySelectorAll('nav[aria-label="Domains"] a')).toHaveLength(11);
+    expect(map.querySelector('nav[aria-label="Domains"]')).toBeNull();
 
     for (const route of ["", "domain/vision/", "events/2012-alexnet/", "recent/", "propose/"]) {
-      const document = await page(fixtureSite, route);
-      expect(document.querySelector(".views a")?.getAttribute("href"), route).toBe(
-        `${BASE}technologies/`,
+      expect(
+        (await page(fixtureSite, route)).querySelector("[data-technologies-nav]"),
+        route,
+      ).toBeNull();
+    }
+  });
+
+  it("makes a row of words one line that moves sideways on a phone, with the page's own link in view", async () => {
+    // wrapped, the row of domains stood five lines over the content and the row of technologies
+    // eight. The line is the line of decades', and the script keeps the open page's link in it.
+    const css = await styles(realSite);
+    for (const rule of [
+      /@media \(width<=47\.999rem\)\{[^@]*\.domains\{[^}]*flex-wrap:nowrap/,
+      /@media \(width<=47\.999rem\)\{[^@]*\.domains\{[^}]*overflow-x:auto/,
+      // placed by the page, the hidden words of a count reached past the screen and made it scroll
+      // sideways: the row places and clips them
+      /@media \(width<=47\.999rem\)\{[^@]*\.domains\{[^}]*position:relative/,
+      /@media \(width<=47\.999rem\)\{[^@]*\.domains a\{[^}]*line-height:2\.25rem/,
+      // the arrow on the fade is the size of the row's words: at a smaller size it stood above
+      // their middle (the minifier writes a pseudo-element with one colon)
+      /@media \(width<=47\.999rem\)\{[^@]*\.domains:after\{[^@]*font-size:1rem/,
+    ]) {
+      expect(css).toMatch(rule);
+    }
+    const home = await page(realSite, "/");
+    const script = home.querySelector("script:not([src]):not([type])")?.textContent ?? "";
+    expect(script).toContain('for (const row of document.querySelectorAll(".domains"))');
+    expect(script).toContain("row.querySelector('a[aria-current=\"page\"]')");
+  });
+
+  it("gives the links of the head a line of their own on a phone", async () => {
+    // the name, three links and the switch do not fit one line 320 to 480 pixels wide. The links
+    // stand from edge to edge: the first under the name, the last under the switch
+    const css = await styles(realSite);
+    expect(css).toMatch(/@media \(width<=29\.999rem\)\{[^@]*\.head__end\{display:contents\}/);
+    // the minifier writes the declarations of a rule in its own order: each is asked for alone
+    for (const declaration of ["flex-basis:100%", "justify-content:space-between"]) {
+      expect(css).toMatch(
+        new RegExp(
+          `@media \\(width<=29\\.999rem\\)\\{[^@]*\\.head__links\\{[^}]*${declaration.replaceAll(".", "\\.")}`,
+        ),
       );
-      expect(text(document.querySelector(".views"))).toMatch(
-        /^Technologies: when each appeared, and what came before/,
-      );
-      expect(document.querySelector("[data-technologies-nav]"), route).toBeNull();
     }
   });
 
@@ -1618,8 +1706,7 @@ describe("the technologies map", () => {
       ".tmap__axis",
       ".tmap__lane .strip__tick--new",
       ".tmap__legend",
-      ".domains--after",
-      ".views",
+      ".head__end",
     ]) {
       expect(css).toContain(rule);
     }

@@ -29,8 +29,9 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
   is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen,
-  the name of the stroke under the pointer, on the time strip and on every lane of the map of
-  technologies, the search field above a list of events, which that script also unhides); every page works without it. The one loaded script is the GoatCounter visit counter
+  the open page's link in view in a row of words on a phone, the name of the stroke under the
+  pointer, on the time strip and on every lane of the map of technologies, the search field above
+  a list of events, which that script also unhides); every page works without it. The one loaded script is the GoatCounter visit counter
   (`eraai.goatcounter.com`, no cookies); dashboard access is the owner's.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
@@ -50,9 +51,12 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   eras, each drawn to its own (`site/src/lib/scale.ts`): on one line the strokes since 2010, where
   most of them stand, were a few pixels wide. A stroke of the last two years is dashed. The list
   under the map leads from the first event of each technology to its latest one.
-  `/technologies/<id>/` lists the events of one technology, oldest first. On a technology's page a
-  second row of words (`[data-technologies-nav]`) stands under the fields; every other page but the
-  map carries one line to it (`.views`).
+  `/technologies/<id>/` lists the events of one technology, oldest first. The pages of technologies
+  carry no row of domains: a technology's page has the row of technologies in its place
+  (`[data-technologies-nav]`), and the map its lanes. The link to the map
+  stands in the head of every page, marked open on the map itself. A row of words is one line
+  that moves sideways on a phone (`47.999rem` and under), where the script keeps the open page's
+  link in view; on a phone narrower than `30rem` the links of the head take a line of their own.
 - `site/public/96266e5abd77b68820d4e10758c3e026.txt` is the site's IndexNow key: search engines read it to accept the
   list of changed addresses sent to `api.indexnow.org`. Keep the file and its name.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
@@ -84,6 +88,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   Russian, the owner's working language.
 - An event `id` equals its file name and its URL, and stays fixed for life: correct an event by
   editing the file in place.
+- `date` is the day the event first became public (CONTRIBUTING): a paper by the day its preprint
+  was posted, not by the journal issue that printed it later; a release by the day it was released.
 - `related` reads both ways on the site (`relatedTo` in `site/src/lib/timeline.ts`): a page lists
   the events it names and the events that name it. Write a link once, in the newer event.
 - `related_why` says in one line why an event is tied to a related one, keyed by that event's
@@ -103,7 +109,9 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - The site's look is its own: graphite on off-white (`#111` on `#fafafa`, dark `#f0f0f0` on
   `#121212`), no accent colour, no UI kit, no CSS framework. Two self-hosted faces from
   `@fontsource-variable`: Space Grotesk for all text, Geist Mono for years and dates;
-  `scripts/og-image.ts` and `site/public/favicon.svg` use the same. Its one ornament is the time
+  `scripts/og-image.ts` and `site/public/favicon.svg` use the same. Their faces are
+  written in `site/src/layouts/Base.astro` with `font-display: optional` and the latin files preloaded:
+  a page is drawn once and does not rewrap when a face arrives. Its one ornament is the time
   strip
   (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
   Its strokes rise once per visit, in CSS alone: no animation or drawing library. On an event's

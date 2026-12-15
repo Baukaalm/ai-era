@@ -29,7 +29,13 @@ proposed_by:
 
 What makes an event worth adding: it changed what AI could do, how it is built, or what it did to
 a field of human activity, and it rests on a primary source (the paper, the law, the announcement)
-or on two independent secondary ones.
+or on two independent secondary ones. Where no primary source is online, a letter or a book of the
+eighteenth century, Wikipedia alone will do.
+
+`date` is the day the event first became public. A paper is dated by the day its preprint was
+posted, not by the journal issue that printed it later: the journal goes in `sources`. A model, a
+program or a product is dated by the day it was released, a demonstration by the day it was given.
+Give the year alone when that is all the sources state.
 
 A link is written once, in the newer of the two events, with one line in `related_why`. State the
 fact that ties them and name both events: the line is shown on both pages, so "this paper" or
