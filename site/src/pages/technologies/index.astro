@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+import TechnologyMap from "../../components/TechnologyMap.astro";
+import { TECHNOLOGIES_TITLE } from "../../lib/structured.ts";
+import { eventHref, getTechnologyRows, getTimeline, technologyHref } from "../../lib/timeline.ts";
+import { yearsOf } from "../../lib/technologies.ts";
+
+const timeline = await getTimeline();
+const rows = await getTechnologyRows();
+// how many events stand on the map at all: the rest belong to no technology
+const classified = timeline.filter(({ event }) => (event.technologies?.length ?? 0) > 0).length;
+const events = (count: number): string => `${String(count)} ${count === 1 ? "event" : "events"}`;
+const description = `${TECHNOLOGIES_TITLE}: when each appeared and what came before it. ${String(rows.length)} technologies, ${events(classified)} of ${events(timeline.length)}.`;
+// the year of an event: what the line from the first event of a technology to its latest one names
+const yearOf = (date: string): string => date.slice(0, 4);
+---
+
+<Base title={TECHNOLOGIES_TITLE} description={description} isTechnologies>
+  <h1 class="statement" slot="statement">
+    Technologies. <span class="statement--plain">When each appeared, and what came before it.</span>
+  </h1>
+  <p class="strip__note" slot="strip-note">
+    On the map: {classified} of {events(timeline.length)}. The rest are laws, critiques, companies
+    and moments of culture, which belong to none.
+  </p>
+  <TechnologyMap rows={rows} />
+  {/* the same technologies as a list, under the map: for a reader who cannot point at a stroke, with
+      the line from the first event of each to its latest one as two links */}
+  <ul class="tindex" data-technologies-index>
+    {rows.map(({ technology, events: ofTechnology }) => {
+      const first = ofTechnology[0]?.event;
+      const last = ofTechnology.at(-1)?.event;
+      return (
+        <li>
+          <a href={technologyHref(technology.id)}>{technology.label}</a>
+          <span class="small">
+            {technology.description}{" "}
+            {ofTechnology.length === 0
+              ? "No events yet."
+              : `${events(ofTechnology.length)}, ${yearsOf(ofTechnology.map(({ event }) => event))}.`}
+          </span>
+          {first !== undefined && last !== undefined && (
+            <span class="tindex__ends small">
+              {first === last ? "Its one event" : "From"}{" "}
+              <a href={eventHref(first.id)}>{first.title}</a> ({yearOf(first.date)})
+              {first !== last && (
+                <>
+                  {" "}
+                  to <a href={eventHref(last.id)}>{last.title}</a> ({yearOf(last.date)})
+                </>
+              )}
+              .
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</Base>

@@ -1,0 +1,28 @@
+id: 2023-function-calling
+date: "2023-06-13"
+title: GPT-4 learns to call a function and answer with its result
+summary: OpenAI adds function calling to GPT-4 and GPT-3.5 Turbo. A developer describes a function,
+  the model recognises when it is needed and answers with a JSON object of arguments in the shape
+  asked for, and the program returns the result for the model to carry on from. The company presents
+  it as a more reliable way to connect the model to outside tools and interfaces than parsing
+  whatever text it happens to write. With it a chatbot can book, search and calculate through other
+  software, which is the step from a model to an agent with tools.
+domains:
+  - economy-work
+  - language
+technologies:
+  - ai-tooling
+  - ai-agents
+sources:
+  - url: https://openai.com/index/function-calling-and-other-api-updates
+    title: "OpenAI: Function calling and other API updates"
+related:
+  - 2022-react
+  - 2023-gpt-4
+related_why:
+  2022-react: ReAct lets a model act between its thoughts; function calling gives one kind of action a
+    reliable format.
+  2023-gpt-4: GPT-4 is one of the two models to which OpenAI first gave function calling.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

@@ -1,0 +1,27 @@
+id: 1952-audrey
+date: "1952"
+title: Bell Labs' Audrey recognises spoken digits
+summary: K. H. Davis, R. Biddulph and S. Balashek of Bell Telephone Laboratories build a machine
+  that recognises the digits zero to nine spoken by a single speaker. It reads the frequencies of
+  the vowel-like parts of each utterance and matches them against stored patterns, the template
+  matching that speech recognisers carry on for decades. Audrey works for one voice at a time, but
+  it is usually taken as the first machine to recognise speech.
+domains:
+  - language
+  - hardware
+technologies:
+  - speech
+sources:
+  - url: https://doi.org/10.1121/1.1906946
+    title: "Davis, Biddulph, Balashek: Automatic Recognition of Spoken Digits (Journal of the Acoustical
+      Society of America, 1952)"
+  - url: https://en.wikipedia.org/wiki/Speech_recognition
+    title: "Wikipedia: Speech recognition"
+related:
+  - 1954-georgetown-ibm-experiment
+related_why:
+  1954-georgetown-ibm-experiment: Audrey recognised spoken digits in 1952; two years later the
+    Georgetown experiment made a computer translate Russian.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

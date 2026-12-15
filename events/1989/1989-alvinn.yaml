@@ -8,6 +8,10 @@ summary: Dean Pomerleau at Carnegie Mellon trains a three-layer network to steer
 domains:
   - robotics
   - vision
+technologies:
+  - self-driving
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://en.wikipedia.org/wiki/Navlab
     title: "Wikipedia: Navlab"

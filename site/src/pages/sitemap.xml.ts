@@ -1,4 +1,4 @@
-import { DOMAINS } from "@ai-era/schema";
+import { DOMAINS, TECHNOLOGIES } from "@ai-era/schema";
 import type { APIRoute } from "astro";
 
 import { addresses, getTimeline } from "../lib/timeline.ts";
@@ -10,7 +10,9 @@ export const GET: APIRoute = async ({ site }) => {
     front,
     `${front}recent/`,
     `${front}propose/`,
+    `${front}technologies/`,
     ...DOMAINS.map((domain) => `${front}domain/${domain.id}/`),
+    ...TECHNOLOGIES.map((technology) => `${front}technologies/${technology.id}/`),
     ...timeline.map(({ event }) => `${front}events/${event.id}/`),
   ];
   const body = [

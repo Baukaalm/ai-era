@@ -7,6 +7,9 @@ summary: A Google team cuts an image into 16-by-16-pixel patches, treats them li
   audio and video, which opens the way to models that handle all of them together.
 domains:
   - vision
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://arxiv.org/abs/2010.11929
     title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (arXiv:2010.11929)"

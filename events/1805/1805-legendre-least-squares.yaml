@@ -9,6 +9,8 @@ summary: In an appendix to a book on the orbits of comets, Adrien-Marie Legendre
 domains:
   - learning
   - foundations
+technologies:
+  - machine-learning
 sources:
   - url: https://en.wikipedia.org/wiki/Least_squares
     title: "Wikipedia: Least squares"

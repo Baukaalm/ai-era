@@ -8,6 +8,9 @@ summary: Alec Radford and colleagues train a transformer to predict the next wor
   GPT-3 and ChatGPT.
 domains:
   - language
+technologies:
+  - neural-networks
+  - language
 sources:
   - url: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
     title: Improving Language Understanding by Generative Pre-Training (2018)

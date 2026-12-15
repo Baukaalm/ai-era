@@ -9,6 +9,8 @@ summary: J. Alan Robinson publishes 'A Machine-Oriented Logic Based on the Resol
   automated theorem proving and prepares the ground for logic programming and Prolog.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://doi.org/10.1145/321250.321253
     title: "J. A. Robinson: A Machine-Oriented Logic Based on the Resolution Principle (Journal of the

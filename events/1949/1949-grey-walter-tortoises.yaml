@@ -7,6 +7,9 @@ summary: At the Burden Neurological Institute in Bristol, William Grey Walter bu
   complex-looking, purposeful behaviour can arise from a very simple control circuit.
 domains:
   - robotics
+technologies:
+  - robots
+  - neural-networks
 sources:
   - url: https://en.wikipedia.org/wiki/William_Grey_Walter
     title: "Wikipedia: William Grey Walter"

@@ -9,6 +9,8 @@ summary: Gordon Moore, then at Fairchild Semiconductor, observes in Electronics 
 domains:
   - hardware
   - economy-work
+technologies:
+  - computers-and-chips
 sources:
   - url: https://doi.org/10.1109/JPROC.1998.658762
     title: Cramming More Components onto Integrated Circuits (reprinted in Proceedings of the IEEE, 1998)

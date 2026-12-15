@@ -8,6 +8,8 @@ summary: Neurophysiologist Warren McCulloch and logician Walter Pitts describe a
 domains:
   - foundations
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1007/BF02478259
     title: A Logical Calculus of the Ideas Immanent in Nervous Activity

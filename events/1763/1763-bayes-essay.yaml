@@ -7,6 +7,8 @@ summary: Two years after Thomas Bayes died, Richard Price presents his friend's 
   machine learning, from spam filters to medical diagnosis.
 domains:
   - foundations
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1098/rstl.1763.0053
     title: An Essay towards Solving a Problem in the Doctrine of Chances (Philosophical Transactions,

@@ -11,6 +11,8 @@ import {
   getProvenance,
   getTimeline,
   relatedTo,
+  technologyHref,
+  technologyLabel,
   whyRelated,
   yearHref,
 } from "../../lib/timeline.ts";
@@ -55,6 +57,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           ))
         }
       </p>
+      {/* The technologies the event stands in: a second row of links, to the lines of development */}
+      {
+        event.technologies !== undefined && (
+          <p class="article__domains small" data-technologies>
+            {event.technologies.map((technology) => (
+              <a href={technologyHref(technology)} data-technology={technology}>
+                {technologyLabel(technology)}
+              </a>
+            ))}
+          </p>
+        )
+      }
       {/* The way back into the list, to the year of this event: the name in the head leads to
           1700, and a reader who came from a search engine has no "back" to press. */}
       <p class="article__back small">

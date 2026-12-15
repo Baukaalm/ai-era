@@ -9,6 +9,8 @@ summary: The physicist John Hopfield shows that a network of simple units with s
 domains:
   - learning
   - foundations
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1073/pnas.79.8.2554
     title: Neural networks and physical systems with emergent collective computational abilities (PNAS,

@@ -8,6 +8,9 @@ summary: OpenAI describes a language model with 175 billion parameters, a hundre
   language models.
 domains:
   - language
+technologies:
+  - neural-networks
+  - language
 sources:
   - url: https://arxiv.org/abs/2005.14165
     title: Language Models are Few-Shot Learners (arXiv:2005.14165)

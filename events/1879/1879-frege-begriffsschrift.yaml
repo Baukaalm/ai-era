@@ -7,6 +7,8 @@ summary: Gottlob Frege publishes a 'concept script', a formal language with quan
   programming language theory all descend from it.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://en.wikipedia.org/wiki/Begriffsschrift
     title: "Wikipedia: Begriffsschrift"

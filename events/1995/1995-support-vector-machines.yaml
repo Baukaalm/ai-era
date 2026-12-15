@@ -7,6 +7,8 @@ summary: Corinna Cortes and Vladimir Vapnik at Bell Labs present a classifier th
   favoured over neural networks for their solid theory and reliable training.
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1007/BF00994018
     title: Support-vector networks (Machine Learning, 1995)

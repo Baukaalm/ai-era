@@ -8,7 +8,13 @@ summary: At the Stanford Research Institute, a wheeled robot with a camera and b
 domains:
   - robotics
   - foundations
+technologies:
+  - robots
+  - search-and-planning
+  - ai-agents
 sources:
+  - url: https://www.sri.com/feature/shakey-the-robot/
+    title: "SRI: Shakey the Robot"
   - url: https://en.wikipedia.org/wiki/Shakey_the_robot
     title: "Wikipedia: Shakey the robot"
   - url: https://en.wikipedia.org/wiki/A*_search_algorithm

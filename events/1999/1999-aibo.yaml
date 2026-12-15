@@ -8,6 +8,8 @@ summary: Sony announces a four-legged entertainment robot that walks, sees, resp
 domains:
   - robotics
   - arts-media
+technologies:
+  - robots
 sources:
   - url: https://robotsguide.com/robots/aibo
     title: "IEEE Robots Guide: Aibo (1999)"

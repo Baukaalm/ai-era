@@ -13,6 +13,8 @@ title: Ada Lovelace publishes her Notes on the Analytical Engine
 summary: One paragraph of plain text, 40 to 600 characters, in your own words.
 domains: # one to three, see packages/schema/src/domains.ts
   - foundations
+technologies: # optional: one to three lines of development it belongs to, see packages/schema/src/technologies.ts
+  - logic-and-reasoning
 sources: # at least one link a reader can open
   - url: https://www.fourmilab.ch/babbage/sketch.html
     title: Sketch of the Analytical Engine, with notes by the translator
@@ -34,6 +36,14 @@ fact that ties them and name both events: the line is shown on both pages, so "t
 "the letter" points nowhere on one of them. Say only what the two summaries or their sources
 support: "ALVINN is a three-layer network trained by backpropagation", not "a milestone that paved
 the way".
+
+`technologies` is optional. Name up to three lines of development the event belongs to, from the
+list in `packages/schema/src/technologies.ts`. A law, a novel or a company belongs to none: leave
+the key out. So does an event that only reacts to a technology, such as a report, a market
+collapse, an accident or a hoax: it changed what people did with the technology, not the technology.
+A technology's page lists its events oldest first, so the first event of a line is what a reader
+takes for its beginning. Before you add an event to the head of a line, open the sources and check
+that the line still reads true.
 
 Run `pnpm validate` before you open the pull request: it names the file and the field of every
 problem. CI then opens the sources of the events you touched: a dead link fails the check, a site

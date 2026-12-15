@@ -7,6 +7,8 @@ summary: A year after no vehicle got further than 12 kilometres, five driverless
   ahead. Many of the engineers go on to found the self-driving car industry.
 domains:
   - robotics
+technologies:
+  - self-driving
 sources:
   - url: https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)
     title: "Wikipedia: DARPA Grand Challenge (2005)"

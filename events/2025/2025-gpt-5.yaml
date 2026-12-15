@@ -8,6 +8,9 @@ summary: "OpenAI replaces the separate models in ChatGPT with one system that de
   a particular model's manner."
 domains:
   - language
+technologies:
+  - language
+  - neural-networks
 sources:
   - url: https://openai.com/index/introducing-gpt-5/
     title: "OpenAI: Introducing GPT-5"

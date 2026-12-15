@@ -8,6 +8,8 @@ summary: George Cybenko shows that a network with a single hidden layer of sigmo
 domains:
   - foundations
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1007/BF02551274
     title: Approximation by superpositions of a sigmoidal function (Mathematics of Control, Signals and

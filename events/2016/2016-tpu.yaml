@@ -7,6 +7,8 @@ summary: Google announces that its data centres have been running a custom proce
   providers, phone makers and dozens of start-ups.
 domains:
   - hardware
+technologies:
+  - computers-and-chips
 sources:
   - url: https://cloud.google.com/blog/products/ai-machine-learning/google-supercharges-machine-learning-tasks-with-custom-chip
     title: "Google Cloud: Google supercharges machine learning tasks with TPU custom chip"

@@ -9,6 +9,8 @@ summary: "David Rumelhart, Geoffrey Hinton and Ronald Williams publish 'Learning
   persuades the field. Backpropagation remains the standard way to train neural networks."
 domains:
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1038/323533a0
     title: Learning representations by back-propagating errors (Nature, 1986)

@@ -8,6 +8,8 @@ summary: Google publishes the software library its own teams use to build and tr
 domains:
   - learning
   - economy-work
+technologies:
+  - ai-tooling
 sources:
   - url: https://en.wikipedia.org/wiki/TensorFlow
     title: "Wikipedia: TensorFlow"

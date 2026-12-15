@@ -7,6 +7,8 @@ summary: Google opens a free translation service built on statistical models tra
   switches to neural networks in 2016.
 domains:
   - language
+technologies:
+  - machine-translation
 sources:
   - url: https://en.wikipedia.org/wiki/Google_Translate
     title: "Wikipedia: Google Translate"

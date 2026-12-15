@@ -7,6 +7,8 @@ summary: Carnegie Mellon's Navlab 5, a minivan with a camera and a laptop, drive
   long-distance run the same year.
 domains:
   - robotics
+technologies:
+  - self-driving
 sources:
   - url: https://www.cs.cmu.edu/~tjochem/nhaa/nhaa_home_page.html
     title: "Carnegie Mellon University: No Hands Across America"

@@ -44,6 +44,7 @@ const feedEventSchema = z.looseObject({
   title: z.string(),
   summary: z.string(),
   domains: z.array(z.string()),
+  technologies: z.array(z.string()).optional(),
   sources: z.array(
     z.looseObject({ url: z.string(), title: z.string(), archive_url: z.string().optional() }),
   ),

@@ -7,6 +7,9 @@ summary: Nvidia publishes a toolkit that lets programmers use graphics processor
   learning to Nvidia's hardware and makes the company the main supplier of AI computing.
 domains:
   - hardware
+technologies:
+  - computers-and-chips
+  - ai-tooling
 sources:
   - url: https://en.wikipedia.org/wiki/CUDA
     title: "Wikipedia: CUDA"

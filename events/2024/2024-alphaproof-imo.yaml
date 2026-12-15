@@ -8,6 +8,8 @@ summary: Google DeepMind's AlphaProof and AlphaGeometry 2 solve four of the six 
 domains:
   - foundations
   - science-medicine
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/
     title: "Google DeepMind: AI achieves silver-medal standard solving International Mathematical

@@ -8,6 +8,9 @@ summary: Edward Shortliffe publishes the full account of MYCIN, a Stanford progr
   defines the expert system.
 domains:
   - science-medicine
+technologies:
+  - expert-systems
+  - ai-for-science
 sources:
   - url: https://en.wikipedia.org/wiki/Mycin
     title: "Wikipedia: Mycin"

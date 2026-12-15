@@ -7,6 +7,8 @@ summary: Ichiro Kato's laboratory in Tokyo builds a robot with two legs, two gri
   research that leads to Honda's ASIMO.
 domains:
   - robotics
+technologies:
+  - robots
 sources:
   - url: https://robotsguide.com/robots/wabot
     title: "IEEE Robots Guide: Wabot"

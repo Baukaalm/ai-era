@@ -8,6 +8,9 @@ summary: Researchers at MIT led by James Collins and Regina Barzilay train a net
   machine learning.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - neural-networks
 sources:
   - url: https://doi.org/10.1016/j.cell.2020.01.021
     title: A Deep Learning Approach to Antibiotic Discovery (Cell, 2020)

@@ -8,6 +8,8 @@ summary: iRobot, founded by Rodney Brooks and two of his MIT students, starts se
 domains:
   - robotics
   - economy-work
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Roomba
     title: "Wikipedia: Roomba"

@@ -8,6 +8,8 @@ summary: A Reddit user calling himself 'deepfakes' posts videos in which the fac
 domains:
   - arts-media
   - policy-safety
+technologies:
+  - generative-media
 sources:
   - url: https://techcrunch.com/2018/02/07/deepfakes-fake-porn-reddit-twitter-ban/
     title: "TechCrunch: Reddit bans 'involuntary porn' communities that trade AI-generated celebrity

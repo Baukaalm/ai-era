@@ -8,6 +8,8 @@ summary: At Stanford, Bernard Widrow and his student Ted Hoff build an adaptive 
 domains:
   - learning
   - hardware
+technologies:
+  - neural-networks
 sources:
   - url: https://en.wikipedia.org/wiki/ADALINE
     title: "Wikipedia: ADALINE"

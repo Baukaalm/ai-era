@@ -5,6 +5,9 @@ summary: A deep network wins the ImageNet challenge with an error of 15 < 26 per
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://en.wikipedia.org/wiki/AlexNet
     title: "Wikipedia: AlexNet"

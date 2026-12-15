@@ -8,6 +8,8 @@ summary: In a two-game match broadcast over three evenings, IBM's question-answe
 domains:
   - language
   - arts-media
+technologies:
+  - language
 sources:
   - url: https://www.ibm.com/history/watson-jeopardy
     title: "IBM: Watson, Jeopardy! champion"

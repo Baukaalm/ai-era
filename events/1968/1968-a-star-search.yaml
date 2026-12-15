@@ -1,0 +1,34 @@
+id: 1968-a-star-search
+date: "1968-07"
+title: Hart, Nilsson and Raphael publish A*, a search that finds the cheapest path
+summary: A* comes out of the Shakey project at the Stanford Research Institute. To plan the robot's
+  routes, Nils Nilsson proposes scoring each point by its estimated distance to the goal; Bertram
+  Raphael suggests adding the distance travelled so far. Peter Hart shows that an estimate that
+  never overstates the remaining distance makes the search sure to find a cheapest path. In July
+  1968 the three publish A* with a proof that a consistent estimate makes it expand no more nodes
+  than any other such search. A* is widely used for pathfinding in video games, in language parsing
+  and in route planning.
+domains:
+  - foundations
+  - robotics
+technologies:
+  - search-and-planning
+sources:
+  - url: https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf
+    title: "Hart, Nilsson, Raphael: A Formal Basis for the Heuristic Determination of Minimum Cost Paths
+      (IEEE Transactions on Systems Science and Cybernetics, 1968)"
+  - url: https://doi.org/10.1109/TSSC.1968.300136
+    title: "DOI record of the paper: volume 4, issue 2, pages 100-107, July 1968"
+  - url: https://en.wikipedia.org/wiki/A*_search_algorithm
+    title: "Wikipedia: A* search algorithm"
+  - url: https://www.computerhistory.org/collections/catalog/102742637
+    title: "Computer History Museum: the Stanford Research Institute technical report of the paper,
+      dated June 1967"
+related:
+  - 1966-shakey
+related_why:
+  1966-shakey: A* was created for Shakey's path planning at the Stanford Research Institute and
+    published in 1968 by Hart, Nilsson and Raphael.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in OpenCode

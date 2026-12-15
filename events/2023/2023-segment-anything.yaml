@@ -1,0 +1,27 @@
+id: 2023-segment-anything
+date: "2023-04-05"
+title: Meta's Segment Anything model cuts any object out of a picture from a prompt
+summary: Researchers at Meta AI present the Segment Anything Model and the dataset it was trained
+  on, more than a billion outlines on eleven million licensed images, collected in a loop in which
+  the model labels pictures and people correct it. Shown a point or a box, the model returns the
+  outline of the object meant, on images and tasks it was never trained for, often as well as a
+  model trained for that task alone. They release the model and the dataset for anyone to use, to
+  foster research into foundation models for computer vision.
+domains:
+  - vision
+technologies:
+  - computer-vision
+  - neural-networks
+sources:
+  - url: https://arxiv.org/abs/2304.02643
+    title: Segment Anything (arXiv:2304.02643)
+  - url: https://github.com/facebookresearch/segment-anything
+    title: "GitHub: facebookresearch/segment-anything"
+related:
+  - 2021-clip-dall-e
+related_why:
+  2021-clip-dall-e: CLIP in 2021 took a description in words as its prompt; the Segment Anything Model
+    in 2023 takes a point or a box.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

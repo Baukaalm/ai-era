@@ -1,0 +1,30 @@
+id: 2022-react
+date: "2022-10-06"
+title: ReAct lets a language model reason and act in turn
+summary: Shunyu Yao and colleagues at Princeton University and Google prompt large language models
+  to write a thought, take an action such as a search of Wikipedia, read what comes back and think
+  again. Interleaving the two in this way beats chain-of-thought alone on question answering and
+  fact checking, since a lookup can correct a false premise, and beats imitation and reinforcement
+  learning on two interactive benchmarks with one or two examples in the prompt. The loop of
+  reasoning and acting becomes the pattern that language model agents follow.
+domains:
+  - foundations
+  - language
+technologies:
+  - ai-agents
+  - language
+sources:
+  - url: https://arxiv.org/abs/2210.03629
+    title: "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)"
+  - url: https://react-lm.github.io
+    title: ReAct project site, with code
+related:
+  - 1970-shrdlu
+  - 2020-gpt-3
+related_why:
+  1970-shrdlu: SHRDLU carried out English instructions in a world of blocks in 1970; ReAct lets a
+    large language model act step by step in 2022.
+  2020-gpt-3: ReAct gives a large language model such as GPT-3 actions to take between its thoughts.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

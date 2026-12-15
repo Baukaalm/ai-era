@@ -10,6 +10,8 @@ summary: Taiwan Semiconductor Manufacturing Company opens in Hsinchu, backed by 
 domains:
   - hardware
   - economy-work
+technologies:
+  - computers-and-chips
 sources:
   - url: https://spectrum.ieee.org/morris-chang-foundry-father
     title: "IEEE Spectrum: Morris Chang, Foundry Father (2011)"

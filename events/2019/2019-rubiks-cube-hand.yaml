@@ -8,6 +8,10 @@ summary: OpenAI shows a five-fingered robot hand manipulating a Rubik's Cube unt
 domains:
   - robotics
   - learning
+technologies:
+  - robots
+  - neural-networks
+  - machine-learning
 sources:
   - url: https://arxiv.org/abs/1910.07113
     title: Solving Rubik's Cube with a Robot Hand (arXiv:1910.07113)

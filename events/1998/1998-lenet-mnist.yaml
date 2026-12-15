@@ -8,6 +8,9 @@ summary: "Yann LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner describe a
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://doi.org/10.1109/5.726791
     title: Gradient-based learning applied to document recognition (Proceedings of the IEEE, 1998)

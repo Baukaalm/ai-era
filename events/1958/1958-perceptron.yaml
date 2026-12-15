@@ -9,6 +9,8 @@ summary: Frank Rosenblatt publishes the perceptron, a model neuron whose connect
 domains:
   - learning
   - hardware
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1037/h0042519
     title: "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain"

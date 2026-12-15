@@ -8,6 +8,9 @@ summary: The Food and Drug Administration permits the marketing of IDx-DR, softw
   radiology.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - computer-vision
 sources:
   - url: https://doi.org/10.1038/s41746-018-0040-6
     title: Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic

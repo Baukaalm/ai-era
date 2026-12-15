@@ -8,6 +8,8 @@ summary: Diederik Kingma and Jimmy Ba describe Adam, a method for training model
   They give a bound on its convergence and compare it with other methods in experiments.
 domains:
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/1412.6980
     title: "Adam: A Method for Stochastic Optimization (arXiv:1412.6980)"

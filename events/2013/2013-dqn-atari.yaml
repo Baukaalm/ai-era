@@ -8,6 +8,9 @@ summary: A small London company shows a single network that learns to play seven
 domains:
   - learning
   - arts-media
+technologies:
+  - game-ai
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/1312.5602
     title: Playing Atari with Deep Reinforcement Learning (arXiv:1312.5602)

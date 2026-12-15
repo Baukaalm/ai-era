@@ -9,6 +9,9 @@ summary: The US Food and Drug Administration clears Intuitive Surgical's system 
 domains:
   - science-medicine
   - robotics
+technologies:
+  - robots
+  - ai-for-science
 sources:
   - url: https://en.wikipedia.org/wiki/Da_Vinci_Surgical_System
     title: "Wikipedia: Da Vinci Surgical System"

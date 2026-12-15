@@ -7,6 +7,9 @@ summary: Allen Newell, Herbert Simon and Cliff Shaw write a program that searche
   Dartmouth workshop, it is often called the first artificial intelligence program.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
+  - search-and-planning
 sources:
   - url: https://en.wikipedia.org/wiki/Logic_Theorist
     title: "Wikipedia: Logic Theorist"

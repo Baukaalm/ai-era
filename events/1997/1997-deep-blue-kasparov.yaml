@@ -9,6 +9,8 @@ summary: IBM's chess computer Deep Blue wins a six-game rematch against Garry Ka
 domains:
   - hardware
   - arts-media
+technologies:
+  - game-ai
 sources:
   - url: https://www.ibm.com/history/deep-blue
     title: "IBM: Deep Blue"

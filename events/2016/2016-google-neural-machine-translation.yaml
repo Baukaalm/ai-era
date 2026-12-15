@@ -7,6 +7,9 @@ summary: Google replaces the phrase-based statistical system behind its translat
   within a year most of its traffic goes through the neural system.
 domains:
   - language
+technologies:
+  - machine-translation
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/1609.08144
     title: "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine

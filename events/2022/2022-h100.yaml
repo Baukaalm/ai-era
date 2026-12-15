@@ -1,0 +1,29 @@
+id: 2022-h100
+date: "2022-03-22"
+title: NVIDIA announces the H100 and its Hopper architecture
+summary: At its GTC conference NVIDIA announces Hopper, a GPU architecture named after Grace Hopper,
+  and its first chip, the H100, with 80 billion transistors, memory that moves three terabytes a
+  second and a Transformer Engine for the networks behind language models. NVIDIA claims up to nine
+  times the training speed of its previous generation on very large models and thirty times the
+  throughput in serving one. The chip ships from the autumn, and Jensen Huang, the founder, calls
+  the data centres built around such processors AI factories.
+domains:
+  - hardware
+technologies:
+  - computers-and-chips
+sources:
+  - url: https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing
+    title: "NVIDIA: NVIDIA announces Hopper architecture, the next generation of accelerated computing"
+  - url: https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
+    title: "Wikipedia: Hopper (microarchitecture)"
+related:
+  - 2007-cuda
+  - 2016-tpu
+related_why:
+  2007-cuda: CUDA of 2007 opened graphics chips to general computing; the H100 is built for that
+    computing from the start.
+  2016-tpu: The TPU of 2016 was Google's chip for its own networks; the H100 is sold to everyone who
+    trains them.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

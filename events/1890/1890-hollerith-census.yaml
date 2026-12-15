@@ -8,6 +8,8 @@ summary: Herman Hollerith's electric tabulators read holes punched in cards, one
 domains:
   - hardware
   - economy-work
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/Tabulating_machine
     title: "Wikipedia: Tabulating machine"

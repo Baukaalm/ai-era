@@ -8,6 +8,8 @@ summary: Westinghouse shows a seven-foot aluminium humanoid that walks on comman
 domains:
   - robotics
   - arts-media
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Elektro
     title: "Wikipedia: Elektro"

@@ -9,6 +9,9 @@ summary: Google DeepMind describes a system in which language models propose cha
 domains:
   - science-medicine
   - foundations
+technologies:
+  - ai-for-science
+  - ai-agents
 sources:
   - url: https://en.wikipedia.org/wiki/AlphaEvolve
     title: "Wikipedia: AlphaEvolve"

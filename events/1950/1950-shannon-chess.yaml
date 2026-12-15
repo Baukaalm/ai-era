@@ -11,6 +11,9 @@ summary: Claude Shannon of Bell Laboratories publishes 'Programming a Computer f
 domains:
   - foundations
   - arts-media
+technologies:
+  - game-ai
+  - search-and-planning
 sources:
   - url: https://doi.org/10.1080/14786445008521796
     title: "Claude E. Shannon: Programming a Computer for Playing Chess (Philosophical Magazine, March

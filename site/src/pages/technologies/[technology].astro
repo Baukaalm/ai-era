@@ -1,0 +1,52 @@
+---
+import { TECHNOLOGIES } from "@ai-era/schema";
+
+import Timeline from "../../components/Timeline.astro";
+import Base from "../../layouts/Base.astro";
+import { getTimeline, proposeHref } from "../../lib/timeline.ts";
+import { yearsOf } from "../../lib/technologies.ts";
+
+// one page per technology, including technologies that have no events yet
+export function getStaticPaths() {
+  return TECHNOLOGIES.map((technology) => ({
+    params: { technology: technology.id },
+    props: { technology },
+  }));
+}
+
+const { technology } = Astro.props;
+const entries = (await getTimeline()).filter(({ event }) =>
+  event.technologies?.includes(technology.id),
+);
+const span = yearsOf(entries.map(({ event }) => event));
+const count = `${String(entries.length)} ${entries.length === 1 ? "event" : "events"}`;
+// what a search result shows under the title: the technology, how much of it is here and over which years
+const described =
+  span === undefined
+    ? "On the AI Era timeline."
+    : `${count} from ${span} on the AI Era timeline, each with its sources.`;
+---
+
+<Base
+  title={`${technology.label}: a timeline of artificial intelligence`}
+  description={`${technology.description} ${described}`}
+  currentTechnology={technology.id}
+>
+  {/* the name of the technology in the size of a statement; what it is in the size of a promise,
+      the pattern of the front page: set large, a description of this length filled the first screen */}
+  <h1 class="statement" slot="statement">
+    {technology.label}.
+  </h1>
+  <p class="promise" slot="statement">
+    {technology.description}
+  </p>
+  {entries.length === 0 ? (
+    <div class="empty" data-empty>
+      <p>
+        No events in this technology yet. <a href={proposeHref()}>Propose an event</a>
+      </p>
+    </div>
+  ) : (
+    <Timeline entries={entries} />
+  )}
+</Base>

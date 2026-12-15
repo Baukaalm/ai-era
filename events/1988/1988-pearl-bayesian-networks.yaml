@@ -8,6 +8,8 @@ summary: Judea Pearl's 'Probabilistic Reasoning in Intelligent Systems' shows ho
 domains:
   - foundations
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://en.wikipedia.org/wiki/Bayesian_network
     title: "Wikipedia: Bayesian network"

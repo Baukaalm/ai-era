@@ -8,6 +8,9 @@ summary: Yann LeCun and colleagues at Bell Labs train a network with shared, loc
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://doi.org/10.1162/neco.1989.1.4.541
     title: Backpropagation Applied to Handwritten Zip Code Recognition (Neural Computation, 1989)

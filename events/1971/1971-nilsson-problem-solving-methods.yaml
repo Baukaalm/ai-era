@@ -1,0 +1,36 @@
+id: 1971-nilsson-problem-solving-methods
+date: "1971"
+title: Nilsson's Problem-Solving Methods in Artificial Intelligence sets out AI as search
+summary: "Nils Nilsson of the Stanford Research Institute publishes Problem-Solving Methods in
+  Artificial Intelligence with McGraw-Hill. Written for the graduate courses in artificial
+  intelligence then being offered, it treats the field as the search for solutions, in three
+  approaches: search in a state space, reduction to subproblems and deduction in formal logic, with
+  puzzles and problems such as the 15-puzzle, the Tower of Hanoi and the travelling salesman problem
+  for examples. A Russian translation is published by Mir in Moscow in 1973."
+domains:
+  - foundations
+technologies:
+  - search-and-planning
+sources:
+  - url: https://stacks.stanford.edu/file/druid:xw061vq8842/xw061vq8842.pdf
+    title: "Nilsson: Problem-Solving Methods in Artificial Intelligence, preliminary draft of 1969 with
+      the historical remarks of Chapters I to VIII (Stanford Research Institute)"
+  - url: https://openlibrary.org/works/OL1311228W
+    title: "Open Library: Nilsson, Problem-solving methods in artificial intelligence (McGraw-Hill, 1971)"
+  - url: https://doi.org/10.1017/CBO9780511819346
+    title: "Nilsson: The Quest for Artificial Intelligence (Cambridge University Press, 2009), Chapter
+      16 on the textbooks of the period"
+  - url: https://opac.mpei.ru/OpacUnicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A351424%2FSource%3Adefault
+    title: "Library of the Moscow Power Engineering Institute: Nilsson, Iskusstvennyi intellekt. Metody
+      poiska reshenii, translated from English (Mir, 1973)"
+related:
+  - 1958-general-problem-solver
+  - 1966-shakey
+related_why:
+  1958-general-problem-solver: Nilsson's book classifies the General Problem Solver as a
+    problem-reduction method, one of its three ways of posing a search.
+  1966-shakey: Both come out of the artificial intelligence group of the Stanford Research Institute,
+    Shakey the robot and Nilsson's book on search.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in OpenCode

@@ -7,6 +7,8 @@ summary: Marvin Minsky and Seymour Papert prove that single-layer perceptrons ca
   and neural networks stay on the margins until the mid-1980s.
 domains:
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://mitpress.mit.edu/9780262534772/perceptrons/
     title: "MIT Press: Minsky and Papert, Perceptrons: An Introduction to Computational Geometry"

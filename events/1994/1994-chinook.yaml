@@ -7,6 +7,8 @@ summary: Jonathan Schaeffer's checkers program from the University of Alberta fa
   perfect play in checkers leads to a draw.
 domains:
   - arts-media
+technologies:
+  - game-ai
 sources:
   - url: https://en.wikipedia.org/wiki/Chinook_(computer_program)
     title: "Wikipedia: Chinook (computer program)"

@@ -8,6 +8,8 @@ summary: The economist William Stanley Jevons shows the Royal Society his 'logic
 domains:
   - hardware
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://doi.org/10.1098/rstl.1870.0022
     title: On the Mechanical Performance of Logical Inference (Philosophical Transactions, 1870)

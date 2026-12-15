@@ -7,6 +7,8 @@ summary: In New York, an IBM 701 translates more than sixty Russian sentences in
   and sets up the disappointment that follows.
 domains:
   - language
+technologies:
+  - machine-translation
 sources:
   - url: https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment
     title: "Wikipedia: Georgetown–IBM experiment"

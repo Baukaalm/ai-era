@@ -8,6 +8,9 @@ its sources, and a human reviews each change before it is published.
 
 **Read it:** https://eraofai.org/
 
+**By technology:** https://eraofai.org/technologies/ puts every technology on a timeline from 1700
+to today, in three eras each drawn to its own scale: when it appeared and what came before it.
+
 **Follow it:** new events are listed at https://eraofai.org/recent/ and come as an Atom feed,
 https://eraofai.org/feed.xml.
 

@@ -7,6 +7,8 @@ summary: At an electrical exhibition in Madison Square Garden, Nikola Tesla guid
   own judgement. It is one of the first public demonstrations of remote control.
 domains:
   - robotics
+technologies:
+  - robots
 sources:
   - url: https://patents.google.com/patent/US613809A/en
     title: "US Patent 613,809: Method of and apparatus for controlling mechanism of moving vessels or

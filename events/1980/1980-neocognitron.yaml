@@ -7,6 +7,9 @@ summary: "Kunihiko Fukushima of NHK publishes a layered network modelled on the 
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://doi.org/10.1007/BF00344251
     title: "Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition

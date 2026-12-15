@@ -7,6 +7,9 @@ summary: Peter Brown and colleagues at IBM describe a system that learns to tran
   takes over machine translation and brings the data-driven method to all of language processing.
 domains:
   - language
+technologies:
+  - machine-translation
+  - machine-learning
 sources:
   - url: https://aclanthology.org/J90-2002/
     title: A Statistical Approach to Machine Translation (Computational Linguistics, 1990)

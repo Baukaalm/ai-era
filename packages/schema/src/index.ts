@@ -29,3 +29,4 @@ export {
   type PublishedEvent,
 } from "./feed.ts";
 export { eventFilePath, parseEventYaml, serializeEvent } from "./yaml.ts";
+export { TECHNOLOGIES, TECHNOLOGY_IDS, isTechnologyId, type TechnologyId } from "./technologies.ts";

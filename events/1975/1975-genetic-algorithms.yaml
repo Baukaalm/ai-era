@@ -7,6 +7,8 @@ summary: "John Holland's 'Adaptation in Natural and Artificial Systems' describe
   tune neural networks where gradients are not available."
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://en.wikipedia.org/wiki/Genetic_algorithm
     title: "Wikipedia: Genetic algorithm"

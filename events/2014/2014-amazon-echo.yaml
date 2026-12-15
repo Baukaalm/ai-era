@@ -8,6 +8,9 @@ summary: Amazon starts selling a cylinder-shaped speaker that listens across a r
 domains:
   - economy-work
   - language
+technologies:
+  - speech
+  - language
 sources:
   - url: https://en.wikipedia.org/wiki/Amazon_Echo
     title: "Wikipedia: Amazon Echo"

@@ -10,6 +10,8 @@ summary: Wu Wenjun of the Chinese Academy of Sciences in Beijing works out a met
   AlphaGeometry.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://doi.org/10.1090/conm/029/12
     title: "Wu Wen-tsün: On the Decision Problem and the Mechanization of Theorem-Proving in Elementary

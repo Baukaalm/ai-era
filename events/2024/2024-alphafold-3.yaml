@@ -7,6 +7,9 @@ summary: Google DeepMind and Isomorphic Labs describe a model that predicts the 
   protests from scientists, and is released for academic use in November.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - neural-networks
 sources:
   - url: https://doi.org/10.1038/s41586-024-07487-w
     title: Accurate structure prediction of biomolecular interactions with AlphaFold 3 (Nature, 2024)

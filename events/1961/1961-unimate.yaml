@@ -8,6 +8,8 @@ summary: A programmable hydraulic arm designed by George Devol and brought to ma
 domains:
   - robotics
   - economy-work
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Unimate
     title: "Wikipedia: Unimate"

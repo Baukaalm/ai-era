@@ -8,6 +8,8 @@ summary: Waymo, the company that grew out of Google's self-driving project, begi
 domains:
   - robotics
   - economy-work
+technologies:
+  - self-driving
 sources:
   - url: https://waymo.com/blog/2018/12/waymo-one-next-step-on-our-self-driving
     title: "Waymo: Waymo One: The next step on our self-driving journey"

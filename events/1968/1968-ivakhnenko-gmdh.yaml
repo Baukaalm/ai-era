@@ -9,6 +9,8 @@ summary: "Alexey Ivakhnenko at the Institute of Cybernetics in Kyiv, in Soviet U
   as perhaps the first deep learning systems of the feedforward kind."
 domains:
   - learning
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1109/TSMC.1971.4308320
     title: "Ivakhnenko: Polynomial Theory of Complex Systems (IEEE Transactions on Systems, Man, and

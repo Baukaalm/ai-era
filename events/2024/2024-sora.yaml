@@ -8,6 +8,9 @@ summary: OpenAI publishes minute-long videos generated from written prompts, wit
 domains:
   - arts-media
   - vision
+technologies:
+  - generative-media
+  - neural-networks
 sources:
   - url: https://openai.com/index/sora/
     title: "OpenAI: Sora: Creating video from text"

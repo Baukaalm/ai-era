@@ -7,6 +7,9 @@ summary: OpenAI's new model accepts images as well as text and scores around the
   software, search engines and programming tools.
 domains:
   - language
+technologies:
+  - language
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/2303.08774
     title: GPT-4 Technical Report (arXiv:2303.08774)

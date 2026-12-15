@@ -8,6 +8,10 @@ summary: DeepMind presents a network that produces raw audio waveforms, 16,000 v
 domains:
   - arts-media
   - language
+technologies:
+  - speech
+  - generative-media
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/1609.03499
     title: "WaveNet: A Generative Model for Raw Audio (arXiv:1609.03499)"

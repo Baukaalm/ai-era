@@ -9,6 +9,9 @@ summary: GitHub and OpenAI open a preview of an editor extension that suggests w
 domains:
   - economy-work
   - language
+technologies:
+  - language
+  - ai-tooling
 sources:
   - url: https://en.wikipedia.org/wiki/GitHub_Copilot
     title: "Wikipedia: GitHub Copilot"

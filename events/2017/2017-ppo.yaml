@@ -1,0 +1,29 @@
+id: 2017-ppo
+date: "2017-07-20"
+title: OpenAI's proximal policy optimisation simplifies reinforcement learning at scale
+summary: John Schulman and his colleagues at OpenAI publish PPO, a policy gradient method for
+  reinforcement learning that lets a network improve from one batch of experience in several steps,
+  each kept small by a clipped objective. It keeps most of the benefits of trust region methods
+  without their second-order mathematics, so it is simple to implement, and it strikes a favourable
+  balance between how much data it needs, simplicity and running time. OpenAI makes it its default
+  reinforcement learning algorithm from 2018; among what it trains are the Dota 2 players of OpenAI
+  Five and a robotic arm.
+domains:
+  - learning
+technologies:
+  - machine-learning
+sources:
+  - url: https://arxiv.org/abs/1707.06347
+    title: Proximal Policy Optimization Algorithms (arXiv:1707.06347)
+  - url: https://en.wikipedia.org/wiki/Proximal_policy_optimization
+    title: "Wikipedia: Proximal policy optimization"
+related:
+  - 1989-q-learning
+  - 2013-dqn-atari
+related_why:
+  1989-q-learning: Q-learning learns the value of each action; PPO improves the policy itself by gradient steps.
+  2013-dqn-atari: DQN learned to play Atari games in 2013; PPO, tested on Atari games too, became
+    OpenAI's default reinforcement learning algorithm.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

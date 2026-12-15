@@ -8,6 +8,9 @@ summary: In his master's thesis at MIT, 21-year-old Claude Shannon proves that c
 domains:
   - hardware
   - foundations
+technologies:
+  - computers-and-chips
+  - logic-and-reasoning
 sources:
   - url: https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits
     title: "Wikipedia: A Symbolic Analysis of Relay and Switching Circuits"

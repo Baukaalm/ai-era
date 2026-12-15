@@ -8,6 +8,9 @@ summary: Arthur Samuel of IBM publishes a study of a checkers program that impro
 domains:
   - learning
   - arts-media
+technologies:
+  - game-ai
+  - machine-learning
 sources:
   - url: https://doi.org/10.1147/rd.33.0210
     title: Some Studies in Machine Learning Using the Game of Checkers (IBM Journal of Research and

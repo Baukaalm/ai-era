@@ -1,0 +1,30 @@
+id: 2022-whisper
+date: "2022-09-21"
+title: OpenAI releases Whisper, a speech recogniser trained on 680,000 hours of audio
+summary: OpenAI publishes Whisper, an encoder-decoder transformer that transcribes speech in slices
+  of thirty seconds. It is trained on 680,000 hours of audio and transcripts collected from the web,
+  a third of it not in English, and approaches the robustness and accuracy of people on English
+  speech recognition, holding up against accents, background noise and technical language. Across
+  many datasets it makes half the errors of models tuned to a single one. The models and the code
+  are released open source.
+domains:
+  - language
+technologies:
+  - speech
+  - neural-networks
+sources:
+  - url: https://openai.com/index/whisper
+    title: "OpenAI: Introducing Whisper"
+  - url: https://arxiv.org/abs/2212.04356
+    title: Robust Speech Recognition via Large-Scale Weak Supervision (arXiv:2212.04356)
+related:
+  - 2012-deep-speech-recognition
+  - 2017-transformer
+related_why:
+  2012-deep-speech-recognition: Deep networks took over speech recognition in 2012; Whisper brought a
+    transformer trained on web audio to it in 2022.
+  2017-transformer: Whisper transcribes speech with an encoder-decoder transformer, the architecture
+    introduced in 2017.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

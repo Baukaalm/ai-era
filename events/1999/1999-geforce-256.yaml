@@ -7,6 +7,8 @@ summary: Nvidia's new graphics card moves the geometry and lighting calculations
   ideal for the arithmetic of neural networks.
 domains:
   - hardware
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/GeForce_256
     title: "Wikipedia: GeForce 256"

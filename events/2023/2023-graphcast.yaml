@@ -7,6 +7,9 @@ summary: Google DeepMind's network, trained on forty years of weather records, p
   machine-learned forecasts alongside its traditional ones.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - neural-networks
 sources:
   - url: https://doi.org/10.1126/science.adi2336
     title: Learning skillful medium-range global weather forecasting (Science, 2023)

@@ -8,6 +8,10 @@ summary: Japan's Ministry of International Trade and Industry begins a ten-year 
 domains:
   - policy-safety
   - hardware
+technologies:
+  - computers-and-chips
+  - logic-and-reasoning
+  - language
 sources:
   - url: https://doi.org/10.1145/358172.358179
     title: "The fifth generation project: a trip report (Communications of the ACM, 1983)"

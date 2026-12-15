@@ -7,6 +7,8 @@ summary: In An Investigation of the Laws of Thought, George Boole shows that log
   behave. Every digital computer is built on it.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://www.gutenberg.org/ebooks/15114
     title: "Project Gutenberg: An Investigation of the Laws of Thought"

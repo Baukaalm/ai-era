@@ -8,6 +8,8 @@ summary: "Charles Babbage sets out the design of a general-purpose mechanical co
 domains:
   - hardware
   - foundations
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/Analytical_engine
     title: "Wikipedia: Analytical engine"

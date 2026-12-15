@@ -8,6 +8,9 @@ summary: Facebook researchers present a nine-layer network trained on four milli
 domains:
   - vision
   - policy-safety
+technologies:
+  - computer-vision
+  - neural-networks
 sources:
   - url: https://doi.org/10.1109/CVPR.2014.220
     title: "DeepFace: Closing the Gap to Human-Level Performance in Face Verification (CVPR, 2014)"

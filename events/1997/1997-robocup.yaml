@@ -7,6 +7,8 @@ summary: "Forty teams of robots and simulated players compete at football during
   locomotion and teamwork, and its rescue and logistics leagues feed into industry."
 domains:
   - robotics
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/RoboCup
     title: "Wikipedia: RoboCup"

@@ -7,6 +7,9 @@ summary: Tomas Mikolov and colleagues at Google release a fast method for learni
   language technology within months.
 domains:
   - language
+technologies:
+  - neural-networks
+  - language
 sources:
   - url: https://arxiv.org/abs/1301.3781
     title: Efficient Estimation of Word Representations in Vector Space (arXiv:1301.3781)

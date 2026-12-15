@@ -7,6 +7,8 @@ summary: Victor Scheinman, a student at Stanford's AI laboratory, builds an all-
   and which becomes a standard tool of robotics laboratories.
 domains:
   - robotics
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Stanford_arm
     title: "Wikipedia: Stanford arm"

@@ -8,6 +8,8 @@ summary: In 'The Organization of Behavior' the psychologist Donald Hebb suggests
 domains:
   - learning
   - foundations
+technologies:
+  - neural-networks
 sources:
   - url: https://en.wikipedia.org/wiki/Hebbian_theory
     title: "Wikipedia: Hebbian theory"

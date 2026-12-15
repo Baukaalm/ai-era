@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { DOMAINS, eventYear } from "../packages/schema/src/index.ts";
+import { DOMAINS, eventYear, TECHNOLOGIES } from "../packages/schema/src/index.ts";
 import { loadEvents } from "../packages/schema/src/node.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,6 +42,14 @@ describe("coverage of the timeline (brief, criterion 1)", () => {
       domain: domain.id,
       events: events.filter((event) => event.domains.includes(domain.id)).length,
     })).filter((entry) => entry.events < 5);
+    expect(thin).toEqual([]);
+  });
+
+  it("has at least 2 events in every technology: a lane of the map is a line, and a line needs two points", () => {
+    const thin = TECHNOLOGIES.map((technology) => ({
+      technology: technology.id,
+      events: events.filter((event) => event.technologies?.includes(technology.id)).length,
+    })).filter((entry) => entry.events < 2);
     expect(thin).toEqual([]);
   });
 });

@@ -7,6 +7,8 @@ summary: Fei-Fei Li's group at Princeton presents ImageNet, a collection of mill
   deep learning proves itself in 2012.
 domains:
   - vision
+technologies:
+  - computer-vision
 sources:
   - url: https://doi.org/10.1109/CVPR.2009.5206848
     title: "ImageNet: A Large-Scale Hierarchical Image Database (CVPR 2009)"

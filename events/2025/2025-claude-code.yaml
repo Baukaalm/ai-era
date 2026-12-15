@@ -11,6 +11,9 @@ summary: "Anthropic releases Claude Code as a research preview: a command-line t
 domains:
   - language
   - economy-work
+technologies:
+  - ai-agents
+  - language
 sources:
   - url: https://www.anthropic.com/news/claude-3-7-sonnet
     title: "Anthropic: Claude 3.7 Sonnet and Claude Code"
@@ -25,9 +28,12 @@ sources:
     title: "Semafor: Google CEO says 75% of company's new code is AI-generated"
 related:
   - 2021-github-copilot
+  - 2022-react
   - 2024-model-context-protocol
 related_why:
   2021-github-copilot: Copilot suggests lines as a programmer types; Claude Code and Codex take whole tasks.
+  2022-react: ReAct in 2022 set the loop of reasoning and acting; Claude Code and Codex run that loop
+    on a repository.
   2024-model-context-protocol: Coding agents reach outside tools and data through the Model Context Protocol.
 proposed_by:
   kind: agent

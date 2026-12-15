@@ -9,6 +9,10 @@ summary: Ilya Sutskever, Oriol Vinyals and Quoc Le show that one recurrent netwo
 domains:
   - language
   - learning
+technologies:
+  - neural-networks
+  - language
+  - machine-translation
 sources:
   - url: https://arxiv.org/abs/1409.3215
     title: Sequence to Sequence Learning with Neural Networks (arXiv:1409.3215)

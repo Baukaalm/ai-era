@@ -8,6 +8,8 @@ summary: Jacques de Vaucanson exhibits in Paris a gilded copper duck that flaps 
 domains:
   - robotics
   - arts-media
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Digesting_Duck
     title: "Wikipedia: Digesting Duck"

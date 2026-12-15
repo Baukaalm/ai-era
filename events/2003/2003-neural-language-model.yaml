@@ -9,6 +9,9 @@ summary: Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin de
 domains:
   - language
   - learning
+technologies:
+  - neural-networks
+  - language
 sources:
   - url: https://www.jmlr.org/papers/v3/bengio03a.html
     title: A Neural Probabilistic Language Model (Journal of Machine Learning Research, 2003)

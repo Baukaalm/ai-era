@@ -393,6 +393,12 @@ main > .strip:first-child {
   color: var(--mid);
 }
 
+/* a link of a row of words is tall enough for a finger: its box takes in the air of its line */
+.domains a {
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+
 .domains a:hover,
 .domains a[aria-current="page"] {
   color: var(--fg);
@@ -407,6 +413,269 @@ main > .strip:first-child {
 .domains sup {
   margin-left: 0.2em;
   font-size: 0.65rem;
+}
+
+/* The way to the map of technologies from every page that has none: one quiet line under the
+   fields. On a page of the technologies the row of words takes its place, close under the fields. */
+.views {
+  margin: 0.6rem 0 0;
+}
+
+.views a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.domains--after {
+  margin-top: 0.6rem;
+}
+
+/* The map of technologies: one lane per technology, a stroke per event and a rule from the first
+   event to the last. Its scale is the years of the strip in three eras, each drawn to its own
+   (lib/scale.ts): on one line the last fifteen years, where most strokes stand, were a few pixels
+   wide. The name of a lane opens the technology's page, which lists the same events for keyboards
+   and screen readers. */
+
+.tmap {
+  /* the column of the names, and the step between it and the lanes: the eras, the guides and the
+     years under the lanes all start where the lanes do */
+  --name: 18.5rem;
+  --gap: 1rem;
+  position: relative;
+  margin: 2.5rem 0 0;
+}
+
+/* the eras over the lanes, each on the width it takes: a rule opens the map, as it opens a list */
+.tmap__eras {
+  display: flex;
+  margin: 0 0 0 calc(var(--name) + var(--gap));
+  border-top: 1px solid var(--fg);
+}
+
+.tmap__eras > span {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.4rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  white-space: nowrap;
+}
+
+.tmap__body {
+  position: relative;
+}
+
+/* a faint vertical guide under every round year, from the first lane to the last, and a stronger
+   one where an era begins */
+.tmap__guides {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--name) + var(--gap));
+  right: 0;
+  pointer-events: none;
+}
+
+.tmap__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.tmap__guide--era {
+  background: var(--fg);
+  opacity: 0.3;
+}
+
+.tmap__lanes {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tmap__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+/* the names take a column wide enough for the longest of them: each keeps to one line, so the
+   lanes step down evenly */
+.tmap__name {
+  flex: 0 0 var(--name);
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+/* a step of air between two lanes, so the years of one do not touch the name of the next */
+.tmap__row + .tmap__row {
+  margin-top: 0.5rem;
+}
+
+.tmap__name a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+}
+
+.tmap__row:hover .tmap__name a {
+  color: var(--fg);
+  text-decoration-thickness: 0.09em;
+}
+
+.tmap__name sup {
+  margin-left: 0.2em;
+  font-size: 0.65rem;
+  color: var(--mid);
+}
+
+.tmap__years {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  color: var(--mid);
+}
+
+/* a lane: its strokes stand on a faint line, with air above them for the name under the pointer */
+.tmap__lane {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2.6rem;
+  box-shadow: inset 0 -1px var(--line);
+}
+
+.tmap__lane .strip__tick {
+  height: 1.25rem;
+}
+
+.tmap__lane .strip__tick:hover,
+.tmap__lane .strip__tick--near {
+  height: 1.5rem;
+}
+
+/* a stroke of the last two years: dashed, as a line that is not fixed yet */
+.tmap__lane .strip__tick--new {
+  background: repeating-linear-gradient(to bottom, var(--fg) 0 2px, transparent 2px 4px);
+}
+
+.tmap__lane .strip__label {
+  top: 0.1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* the rule from the first event of the lane to the last */
+.tmap__span {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  background: var(--fg);
+  opacity: 0.45;
+}
+
+/* the round years under the lanes, on the width of the lanes */
+.tmap__axis {
+  position: relative;
+  height: 1.5rem;
+  margin: 0.4rem 0 0 calc(var(--name) + var(--gap));
+}
+
+.tmap__axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--mid);
+}
+
+.tmap__axis span:last-child {
+  transform: translateX(-100%);
+}
+
+/* what the map asks to know: its scale is in eras, and a dashed stroke is too recent to be settled */
+.tmap__legend {
+  max-width: var(--measure);
+  margin: 0.5rem 0 0;
+}
+
+/* the sample of a dashed stroke, in the legend */
+.tmap__fresh {
+  display: inline-block;
+  width: 1px;
+  height: 0.9rem;
+  margin: 0 0.45rem -0.15rem 0.25rem;
+  background: repeating-linear-gradient(to bottom, var(--fg) 0 2px, transparent 2px 4px);
+}
+
+/* under the map, the same technologies as a list: for a reader who cannot point at a stroke */
+.tindex {
+  max-width: var(--measure);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tindex li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.tindex a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* the description stands under the name, on a line of its own */
+.tindex .small {
+  display: block;
+}
+
+@media (max-width: 56rem) {
+  /* a tablet or a phone has no room for a column of names: the name stands over its lane, the
+     years at its right, and the eras stay in view over the lanes as the map is scrolled */
+  .tmap {
+    --name: 0rem;
+    --gap: 0rem;
+  }
+
+  .tmap__eras {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+  }
+
+  .tmap__eras > span {
+    padding-right: 0.2rem;
+  }
+
+  /* the first year of each era says enough: the name of the whole era would not fit its width */
+  .tmap__till {
+    display: none;
+  }
+
+  .tmap__row {
+    display: block;
+    margin-top: 0.9rem;
+  }
+
+  .tmap__name {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  /* the years under the lanes would collide: the eras over them name the scale */
+  .tmap__axis span:not(:last-child) {
+    display: none;
+  }
 }
 
 .note {
@@ -1295,6 +1564,8 @@ main > .strip:first-child {
 .strip__scale span,
 .strip__label time,
 .strip__year,
+.tmap__eras > span,
+.tmap__axis span,
 .day__date,
 .day li time,
 .related time,

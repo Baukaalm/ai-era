@@ -9,6 +9,9 @@ summary: Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun at Microsoft Resea
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://arxiv.org/abs/1512.03385
     title: Deep Residual Learning for Image Recognition (arXiv:1512.03385)

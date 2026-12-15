@@ -8,6 +8,10 @@ summary: Andre Esteva, Sebastian Thrun and colleagues at Stanford train a networ
 domains:
   - science-medicine
   - vision
+technologies:
+  - computer-vision
+  - neural-networks
+  - ai-for-science
 sources:
   - url: https://doi.org/10.1038/nature21056
     title: Dermatologist-level classification of skin cancer with deep neural networks (Nature, 2017)

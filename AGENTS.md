@@ -22,14 +22,15 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 
 ## Layout
 
-- `packages/schema` is the single source of truth for the event schema and the domain list. CI,
-  the site and the MCP server import it; a validation rule lives there and nowhere else.
+- `packages/schema` is the single source of truth for the event schema, the domain list and the
+  list of technologies. CI, the site and the MCP server import it; a validation rule lives there
+  and nowhere else.
 - `events/<year>/<id>.yaml` follows the canonical form written by `serializeEvent`; Prettier
   skips the folder.
 - `site/` is Astro with hand-written CSS in `site/src/styles/global.css`. Its only client script
   is the inline one in `site/src/layouts/Base.astro` (theme switch, mark of the decade on screen,
-  the name of the time strip's stroke under the pointer, the search field above a list of
-  events, which that script also unhides); every page works without it. The one loaded script is the GoatCounter visit counter
+  the name of the stroke under the pointer, on the time strip and on every lane of the map of
+  technologies, the search field above a list of events, which that script also unhides); every page works without it. The one loaded script is the GoatCounter visit counter
   (`eraai.goatcounter.com`, no cookies); dashboard access is the owner's.
   Build every internal link with `href()` from `site/src/lib/timeline.ts`: it follows the base
   path, so the site survives a move under a prefix.
@@ -43,6 +44,15 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - `/recent/` and `/feed.xml` (Atom) list the last 30 events by the commit that added each file
   (`site/src/lib/recent.ts`, dates from `readAddLog`): they need the full git history, and say so
   in a build without it. `/propose/` and its twin are written from `site/src/lib/propose.ts`.
+- `/technologies/` is the map of technologies: one lane per technology, a stroke per event and a
+  rule from the first event to the last, drawn by `site/src/components/TechnologyMap.astro` from
+  `technologyRows` in `site/src/lib/technologies.ts`. Its scale is the years of the strip in three
+  eras, each drawn to its own (`site/src/lib/scale.ts`): on one line the strokes since 2010, where
+  most of them stand, were a few pixels wide. A stroke of the last two years is dashed. The list
+  under the map leads from the first event of each technology to its latest one.
+  `/technologies/<id>/` lists the events of one technology, oldest first. On a technology's page a
+  second row of words (`[data-technologies-nav]`) stands under the fields; every other page but the
+  map carries one line to it (`.views`).
 - `site/public/96266e5abd77b68820d4e10758c3e026.txt` is the site's IndexNow key: search engines read it to accept the
   list of changed addresses sent to `api.indexnow.org`. Keep the file and its name.
 - `site/test/site.test.ts` builds the site twice, from fixtures and from `events/`, and reads the
@@ -82,6 +92,13 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   link on the timeline has one; the event's page shows it in the list of related events, and the
   time strip does not (a sentence over the strokes hid the drawing). Optional in the schema: a
   link without a reason is shown as before.
+- `technologies` names the one to three lines of development an event belongs to
+  (`TECHNOLOGIES` in `packages/schema`): a method, a machine or a system of that kind. An event
+  that belongs to none, a law, a novel or a company, leaves the key out. So does an event that only
+  reacts to a technology, such as a report, a market collapse, an accident or a hoax. A technology's
+  page reads from its first event, so the head of a lane is a claim: check it against the sources
+  before an event is added there (ADR 0003). The lanes order themselves by the date of their first
+  event.
 - Event text is plain text end to end: the site escapes it, source URLs are `http(s)` only.
 - The site's look is its own: graphite on off-white (`#111` on `#fafafa`, dark `#f0f0f0` on
   `#121212`), no accent colour, no UI kit, no CSS framework. Two self-hosted faces from
@@ -90,7 +107,9 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   strip
   (`site/src/components/TimeStrip.astro`): 1700 to today drawn to scale, one stroke per event.
   Its strokes rise once per visit, in CSS alone: no animation or drawing library. On an event's
-  page its thread is drawn over the strokes: a rule to the related events, each with its year.
+  page its thread is drawn over the strokes: a rule to the related events, each with its year. The
+  map of technologies draws the same strokes, one lane per technology, with the same script, on its
+  own scale.
 - Agents propose, humans publish: every write path ends in a pull request.
 
 ## Boundaries
@@ -98,7 +117,8 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 Ask the owner before:
 
 - adding or removing a dependency;
-- changing the event schema, the domain list or an MCP tool contract (public API once published);
+- changing the event schema, the domain list, the list of technologies or an MCP tool contract
+  (public API once published);
 - touching `.github/workflows`, above all anything on `pull_request_target`;
 - `git add`, `commit`, `push`: the owner makes the commits;
 - publishing to npm or changing the Pages deployment.

@@ -7,6 +7,8 @@ summary: In Monte Carlo, Hans Berliner's program BKG 9.8, running on a computer 
   the machine.
 domains:
   - arts-media
+technologies:
+  - game-ai
 sources:
   - url: https://en.wikipedia.org/wiki/Hans_Berliner
     title: "Wikipedia: Hans Berliner"

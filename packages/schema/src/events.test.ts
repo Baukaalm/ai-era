@@ -251,3 +251,71 @@ describe("the reason of a link", () => {
     if (!long.ok) expect(long.problems[0]?.field).toBe("related_why.1950-turing-test");
   });
 });
+
+describe("the technologies of an event", () => {
+  const event = (extra: string): string =>
+    [
+      "id: 1956-logic-theorist",
+      'date: "1956"',
+      "title: The Logic Theorist proves theorems",
+      "summary: A program proves theorems from Principia Mathematica with rules of thumb.",
+      "domains:",
+      "  - foundations",
+      extra,
+      "sources:",
+      "  - url: https://example.org/logic-theorist",
+      "    title: The paper",
+      "proposed_by:",
+      "  kind: human",
+      "",
+    ].join("\n");
+
+  it("are optional: an event that belongs to none is valid, and its file does not mention them", () => {
+    const parsed = parseEventYaml(event(""));
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.problems));
+    expect(parsed.event.technologies).toBeUndefined();
+    expect(serializeEvent(parsed.event)).not.toContain("technologies");
+  });
+
+  it("are read back and written after the domains", () => {
+    const parsed = parseEventYaml(
+      event("technologies:\n  - logic-and-reasoning\n  - search-and-planning\n"),
+    );
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.problems));
+    expect(parsed.event.technologies).toEqual(["logic-and-reasoning", "search-and-planning"]);
+    const text = serializeEvent(parsed.event);
+    expect(text.indexOf("domains:")).toBeLessThan(text.indexOf("technologies:"));
+    expect(text.indexOf("technologies:")).toBeLessThan(text.indexOf("sources:"));
+  });
+
+  it("are rejected when one is not a technology, when there are four, or when one repeats", () => {
+    const unknown = parseEventYaml(event("technologies:\n  - flying-cars\n"));
+    expect(unknown.ok).toBe(false);
+    if (!unknown.ok)
+      expect(unknown.problems.map((problem) => problem.field)).toEqual(["technologies.0"]);
+
+    const four = parseEventYaml(
+      event(
+        "technologies:\n  - logic-and-reasoning\n  - search-and-planning\n  - language\n  - robots\n",
+      ),
+    );
+    expect(four.ok).toBe(false);
+    if (!four.ok) expect(four.problems.map((problem) => problem.field)).toEqual(["technologies"]);
+
+    const repeated = parseEventYaml(event("technologies:\n  - robots\n  - robots\n"));
+    expect(repeated).toEqual({
+      ok: false,
+      problems: [{ field: "technologies", message: "must not repeat a technology" }],
+    });
+  });
+
+  it("must name at least one technology when the key is there", () => {
+    const empty = parseEventYaml(event("technologies: []\n"));
+    expect(empty).toEqual({
+      ok: false,
+      problems: [
+        { field: "technologies", message: "must name at least one technology, or be left out" },
+      ],
+    });
+  });
+});

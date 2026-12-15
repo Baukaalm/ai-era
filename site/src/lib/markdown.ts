@@ -1,11 +1,19 @@
 // The Markdown twin of every page: what an AI agent reads instead of the HTML. Built from the same
 // events as the pages, so the two cannot drift apart.
-import { DOMAINS, FEED_LICENSE, type DomainId, type TimelineEvent } from "@ai-era/schema";
+import {
+  DOMAINS,
+  FEED_LICENSE,
+  TECHNOLOGIES,
+  type DomainId,
+  type TechnologyId,
+  type TimelineEvent,
+} from "@ai-era/schema";
 
 import { decadeOf, formatDate } from "./format.ts";
 import type { Way } from "./propose.ts";
 import { soleProposer } from "./provenance.ts";
 import type { Day } from "./recent.ts";
+import type { TechnologyRow } from "./technologies.ts";
 
 /** Addresses the Markdown points at. `site` is the front page, ending in a slash. */
 export interface Addresses {
@@ -24,6 +32,16 @@ function eventUrl(site: string, id: string): string {
 
 function domainUrl(site: string, id: DomainId): string {
   return `${site}domain/${id}/`;
+}
+
+const technologiesUrl = (site: string): string => `${site}technologies/`;
+
+function technologyUrl(site: string, id: TechnologyId): string {
+  return `${site}technologies/${id}/`;
+}
+
+function technologyLabelOf(id: TechnologyId): string {
+  return TECHNOLOGIES.find((technology) => technology.id === id)?.label ?? id;
 }
 
 function labelOf(id: DomainId): string {
@@ -76,13 +94,23 @@ export interface ListPage {
   events: readonly TimelineEvent[];
   /** The domain of the page; omit on the whole timeline. */
   domain?: DomainId;
+  /** The technology of the page; omit on the whole timeline and on a domain's page. */
+  technology?: TechnologyId;
 }
 
-/** The whole timeline or one domain of it: one line per event. */
+/** The whole timeline, one domain of it or one technology of it: one line per event. */
 export function listMarkdown(list: ListPage, { site }: Addresses): string {
   const fields = DOMAINS.filter((domain) => domain.id !== list.domain)
     .map((domain) => link(domain.label, markdownUrl(domainUrl(site, domain.id))))
     .join(", ");
+  const map = link("All technologies", markdownUrl(technologiesUrl(site)));
+  const other = TECHNOLOGIES.filter((technology) => technology.id !== list.technology)
+    .map((technology) => link(technology.label, markdownUrl(technologyUrl(site, technology.id))))
+    .join(", ");
+  const ways =
+    list.domain === undefined
+      ? `By field: ${fields}.`
+      : `${link("The whole timeline", markdownUrl(site))}. Other fields: ${fields}.`;
   return [
     `# ${escapeMarkdown(list.title)}`,
     "",
@@ -90,9 +118,9 @@ export function listMarkdown(list: ListPage, { site }: Addresses): string {
     "",
     `${span(list.events)} Every line links to the event in Markdown, with its paragraph and its sources.`,
     "",
-    list.domain === undefined
-      ? `By field: ${fields}.`
-      : `${link("The whole timeline", markdownUrl(site))}. Other fields: ${fields}.`,
+    list.technology === undefined
+      ? `${ways} ${map}.`
+      : `${link("The whole timeline", markdownUrl(site))}. ${map}. Other technologies: ${other}.`,
     ...byDecade(list.events, site),
     "",
     "---",
@@ -136,6 +164,9 @@ export function eventMarkdown(
     "",
     `- Date: ${formatDate(event.date)}`,
     `- Fields: ${fields}`,
+    ...(event.technologies === undefined
+      ? []
+      : [`- Technologies: ${event.technologies.map(technologyLabelOf).join(", ")}`]),
     "",
     escapeMarkdown(event.summary),
     "",
@@ -160,6 +191,13 @@ export function eventMarkdown(
     ...(proposer === undefined ? [] : [`- Proposed by ${proposer}.`]),
     `- This page in HTML: ${eventUrl(site, event.id)}`,
     `- Correct or extend it: ${repository}/edit/main/${file}`,
+    ...(event.technologies === undefined
+      ? []
+      : [
+          `- ${link("Technologies", markdownUrl(technologiesUrl(site)))}: ${event.technologies
+            .map((id) => link(technologyLabelOf(id), markdownUrl(technologyUrl(site, id))))
+            .join(", ")}`,
+        ]),
     `- ${link("The whole timeline", markdownUrl(site))}`,
     `- Data under ${FEED_LICENSE}.`,
     "",
@@ -187,6 +225,46 @@ export function recentMarkdown(days: readonly Day[], { site }: Addresses): strin
     `- This page in HTML: ${site}recent/`,
     `- The same as a feed: ${site}feed.xml`,
     `- ${link("The whole timeline", markdownUrl(site))}`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
+/** /technologies/: every technology with its events in order. `classified` is how many of `total` events belong to one. */
+export function technologiesMarkdown<Item>(
+  rows: readonly TechnologyRow<Item>[],
+  { classified, total }: { classified: number; total: number },
+  { site }: Addresses,
+  eventOf: (item: Item) => TimelineEvent,
+): string {
+  return [
+    "# Technologies on the AI Era timeline",
+    "",
+    "> When each technology appeared on the timeline, and what came before it: every technology from 1700 to today, in three eras each drawn to its own scale.",
+    "",
+    `On the map: ${String(classified)} of ${String(total)} events, in ${String(rows.length)} technologies. The rest are laws, critiques, companies and moments of culture, which belong to none.`,
+    "",
+    `- ${link("The whole timeline", markdownUrl(site))}`,
+    ...rows.flatMap(({ technology, events: ofTechnology }) => {
+      const events = ofTechnology.map(eventOf);
+      return [
+        "",
+        `## ${escapeMarkdown(technology.label)}`,
+        "",
+        `> ${technology.description}`,
+        "",
+        events.length === 0
+          ? "No events yet."
+          : `${span(events)} ${link("The technology's page in HTML", technologyUrl(site, technology.id))}`,
+        "",
+        ...events.map((event) => eventLine(event, site)),
+      ];
+    }),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${technologiesUrl(site)}`,
+    `- Every event as JSON: ${site}events.json`,
     `- Data under ${FEED_LICENSE}.`,
     "",
   ].join("\n");
@@ -231,14 +309,20 @@ export function llmsText(
   for (const event of events) {
     for (const domain of event.domains) counts.set(domain, (counts.get(domain) ?? 0) + 1);
   }
+  const byTechnology = new Map<TechnologyId, number>();
+  for (const event of events) {
+    for (const technology of event.technologies ?? []) {
+      byTechnology.set(technology, (byTechnology.get(technology) ?? 0) + 1);
+    }
+  }
   return [
     "# AI Era",
     "",
     `> ${description}`,
     "",
-    `${span(events)} Each event has a date, a title, a paragraph, the fields it belongs to and its sources. People and AI agents propose events as pull requests; a person reviews each one before it is published. Data under ${FEED_LICENSE}.`,
+    `${span(events)} Each event has a date, a title, a paragraph, the fields it belongs to, the technologies it belongs to and its sources. People and AI agents propose events as pull requests; a person reviews each one before it is published. Data under ${FEED_LICENSE}.`,
     "",
-    `Every page has a Markdown twin at the same address plus \`index.md\`: ${eventUrl(site, "<id>")}index.md for an event, ${site}domain/<field>/index.md for a field.`,
+    `Every page has a Markdown twin at the same address plus \`index.md\`: ${eventUrl(site, "<id>")}index.md for an event, ${site}domain/<field>/index.md for a field, ${site}technologies/<technology>/index.md for a technology.`,
     "",
     "## Timeline",
     "",
@@ -251,6 +335,14 @@ export function llmsText(
     ...DOMAINS.map(
       (domain) =>
         `- ${link(domain.label, markdownUrl(domainUrl(site, domain.id)))}: ${domain.description} ${String(counts.get(domain.id) ?? 0)} events`,
+    ),
+    "",
+    "## Technologies",
+    "",
+    `- ${link("All technologies", markdownUrl(technologiesUrl(site)))}: when each technology appeared and what came before it, from 1700 to today`,
+    ...TECHNOLOGIES.map(
+      (technology) =>
+        `- ${link(technology.label, markdownUrl(technologyUrl(site, technology.id)))}: ${technology.description} ${String(byTechnology.get(technology.id) ?? 0)} events`,
     ),
     "",
     "## Contributing",

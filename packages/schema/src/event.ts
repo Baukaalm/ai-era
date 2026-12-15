@@ -1,6 +1,7 @@
 import * as z from "zod";
 
 import { DOMAIN_IDS, type DomainId } from "./domains.ts";
+import { TECHNOLOGY_IDS, type TechnologyId } from "./technologies.ts";
 
 /** The timeline starts here: earlier dates are rejected. */
 export const FIRST_YEAR = 1700;
@@ -97,6 +98,13 @@ export const eventSchema = z
       .min(1)
       .max(3)
       .refine(hasNoDuplicates, { error: "must not repeat a domain" }),
+    // Which technologies the event belongs to; a law or a novel belongs to none and omits the key
+    technologies: z
+      .array(z.enum(TECHNOLOGY_IDS as [TechnologyId, ...TechnologyId[]]))
+      .min(1, { error: "must name at least one technology, or be left out" })
+      .max(3)
+      .refine(hasNoDuplicates, { error: "must not repeat a technology" })
+      .optional(),
     sources: z
       .array(sourceSchema, {
         // a missing key is the commonest mistake: say what is wanted instead of "expected array"

@@ -1,0 +1,45 @@
+id: 1971-strips-planner
+date: "1971-12"
+title: Fikes and Nilsson publish STRIPS, Shakey's planner and the model of classical planning
+summary: At SRI, Richard Fikes and Nils Nilsson build STRIPS to plan the actions of Shakey the
+  robot. It is given a world model as formulas of first-order logic, a goal and operators, each with
+  preconditions, a delete list and an add list, and searches for a sequence of operators that
+  reaches the goal, guided by the means-ends analysis of the General Problem Solver and checked by a
+  resolution theorem prover. The journal Artificial Intelligence publishes it in 1971. Later
+  planners give up its search but keep its operators, the base of most languages for planning
+  problems.
+domains:
+  - foundations
+technologies:
+  - search-and-planning
+  - ai-agents
+  - logic-and-reasoning
+sources:
+  - url: https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/strips.pdf
+    title: "Fikes, Nilsson: STRIPS: A New Approach to the Application of Theorem Proving to Problem
+      Solving (Artificial Intelligence, 1971)"
+  - url: https://doi.org/10.1016/0004-3702(71)90010-5
+    title: DOI record of the paper
+  - url: https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver
+    title: "Wikipedia: Stanford Research Institute Problem Solver"
+  - url: https://en.wikipedia.org/wiki/Automated_planning_and_scheduling
+    title: "Wikipedia: Automated planning and scheduling"
+  - url: https://doi.org/10.1017/CBO9780511819346
+    title: "Nilsson: The Quest for Artificial Intelligence (Cambridge University Press, 2009), section
+      12.1.3 on STRIPS"
+related:
+  - 1966-shakey
+  - 1968-a-star-search
+  - 1958-general-problem-solver
+  - 1965-robinson-resolution
+related_why:
+  1966-shakey: STRIPS was built to plan the actions of Shakey at the Stanford Research Institute and
+    became its planning system.
+  1968-a-star-search: Both came out of the work on Shakey at the Stanford Research Institute, A* to
+    search and STRIPS to plan.
+  1958-general-problem-solver: STRIPS guides its search for a plan by the means-ends analysis that the
+    General Problem Solver introduced.
+  1965-robinson-resolution: STRIPS employs a resolution theorem prover to answer questions about each model of the world.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in OpenCode

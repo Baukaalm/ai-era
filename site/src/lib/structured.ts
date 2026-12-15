@@ -2,6 +2,8 @@
 // functions over the events, so a test can read what a page says without building it.
 import { DOMAINS, FIRST_YEAR, type TimelineEvent } from "@ai-era/schema";
 
+import type { TechnologyRow } from "./technologies.ts";
+
 export type JsonLd = Record<string, unknown>;
 
 const CONTEXT = "https://schema.org";
@@ -18,7 +20,18 @@ export interface Site {
 
 const eventUrl = (site: Site, id: string): string => `${site.front}events/${id}/`;
 const domainUrl = (site: Site, id: string): string => `${site.front}domain/${id}/`;
+const technologiesUrl = (site: Site): string => `${site.front}technologies/`;
+const technologyUrl = (site: Site, id: string): string => `${site.front}technologies/${id}/`;
 const labelOf = (id: string): string => DOMAINS.find((domain) => domain.id === id)?.label ?? id;
+
+/** A named part of the timeline whose page lists events: a domain or a technology. */
+interface Part {
+  id: string;
+  label: string;
+  description: string;
+}
+
+export const TECHNOLOGIES_TITLE = "Technologies: when each appeared, 1700 to today";
 
 function contributors(site: Site): JsonLd {
   return { "@type": "Organization", name: "AI Era contributors", url: site.repository };
@@ -117,19 +130,20 @@ export function describeEvent(site: Site, event: TimelineEvent, added?: string):
   ];
 }
 
-/** The page of one domain: a list of its events, oldest first. */
-export function describeDomain(
+/** A page that lists events, oldest first, under the name of a part of the timeline. */
+function collection(
   site: Site,
-  domain: { id: string; label: string; description: string },
+  part: Part,
+  url: string,
   events: readonly TimelineEvent[],
+  trail: readonly { name: string; url: string }[],
 ): JsonLd[] {
-  const url = domainUrl(site, domain.id);
   return [
     {
       "@context": CONTEXT,
       "@type": "CollectionPage",
-      name: `${domain.label}: a timeline of artificial intelligence`,
-      description: domain.description,
+      name: `${part.label}: a timeline of artificial intelligence`,
+      description: part.description,
       url,
       inLanguage: "en",
       isPartOf: website(site),
@@ -144,9 +158,63 @@ export function describeDomain(
         })),
       },
     },
+    breadcrumbs([{ name: "AI Era", url: site.front }, ...trail]),
+  ];
+}
+
+/** The page of one domain: a list of its events, oldest first. */
+export function describeDomain(
+  site: Site,
+  domain: Part,
+  events: readonly TimelineEvent[],
+): JsonLd[] {
+  const url = domainUrl(site, domain.id);
+  return collection(site, domain, url, events, [{ name: domain.label, url }]);
+}
+
+/** The page of one technology: a list of its events, oldest first. */
+export function describeTechnology(
+  site: Site,
+  technology: Part,
+  events: readonly TimelineEvent[],
+): JsonLd[] {
+  const url = technologyUrl(site, technology.id);
+  return collection(site, technology, url, events, [
+    { name: "Technologies", url: technologiesUrl(site) },
+    { name: technology.label, url },
+  ]);
+}
+
+/** The map of technologies: a list of the technologies, in the order of the map. */
+export function describeTechnologies(
+  site: Site,
+  rows: readonly TechnologyRow<unknown>[],
+): JsonLd[] {
+  const url = technologiesUrl(site);
+  return [
+    {
+      "@context": CONTEXT,
+      "@type": "CollectionPage",
+      name: TECHNOLOGIES_TITLE,
+      description:
+        "The technologies of the AI Era timeline from 1700 to today: when each appeared and what came before it.",
+      url,
+      inLanguage: "en",
+      isPartOf: website(site),
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: rows.length,
+        itemListElement: rows.map((row, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: row.technology.label,
+          url: technologyUrl(site, row.technology.id),
+        })),
+      },
+    },
     breadcrumbs([
       { name: "AI Era", url: site.front },
-      { name: domain.label, url },
+      { name: "Technologies", url },
     ]),
   ];
 }

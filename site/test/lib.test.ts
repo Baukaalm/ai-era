@@ -1,4 +1,4 @@
-import type { TimelineEvent } from "@ai-era/schema";
+import { TECHNOLOGIES, type TechnologyId, type TimelineEvent } from "@ai-era/schema";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -12,6 +12,8 @@ import {
 } from "../src/lib/format.ts";
 import { describeProvenance, parseAddLog } from "../src/lib/provenance.ts";
 import { atomFeed, groupByDay, recentlyAdded } from "../src/lib/recent.ts";
+import { MAP_ERAS, isRecent, mapScale, positionOnMap } from "../src/lib/scale.ts";
+import { technologyRows, yearsOf } from "../src/lib/technologies.ts";
 
 describe("formatDate", () => {
   it("follows the precision of the date", () => {
@@ -57,6 +59,65 @@ describe("the scale of the time strip", () => {
     expect(positionOnScale("2100", 1700, 2100)).toBe(100);
     expect(positionOnScale("2200", 1700, 2100)).toBe(100);
     expect(positionOnScale("1650", 1700, 2100)).toBe(0);
+  });
+});
+
+describe("the scale of the map of technologies", () => {
+  const scale = mapScale(2027);
+
+  it("breaks 1700 to the last year into three eras that fill the width", () => {
+    expect(scale.eras).toEqual([
+      { from: 1700, to: 1940, left: 0, width: 13 },
+      { from: 1940, to: 2010, left: 13, width: 34 },
+      { from: 2010, to: 2027, left: 47, width: 53 },
+    ]);
+    expect(scale.eras.at(-1)?.left).toBe(100 - (scale.eras.at(-1)?.width ?? 0));
+    expect(MAP_ERAS.reduce((sum, era) => sum + era.share, 0)).toBeCloseTo(1);
+    // every era but the first begins where the one before ends
+    expect(
+      scale.eras.slice(1).filter((era, index) => {
+        const before = scale.eras[index];
+        return before === undefined || era.left !== before.left + before.width;
+      }),
+    ).toEqual([]);
+  });
+
+  it("draws each era to its own scale and keeps the order of the years", () => {
+    expect(positionOnMap("1700", scale)).toBe(0);
+    expect(positionOnMap("1939", scale)).toBeLessThan(13);
+    expect(positionOnMap("1940", scale)).toBe(13);
+    expect(positionOnMap("2010", scale)).toBe(47);
+    expect(positionOnMap("2027", scale)).toBe(100);
+    expect(positionOnMap("2028", scale)).toBe(100);
+    // the last seventeen years take more than half of the width, where the strip gives them one part in twenty
+    expect(positionOnMap("2012-09-30", scale)).toBeGreaterThan(47 + 53 * 0.15);
+    const years = [
+      "1739",
+      "1804",
+      "1943",
+      "1958-12-30",
+      "1986-10-09",
+      "2012-09-30",
+      "2022-11-30",
+      "2026-09-03",
+    ];
+    const places = years.map((date) => positionOnMap(date, scale));
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+    // a year is wider in a short era than in a long one
+    const year = (date: string): number =>
+      positionOnMap(date, scale) - positionOnMap(`${date.slice(0, 3)}0`, scale);
+    expect(year("2016")).toBeGreaterThan(year("1976"));
+    expect(year("1976")).toBeGreaterThan(year("1816"));
+  });
+
+  it("calls an event of the last two years recent", () => {
+    const today = new Date("2026-12-15T00:00:00Z");
+    expect(isRecent("2026-09-03", today)).toBe(true);
+    expect(isRecent("2025-02-24", today)).toBe(true);
+    expect(isRecent("2024-12-20", today)).toBe(true);
+    expect(isRecent("2024-08-20", today)).toBe(false);
+    expect(isRecent("2024", today)).toBe(false);
+    expect(isRecent("2012-09-30", today)).toBe(false);
   });
 });
 
@@ -193,5 +254,73 @@ describe("describeProvenance", () => {
     // and says nothing about the other events
     expect(describeProvenance({ kind: "human" }, undefined)).toEqual({});
     expect(describeProvenance({ kind: "agent", agent: "Claude" }, undefined)).toEqual({});
+  });
+});
+
+describe("the rows of the technologies map", () => {
+  const event = (id: string, date: string, technologies?: TechnologyId[]): TimelineEvent => ({
+    id,
+    date,
+    title: id,
+    summary: "An event of the timeline, long enough to be one.",
+    domains: ["foundations"],
+    ...(technologies === undefined ? {} : { technologies }),
+    sources: [{ url: "https://example.org", title: "A source" }],
+    related: [],
+    proposed_by: { kind: "human" },
+  });
+  const rows = technologyRows(
+    [
+      event("1973-lighthill-report", "1973"),
+      event("1956-logic-theorist", "1956", ["logic-and-reasoning", "search-and-planning"]),
+      event("1958-general-problem-solver", "1958-12-30", ["search-and-planning", "ai-agents"]),
+      event("1971-strips-planner", "1971-12", [
+        "search-and-planning",
+        "ai-agents",
+        "logic-and-reasoning",
+      ]),
+      event("2022-chatgpt", "2022-11-30", ["language", "neural-networks"]),
+    ],
+    (event) => event,
+  );
+
+  it("gives every technology its events in the order of the timeline", () => {
+    const of = (id: TechnologyId): string[] | undefined =>
+      rows.find((row) => row.technology.id === id)?.events.map((event) => event.id);
+    expect(of("search-and-planning")).toEqual([
+      "1956-logic-theorist",
+      "1958-general-problem-solver",
+      "1971-strips-planner",
+    ]);
+    expect(of("ai-agents")).toEqual(["1958-general-problem-solver", "1971-strips-planner"]);
+    expect(of("language")).toEqual(["2022-chatgpt"]);
+    expect(of("robots")).toEqual([]);
+    // an event that names no technology is on no row
+    expect(
+      rows.flatMap((row) => row.events).filter((event) => event.id === "1973-lighthill-report"),
+    ).toEqual([]);
+  });
+
+  it("orders the rows by the date of their first event and leaves a technology without events last", () => {
+    expect(rows.map((row) => row.technology.id).slice(0, 5)).toEqual([
+      "logic-and-reasoning",
+      "search-and-planning",
+      "ai-agents",
+      "neural-networks",
+      "language",
+    ]);
+    expect(rows[0]?.first).toBe("1956");
+    expect(rows.at(-1)?.technology.id).toBe(TECHNOLOGIES.at(-1)?.id);
+    expect(rows.at(-1)?.first).toBeUndefined();
+    expect(rows).toHaveLength(TECHNOLOGIES.length);
+  });
+
+  it("names the years of a technology from its first event to its last", () => {
+    const dates = (id: TechnologyId): TimelineEvent[] =>
+      rows.find((row) => row.technology.id === id)?.events ?? [];
+    expect(yearsOf(dates("search-and-planning"))).toBe("1956 to 1971");
+    expect(yearsOf(dates("search-and-planning"), "–")).toBe("1956–1971");
+    expect(yearsOf(dates("language"))).toBe("2022");
+    expect(yearsOf([])).toBeUndefined();
   });
 });

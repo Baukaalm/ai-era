@@ -10,6 +10,9 @@ summary: VaMoRs, a five-ton Mercedes van fitted with cameras and computers by Er
 domains:
   - robotics
   - vision
+technologies:
+  - self-driving
+  - computer-vision
 sources:
   - url: https://dyna-vision.de/home/review-2020/firsts-in-real-time-vision-with-the-test-vehicle-vamors-1986-to-2003/
     title: "Ernst D. Dickmanns: Firsts in real-time vision with the test vehicle VaMoRs, 1986 to 2003"

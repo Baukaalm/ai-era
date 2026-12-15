@@ -7,6 +7,9 @@ summary: DeepMind describes a version of AlphaGo that starts from random play, k
   shogi within hours by the same method.
 domains:
   - learning
+technologies:
+  - game-ai
+  - neural-networks
 sources:
   - url: https://doi.org/10.1038/nature24270
     title: Mastering the game of Go without human knowledge (Nature, 2017)

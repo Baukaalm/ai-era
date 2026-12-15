@@ -7,6 +7,8 @@ summary: Joseph Weizenbaum at MIT describes ELIZA, a program that answers typed 
   understood nothing, an effect still discussed today as the ELIZA effect.
 domains:
   - language
+technologies:
+  - language
 sources:
   - url: https://doi.org/10.1145/365153.365168
     title: "ELIZA: A Computer Program for the Study of Natural Language Communication between Man and

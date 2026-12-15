@@ -8,6 +8,8 @@ summary: Douglas Lenat begins a project to encode by hand the millions of everyd
 domains:
   - foundations
   - language
+technologies:
+  - expert-systems
 sources:
   - url: https://en.wikipedia.org/wiki/Cyc
     title: "Wikipedia: Cyc"

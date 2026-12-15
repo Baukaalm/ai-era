@@ -7,6 +7,8 @@ summary: Translating Luigi Menabrea's paper on Babbage's engine, Ada Lovelace ad
   expressible in symbols, such as music, and that it cannot originate anything by itself.
 domains:
   - foundations
+technologies:
+  - computers-and-chips
 sources:
   - url: https://www.fourmilab.ch/babbage/sketch.html
     title: Sketch of the Analytical Engine, with notes by the translator Ada Lovelace (1843)

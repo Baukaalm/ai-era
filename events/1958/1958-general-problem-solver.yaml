@@ -9,6 +9,9 @@ summary: "Allen Newell, Cliff Shaw and Herbert Simon describe GPS, the General P
   is lost in the search on real problems. Its approach later grows into the Soar architecture."
 domains:
   - foundations
+technologies:
+  - search-and-planning
+  - ai-agents
 sources:
   - url: http://bitsavers.informatik.uni-stuttgart.de/pdf/rand/ipl/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59.pdf
     title: "Newell, Shaw, Simon: Report on a General Problem-Solving Program (RAND P-1584, 30 December

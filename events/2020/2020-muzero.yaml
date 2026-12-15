@@ -7,6 +7,10 @@ summary: DeepMind publishes an agent that learns its own model of how a game res
   problems where no rulebook exists.
 domains:
   - learning
+technologies:
+  - game-ai
+  - neural-networks
+  - search-and-planning
 sources:
   - url: https://doi.org/10.1038/s41586-020-03051-4
     title: Mastering Atari, Go, chess and shogi by planning with a learned model (Nature, 2020)

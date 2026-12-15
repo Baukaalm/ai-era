@@ -8,6 +8,8 @@ summary: Pierre Jaquet-Droz, his son Henri-Louis and Jean-Frédéric Leschot sho
 domains:
   - robotics
   - arts-media
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/Jaquet-Droz_automata
     title: "Wikipedia: Jaquet-Droz automata"

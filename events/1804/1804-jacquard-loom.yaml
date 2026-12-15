@@ -8,6 +8,8 @@ summary: Joseph Marie Jacquard perfects a loom attachment in which a chain of pu
 domains:
   - hardware
   - economy-work
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/Jacquard_machine
     title: "Wikipedia: Jacquard machine"

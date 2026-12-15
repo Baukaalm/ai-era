@@ -1,0 +1,27 @@
+id: 2024-waymo-100k-trips
+date: "2024-08-20"
+title: Waymo's robotaxis pass 100,000 paid rides a week
+summary: Waymo says it now gives more than 100,000 paid robotaxi rides a week in the United States,
+  twice as many as in May, with about 700 cars in Phoenix, San Francisco, Los Angeles and Austin.
+  Six years after the first service opened, driverless cars carry people at a scale no competitor in
+  the country matches; Cruise has faltered after setbacks, and Uber and Ford have shut their
+  robotaxi efforts. Alphabet says in July that it will put another five billion dollars into the
+  company.
+domains:
+  - robotics
+  - economy-work
+technologies:
+  - self-driving
+sources:
+  - url: https://www.cnbc.com/2024/08/20/waymo-has-doubled-its-weekly-paid-robotaxi-trips-to-100000-since-may.html
+    title: "CNBC: Waymo says it has doubled its weekly paid robotaxi trips to 100,000 since May"
+  - url: https://waymo.com/blog/2024/10/investing-to-bring-the-waymo-driver-to-more-riders
+    title: "Waymo: Investing to bring the Waymo Driver to more riders"
+related:
+  - 2018-waymo-one
+related_why:
+  2018-waymo-one: Waymo One opened in 2018 as a commercial robotaxi service; by August 2024 Waymo gave
+    100,000 paid rides a week.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

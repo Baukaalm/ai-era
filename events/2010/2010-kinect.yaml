@@ -8,6 +8,8 @@ summary: Microsoft's depth camera for the Xbox 360 recognises the poses of playe
 domains:
   - vision
   - arts-media
+technologies:
+  - computer-vision
 sources:
   - url: https://en.wikipedia.org/wiki/Kinect
     title: "Wikipedia: Kinect"

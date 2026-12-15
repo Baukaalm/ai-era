@@ -10,6 +10,8 @@ summary: Anthropic says its new general-purpose model has already identified tho
 domains:
   - policy-safety
   - language
+technologies:
+  - language
 sources:
   - url: https://www.anthropic.com/project/glasswing
     title: "Anthropic: Project Glasswing"

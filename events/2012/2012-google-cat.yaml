@@ -8,6 +8,9 @@ summary: Quoc Le, Andrew Ng, Jeff Dean and colleagues train a network with a bil
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://arxiv.org/abs/1112.6209
     title: Building High-level Features Using Large Scale Unsupervised Learning (arXiv:1112.6209)

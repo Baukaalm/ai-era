@@ -8,6 +8,9 @@ summary: OpenAI announces a language model that continues any prompt with paragr
 domains:
   - language
   - policy-safety
+technologies:
+  - neural-networks
+  - language
 sources:
   - url: https://arxiv.org/abs/1908.09203
     title: Release Strategies and the Social Impacts of Language Models (arXiv:1908.09203)

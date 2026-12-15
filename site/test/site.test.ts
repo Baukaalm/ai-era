@@ -9,7 +9,10 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 import { parse, type HTMLElement } from "node-html-parser";
+import { TECHNOLOGIES, TECHNOLOGY_IDS } from "@ai-era/schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { isRecent, mapScale, positionOnMap } from "../src/lib/scale.ts";
 
 const run = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -771,7 +774,15 @@ describe("what an AI agent reads", () => {
     readFile(path.join(site, file), "utf8");
 
   it("offers every page in Markdown at the same address plus index.md", async () => {
-    for (const address of ["", "domain/vision/", "events/2012-alexnet/", "recent/", "propose/"]) {
+    for (const address of [
+      "",
+      "domain/vision/",
+      "events/2012-alexnet/",
+      "recent/",
+      "propose/",
+      "technologies/",
+      "technologies/computer-vision/",
+    ]) {
       const document = await page(fixtureSite, address);
       const alternate = document.querySelector('head link[rel="alternate"][type="text/markdown"]');
       expect(alternate?.getAttribute("href")).toBe(`${BASE}${address}index.md`);
@@ -824,6 +835,12 @@ describe("what an AI agent reads", () => {
     expect(llms).toContain("- [Recently added](https://eraofai.org/recent/index.md)");
     expect(llms).toContain("https://eraofai.org/feed.xml");
     expect(llms).toContain("- [Propose an event](https://eraofai.org/propose/index.md)");
+    expect(llms).toContain(
+      "- [All technologies](https://eraofai.org/technologies/index.md): when each technology appeared and what came before it",
+    );
+    expect(llms).toContain(
+      "- [Neural networks and deep learning](https://eraofai.org/technologies/neural-networks/index.md): Networks of simple units trained on data, from artificial neurons to deep learning. 1 events",
+    );
     // the signal belongs to a group that has a rule, or parsers merge it away
     expect(await read(fixtureSite, "robots.txt")).toBe(
       [
@@ -841,6 +858,8 @@ describe("what an AI agent reads", () => {
     expect(sitemap).toContain("<loc>https://eraofai.org/events/2012-alexnet/</loc>");
     expect(sitemap).toContain("<loc>https://eraofai.org/recent/</loc>");
     expect(sitemap).toContain("<loc>https://eraofai.org/propose/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/technologies/</loc>");
+    expect(sitemap).toContain("<loc>https://eraofai.org/technologies/computer-vision/</loc>");
   });
 });
 
@@ -980,13 +999,14 @@ describe("the site as a whole", () => {
     expect(event.querySelector(".strip__note")).toBeNull();
   });
 
-  it("keeps a phone from zooming the page in", async () => {
-    for (const route of ["", "events/1950-turing-test", "propose"]) {
+  it("lets a reader zoom the page in: the viewport keeps nothing from scaling", async () => {
+    for (const route of ["", "events/1950-turing-test", "propose", "technologies/"]) {
       const viewport = (await page(fixtureSite, route)).querySelector('meta[name="viewport"]');
-      expect(viewport?.getAttribute("content"), route).toBe(
-        "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
-      );
+      expect(viewport?.getAttribute("content"), route).toBe("width=device-width, initial-scale=1");
     }
+    // a touch on the search field does not enlarge a phone's page, because the field is set large
+    const css = await styles(fixtureSite);
+    expect(css).toMatch(/\.find input\{[^}]*font-size:max\(1\.125rem,16px\)/);
   });
 
   it("links every page back to its top with a plain link", async () => {
@@ -1232,5 +1252,405 @@ describe("the site as a whole", () => {
         file,
       ).toBe(true);
     }
+  });
+});
+
+describe("the technologies map", () => {
+  const lane = (document: HTMLElement, id: string): HTMLElement | null =>
+    document.querySelector(`.tmap__row[data-technology="${id}"]`);
+  const ticks = (row: HTMLElement | null | undefined): string[] =>
+    (row?.querySelectorAll("[data-tick]") ?? []).map(
+      (tick) => tick.getAttribute("data-tick") ?? "",
+    );
+  /** The strokes of the strip that are not dimmed. */
+  const lit = (document: HTMLElement): string[] =>
+    document
+      .querySelectorAll(".strip [data-tick]")
+      .filter((tick) => !tick.classList.contains("strip__tick--dim"))
+      .map((tick) => tick.getAttribute("data-tick") ?? "");
+  const read = (site: string, file: string): Promise<string> =>
+    readFile(path.join(site, file), "utf8");
+  /** The schema.org descriptions of a page, by their type. */
+  const described = (document: HTMLElement): Map<string, Record<string, unknown>> =>
+    new Map(
+      document
+        .querySelectorAll('script[type="application/ld+json"]')
+        .map((block) => JSON.parse(block.text) as Record<string, unknown>)
+        .map((entry) => [String(entry["@type"]), entry]),
+    );
+
+  it("gives every technology a lane, with one stroke per event of that technology where the scale of the map puts it", async () => {
+    const map = await page(fixtureSite, "technologies");
+    expect(map.querySelectorAll(".tmap__row")).toHaveLength(TECHNOLOGIES.length);
+    expect(map.querySelectorAll("[data-lane]")).toHaveLength(TECHNOLOGIES.length);
+    expect(ticks(lane(map, "neural-networks"))).toEqual(["2012-alexnet"]);
+    expect(ticks(lane(map, "computer-vision"))).toEqual(["2012-alexnet"]);
+    expect(ticks(lane(map, "robots"))).toEqual([]);
+    // the same name and the same link as on the strip, on a scale of the map's own: a stroke
+    // stands where the three eras put it (lib/scale.ts)
+    const home = await page(fixtureSite, "");
+    const onStrip = home.querySelector('.strip [data-tick="2012-alexnet"]');
+    const onLane = lane(map, "neural-networks")?.querySelector("[data-tick]");
+    expect(onLane?.getAttribute("title")).toBe(onStrip?.getAttribute("title"));
+    expect(onLane?.getAttribute("href")).toBe(onStrip?.getAttribute("href"));
+    const scale = mapScale(new Date().getUTCFullYear() + 1);
+    const at = positionOnMap("2012-09-30", scale);
+    expect(onLane?.getAttribute("style")).toBe(`left:${String(at)}%;--at:${String(at)}`);
+    // the eras are named by their years over the lanes, each on the width it takes, and the guides
+    // and the years under the lanes stand on the same scale
+    expect(
+      map
+        .querySelectorAll(".tmap__eras > span")
+        .map((era) => [text(era), era.getAttribute("style")]),
+    ).toEqual([
+      ["1700–1940", "width:13%"],
+      ["1940–2010", "width:34%"],
+      ["2010–today", "width:53%"],
+    ]);
+    const place = (year: number): string | null =>
+      `left:${String(positionOnMap(String(year), scale))}%`;
+    const years = [
+      1750, 1800, 1850, 1900, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2015, 2020, 2025,
+    ];
+    expect(
+      map
+        .querySelectorAll(".tmap__guide")
+        .map((guide) => [
+          guide.getAttribute("style"),
+          guide.classList.contains("tmap__guide--era"),
+        ]),
+    ).toEqual(years.map((year) => [place(year), year === 1940 || year === 2010]));
+    expect(
+      map
+        .querySelectorAll(".tmap__axis span")
+        .map((mark) => [text(mark), mark.getAttribute("style")]),
+    ).toEqual([
+      ...[1800, 1900, 1950, 1970, 1990, 2015, 2020].map((year) => [String(year), place(year)]),
+      ["today", "left:100%"],
+    ]);
+    // the count is said once to a screen reader: the figure is hidden, the words are not
+    const name = lane(map, "neural-networks")?.querySelector(".tmap__name");
+    expect(name?.querySelector("sup")?.getAttribute("aria-hidden")).toBe("true");
+    expect(text(name?.querySelector(".vh"))).toBe("1 event");
+    // no event of the fixtures is two years old or younger: no dashed stroke, and no legend for one
+    expect(map.querySelectorAll(".tmap__lane .strip__tick--new")).toHaveLength(0);
+    expect(map.querySelector(".tmap__legend")).toBeNull();
+    // a lane says from when to when, or that it is empty
+    expect(text(lane(map, "neural-networks")?.querySelector(".tmap__years"))).toBe("2012");
+    expect(text(lane(map, "robots")?.querySelector(".tmap__years"))).toBe("no events yet");
+    expect(lane(map, "robots")?.querySelector(".tmap__span")).toBeNull();
+    expect(lane(map, "neural-networks")?.querySelector(".tmap__span")).not.toBeNull();
+    // the drawing is decoration: the names of the lanes carry the links
+    for (const row of map.querySelectorAll(".tmap__row")) {
+      expect(row.querySelector(".tmap__lane")?.getAttribute("aria-hidden")).toBe("true");
+      expect(row.querySelector(".tmap__name a")?.getAttribute("href")).toBe(
+        `${BASE}technologies/${row.getAttribute("data-technology")}/`,
+      );
+    }
+    expect(text(map.querySelector("h1"))).toMatch(/^Technologies\.\s*When each appeared/);
+    expect(text(map.querySelector(".strip__note")).replace(/\s+/g, " ")).toMatch(
+      /^On the map: 1 of 3 events\. The rest are laws, critiques, companies and moments of culture, which belong to none\.$/,
+    );
+  });
+
+  it("puts the lanes in the order in which their technologies appeared", async () => {
+    const map = await page(fixtureSite, "technologies");
+    const order = map
+      .querySelectorAll(".tmap__row")
+      .map((row) => row.getAttribute("data-technology") ?? "");
+    // the two that have an event come first; a technology without events follows the list
+    expect(order.slice(0, 2).sort()).toEqual(["computer-vision", "neural-networks"]);
+    expect(order.slice(2)).toEqual(
+      TECHNOLOGY_IDS.filter((id) => !["computer-vision", "neural-networks"].includes(id)),
+    );
+  });
+
+  it("shows only the events of the chosen technology, lights them on the strip and marks it in its row", async () => {
+    const vision = await page(fixtureSite, "technologies/computer-vision");
+    expect(ids(vision)).toEqual(["2012-alexnet"]);
+    expect(lit(vision)).toEqual(["2012-alexnet"]);
+    expect(text(vision.querySelector('[data-technologies-nav] a[aria-current="page"]'))).toMatch(
+      /^Computer vision\s*1 events/,
+    );
+    // the name of the technology as the statement, what it is as the promise under it
+    expect(text(vision.querySelector("h1"))).toBe("Computer vision.");
+    expect(text(vision.querySelector("h1 + p.promise"))).toBe(
+      "Machines that find and read what is in an image.",
+    );
+    expect(vision.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://eraofai.org/technologies/computer-vision/",
+    );
+    expect(vision.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
+      "Machines that find and read what is in an image. 1 event from 2012 on the AI Era timeline, each with its sources.",
+    );
+    expect(text(vision.querySelector("title"))).toBe(
+      "Computer vision: a timeline of artificial intelligence · AI Era",
+    );
+  });
+
+  it("keeps the fields in reach on a technology's page and leads every other page to the map", async () => {
+    const vision = await page(fixtureSite, "technologies/computer-vision");
+    expect(vision.querySelectorAll('nav[aria-label="Domains"] a')).toHaveLength(11);
+    expect(vision.querySelector('nav[aria-label="Domains"] a[aria-current="page"]')).toBeNull();
+    expect(vision.querySelector(".views")).toBeNull();
+    const row = vision.querySelector("[data-technologies-nav]");
+    const links = row?.querySelectorAll("a").map((a) => a.getAttribute("href"));
+    expect(links).toHaveLength(TECHNOLOGIES.length + 1);
+    expect(links?.[0]).toBe(`${BASE}technologies/`);
+    expect(text(row?.querySelector("a")).replace(/\s+/g, " ")).toMatch(
+      /^Technologies 17 technologies$/,
+    );
+    for (const technology of TECHNOLOGIES) {
+      expect(links).toContain(`${BASE}technologies/${technology.id}/`);
+    }
+
+    const map = await page(fixtureSite, "technologies");
+    // on the map itself the lanes are the row of technologies: no second row above them, and no
+    // line that would lead where the reader already is
+    expect(map.querySelector("[data-technologies-nav]")).toBeNull();
+    expect(map.querySelector(".views")).toBeNull();
+    expect(map.querySelectorAll('nav[aria-label="Domains"] a')).toHaveLength(11);
+
+    for (const route of ["", "domain/vision/", "events/2012-alexnet/", "recent/", "propose/"]) {
+      const document = await page(fixtureSite, route);
+      expect(document.querySelector(".views a")?.getAttribute("href"), route).toBe(
+        `${BASE}technologies/`,
+      );
+      expect(text(document.querySelector(".views"))).toMatch(
+        /^Technologies: when each appeared, and what came before/,
+      );
+      expect(document.querySelector("[data-technologies-nav]"), route).toBeNull();
+    }
+  });
+
+  it("says so when a technology has no events yet, and offers to propose one", async () => {
+    const robots = await page(fixtureSite, "technologies/robots");
+    expect(ids(robots)).toEqual([]);
+    expect(lit(robots)).toEqual([]);
+    expect(text(robots.querySelector("[data-empty]"))).toContain(
+      "No events in this technology yet.",
+    );
+    expect(robots.querySelector("[data-empty] a")?.getAttribute("href")).toBe(`${BASE}propose/`);
+  });
+
+  it("names the technologies of an event on its page, and nothing where it has none", async () => {
+    const alexnet = await page(fixtureSite, "events/2012-alexnet");
+    expect(
+      alexnet.querySelectorAll("[data-technologies] a").map((a) => a.getAttribute("href")),
+    ).toEqual([`${BASE}technologies/neural-networks/`, `${BASE}technologies/computer-vision/`]);
+    const turing = await page(fixtureSite, "events/1950-turing-test");
+    expect(turing.querySelector("[data-technologies]")).toBeNull();
+  });
+
+  it("carries the technologies in events.json as they are written, under the same version", async () => {
+    const file = JSON.parse(await read(fixtureSite, "events.json")) as {
+      schema_version: number;
+      events: { id: string; technologies?: string[] }[];
+    };
+    expect(file.schema_version).toBe(1);
+    expect(file.events.map((event) => event.technologies)).toEqual([
+      undefined,
+      undefined,
+      ["neural-networks", "computer-vision"],
+    ]);
+  });
+
+  it("says the same in Markdown", async () => {
+    const map = await read(fixtureSite, "technologies/index.md");
+    expect(map.startsWith("# Technologies on the AI Era timeline\n")).toBe(true);
+    expect(map).toContain(
+      "On the map: 1 of 3 events, in 17 technologies. The rest are laws, critiques, companies and moments of culture, which belong to none.",
+    );
+    expect(map).toContain(
+      "## Neural networks and deep learning\n\n> Networks of simple units trained on data, from artificial neurons to deep learning.\n\n1 event, 2012 to 2012. [The technology's page in HTML](https://eraofai.org/technologies/neural-networks/)",
+    );
+    expect(map).toContain(
+      "## Robots and automatons\n\n> Machines that sense and act in the physical world, from clockwork automatons to humanoids.\n\nNo events yet.",
+    );
+    const vision = await read(fixtureSite, "technologies/computer-vision/index.md");
+    expect(vision.startsWith("# Computer vision on the AI Era timeline\n")).toBe(true);
+    expect(vision).toContain("1 event, 2012 to 2012.");
+    expect(vision).toContain("[All technologies](https://eraofai.org/technologies/index.md)");
+    expect(vision).toContain(
+      "[Neural networks and deep learning](https://eraofai.org/technologies/neural-networks/index.md)",
+    );
+    expect(vision).not.toContain("1950-turing-test");
+    const event = await read(fixtureSite, "events/2012-alexnet/index.md");
+    expect(event).toContain("- Technologies: Neural networks and deep learning, Computer vision");
+    expect(event).toContain(
+      "- [Technologies](https://eraofai.org/technologies/index.md): [Neural networks and deep learning](https://eraofai.org/technologies/neural-networks/index.md), [Computer vision](https://eraofai.org/technologies/computer-vision/index.md)",
+    );
+    expect(await read(fixtureSite, "events/1950-turing-test/index.md")).not.toContain(
+      "- Technologies:",
+    );
+  });
+
+  it("stands every event of the published timeline on the page of each technology it names, oldest first", async () => {
+    const file = JSON.parse(await read(realSite, "events.json")) as {
+      events: { id: string; date: string; technologies?: string[] }[];
+    };
+    const expected = new Map<string, string[]>();
+    for (const event of file.events) {
+      for (const technology of event.technologies ?? []) {
+        expected.set(technology, [...(expected.get(technology) ?? []), event.id]);
+      }
+    }
+    // every technology is a line: no lane is empty on the real timeline
+    expect([...expected.keys()].sort()).toEqual([...TECHNOLOGY_IDS].sort());
+    const map = await page(realSite, "technologies");
+    const seen = new Set<string>();
+    for (const technology of TECHNOLOGIES) {
+      const id = technology.id;
+      const events = expected.get(id) ?? [];
+      expect(events.length, id).toBeGreaterThanOrEqual(2);
+      expect(ticks(lane(map, id)), id).toEqual(events);
+      expect(ids(await page(realSite, `technologies/${id}`)), id).toEqual(events);
+      for (const event of events) seen.add(event);
+    }
+    // an event that names no technology is on no page of a technology
+    expect(seen.size).toBeLessThan(file.events.length);
+    expect(text(map.querySelector(".strip__note")).replace(/\s+/g, " ")).toBe(
+      `On the map: ${String(seen.size)} of ${String(file.events.length)} events. The rest are laws, critiques, companies and moments of culture, which belong to none.`,
+    );
+  });
+
+  it("describes the map and a technology to search engines as lists", async () => {
+    const map = await page(realSite, "technologies");
+    const ofMap = described(map);
+    expect([...ofMap.keys()].sort()).toEqual(["BreadcrumbList", "CollectionPage"]);
+    const list = ofMap.get("CollectionPage")?.mainEntity as {
+      numberOfItems: number;
+      itemListElement: { position: number; name: string; url: string }[];
+    };
+    const rows = map.querySelectorAll(".tmap__row");
+    expect(list.numberOfItems).toBe(rows.length);
+    expect(list.itemListElement.map((item) => item.url)).toEqual(
+      rows.map((row) => `https://eraofai.org/technologies/${row.getAttribute("data-technology")}/`),
+    );
+    expect(list.itemListElement.map((item) => item.position)).toEqual(
+      rows.map((_, index) => index + 1),
+    );
+    expect(list.itemListElement.map((item) => item.name)).toEqual(
+      rows.map(
+        (row) => TECHNOLOGIES.find(({ id }) => id === row.getAttribute("data-technology"))?.label,
+      ),
+    );
+    expect(text(map.querySelector("title"))).toBe(
+      "Technologies: when each appeared, 1700 to today · AI Era",
+    );
+
+    const vision = await page(realSite, "technologies/computer-vision");
+    const ofVision = described(vision);
+    expect([...ofVision.keys()].sort()).toEqual(["BreadcrumbList", "CollectionPage"]);
+    const crumbs = ofVision.get("BreadcrumbList")?.itemListElement as { item: string }[];
+    expect(crumbs.map((crumb) => crumb.item)).toEqual([
+      "https://eraofai.org/",
+      "https://eraofai.org/technologies/",
+      "https://eraofai.org/technologies/computer-vision/",
+    ]);
+  });
+
+  it("dashes the strokes of the last two years and no others, and says so once under the map", async () => {
+    const file = JSON.parse(await read(realSite, "events.json")) as {
+      events: { id: string; date: string; technologies?: string[] }[];
+    };
+    const onMap = file.events.filter((event) => (event.technologies?.length ?? 0) > 0);
+    // the timeline is kept up to date, so events of the last two years always stand on the map
+    const recent = onMap
+      .filter((event) => isRecent(event.date))
+      .map((event) => event.id)
+      .sort();
+    expect(recent.length).toBeGreaterThan(0);
+    expect(recent.length).toBeLessThan(onMap.length);
+    const map = await page(realSite, "technologies");
+    // an event of two technologies is dashed in both of its lanes: counted once here
+    const dashed = new Set(
+      map
+        .querySelectorAll(".tmap__lane .strip__tick--new")
+        .map((tick) => tick.getAttribute("data-tick") ?? ""),
+    );
+    expect([...dashed].sort()).toEqual(recent);
+    expect(text(map.querySelector(".tmap__legend")).replace(/\s+/g, " ")).toBe(
+      "Three eras, each drawn to its own scale. A dashed stroke marks an event of the last two years, too recent to be settled.",
+    );
+  });
+
+  it("leads, under the map, from the first event of each technology to its latest one", async () => {
+    const file = JSON.parse(await read(realSite, "events.json")) as {
+      events: { id: string; date: string; technologies?: string[] }[];
+    };
+    const oldestFirst = [...file.events].sort(
+      (a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
+    );
+    const map = await page(realSite, "technologies");
+    const items = map.querySelectorAll(".tindex li");
+    const rows = map.querySelectorAll(".tmap__row");
+    expect(items).toHaveLength(rows.length);
+    items.forEach((item, index) => {
+      const id = rows[index]?.getAttribute("data-technology") ?? "";
+      const ofTechnology = oldestFirst.filter((event) => event.technologies?.includes(id));
+      expect(ofTechnology.length, id).toBeGreaterThanOrEqual(2);
+      expect(
+        item.querySelectorAll("a").map((a) => a.getAttribute("href")),
+        id,
+      ).toEqual([
+        `${BASE}technologies/${id}/`,
+        `${BASE}events/${ofTechnology[0]?.id ?? ""}/`,
+        `${BASE}events/${ofTechnology.at(-1)?.id ?? ""}/`,
+      ]);
+      expect(text(item.querySelector(".tindex__ends")).replace(/\s+/g, " "), id).toMatch(
+        /^From .+ \(\d{4}\) to .+ \(\d{4}\)\.$/,
+      );
+    });
+  });
+
+  it("gives the lanes their own rules, on a wide screen and on a phone, and the script that names a stroke", async () => {
+    const css = await styles(realSite);
+    for (const rule of [
+      ".tmap__lane",
+      ".tmap__lane .strip__tick",
+      ".tmap__lane .strip__label",
+      ".tmap__span",
+      ".tmap__guide",
+      ".tmap__guide--era",
+      ".tmap__guides",
+      ".tmap__eras",
+      ".tmap__axis",
+      ".tmap__lane .strip__tick--new",
+      ".tmap__legend",
+      ".domains--after",
+      ".views",
+    ]) {
+      expect(css).toContain(rule);
+    }
+    // the eras, the guides and the years under the lanes begin where the lanes do, past the column
+    // of the names. Stretched over the names as well, they put a stroke of 1943 over the year 2005.
+    // The minifier writes the declarations of a rule in its own order, so each is asked for alone.
+    const declarations = (selector: string): string =>
+      new RegExp(
+        `${selector.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}\\{([^}]*)\\}`,
+      ).exec(css)?.[1] ?? "";
+    const laneStart = "calc(var(--name) + var(--gap))";
+    expect(declarations(".tmap__eras")).toContain(`margin:0 0 0 ${laneStart}`);
+    expect(declarations(".tmap__guides")).toContain(`left:${laneStart}`);
+    expect(declarations(".tmap__guides")).toContain("right:0");
+    expect(declarations(".tmap__axis")).toContain(`margin:.4rem 0 0 ${laneStart}`);
+    // narrower than 56rem the name stands over its lane and the eras stay in view over the lanes;
+    // the bundler writes a media query in its short form
+    const narrow = /@media \(width<=56rem\)\{((?:[^{}]*\{[^{}]*\})*)\}/.exec(css)?.[1] ?? "";
+    expect(narrow).toMatch(/\.tmap\{[^}]*--name:0(?:rem)?/);
+    expect(narrow).toMatch(/\.tmap__eras\{[^}]*position:sticky/);
+    expect(narrow).toMatch(/\.tmap__row\{[^}]*display:block/);
+    expect(narrow).toMatch(/\.tmap__till\{display:none/);
+    // a link of the rows of words is tall enough for a finger
+    expect(declarations(".domains a")).toContain("display:inline-block");
+    expect(declarations(".domains a")).toContain("padding:.2rem 0");
+    // one inline script still, and it now answers the pointer on every lane
+    const map = await page(realSite, "technologies");
+    const scripts = map
+      .querySelectorAll('script:not([type="application/ld+json"])')
+      .filter((script) => !script.hasAttribute("src"));
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0]?.text).toContain('"[data-strip], [data-lane]"');
   });
 });

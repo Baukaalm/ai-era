@@ -9,6 +9,8 @@ summary: At the Consumer Electronics Show in Las Vegas, Boston Dynamics unveils 
 domains:
   - robotics
   - economy-work
+technologies:
+  - robots
 sources:
   - url: https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/
     title: "Boston Dynamics: Boston Dynamics unveils new Atlas robot to revolutionize industry"

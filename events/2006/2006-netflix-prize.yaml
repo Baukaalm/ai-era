@@ -9,6 +9,8 @@ summary: Netflix releases 100 million film ratings and promises a million dollar
 domains:
   - learning
   - economy-work
+technologies:
+  - machine-learning
 sources:
   - url: https://en.wikipedia.org/wiki/Netflix_Prize
     title: "Wikipedia: Netflix Prize"

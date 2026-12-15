@@ -7,6 +7,8 @@ summary: At Texas Instruments, Jack Kilby shows a working circuit whose componen
   exponential growth in computing power on which later AI depends.
 domains:
   - hardware
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/Integrated_circuit
     title: "Wikipedia: Integrated circuit"

@@ -8,6 +8,9 @@ summary: Ian Goodfellow and colleagues propose training a generator that produce
 domains:
   - vision
   - learning
+technologies:
+  - neural-networks
+  - generative-media
 sources:
   - url: https://arxiv.org/abs/1406.2661
     title: Generative Adversarial Networks (arXiv:1406.2661)

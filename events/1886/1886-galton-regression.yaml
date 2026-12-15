@@ -8,6 +8,8 @@ summary: Studying the heights of parents and their grown children, Francis Galto
 domains:
   - learning
   - foundations
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.2307/2841583
     title: Regression Towards Mediocrity in Hereditary Stature (Journal of the Anthropological

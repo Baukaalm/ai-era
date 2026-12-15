@@ -8,6 +8,9 @@ summary: At the CASP14 assessment, DeepMind's AlphaFold 2 predicts the three-dim
   tool.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - neural-networks
 sources:
   - url: https://doi.org/10.1038/s41586-021-03819-2
     title: Highly accurate protein structure prediction with AlphaFold (Nature, 2021)

@@ -8,6 +8,8 @@ summary: John von Neumann's 'First Draft of a Report on the EDVAC' circulates am
 domains:
   - hardware
   - foundations
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC
     title: "Wikipedia: First Draft of a Report on the EDVAC"

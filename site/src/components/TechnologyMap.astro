@@ -1,0 +1,131 @@
+---
+// The map of technologies: one lane per technology, a stroke per event and a rule from the first
+// event to the last, on a scale in three eras, each drawn to its own (lib/scale.ts). The eras are
+// named over the lanes, on their own width, and the round years under them: both stand on the
+// width of the lanes alone, so a stroke is where the years say. The name of a lane opens the
+// technology's page, which carries the same events as a list for keyboards and screen readers. The
+// script in Base.astro names the stroke under the pointer, as it does on the strip: it reads `--at`
+// of a stroke, its place on this scale. A stroke of the last two years is dashed.
+import { formatDate } from "../lib/format.ts";
+import { isRecent, mapScale, positionOnMap } from "../lib/scale.ts";
+import { eventHref, technologyHref, type TimelineEntry } from "../lib/timeline.ts";
+import { yearsOf, type TechnologyRow } from "../lib/technologies.ts";
+
+interface Props {
+  rows: readonly TechnologyRow<TimelineEntry>[];
+}
+
+const { rows } = Astro.props;
+const scale = mapScale(new Date().getUTCFullYear() + 1);
+/** The place of a date on the scale, in percent with two decimals: written into a style. */
+const at = (date: string): number => positionOnMap(date, scale);
+const place = (date: string): string => `${at(date)}%`;
+/** The room between two places, with a pixel for the stroke at either end. */
+const room = (first: string, last: string): string =>
+  `calc(${Math.round((at(last) - at(first)) * 100) / 100}% + 1px)`;
+const count = (events: readonly TimelineEntry[]): string =>
+  `${String(events.length)} ${events.length === 1 ? "event" : "events"}`;
+/** Where an era begins, after the first: its guide is stronger than the guides of the round years. */
+const turns = new Set(scale.eras.slice(1).map((era) => era.from));
+/** The round years a guide stands at: fifty apart where little happened, ten, then five. */
+const guides = [
+  ...turns,
+  1750,
+  1800,
+  1850,
+  1900,
+  1950,
+  1960,
+  1970,
+  1980,
+  1990,
+  2000,
+  2015,
+  2020,
+  2025,
+]
+  .filter((year) => year < scale.to)
+  .sort((a, b) => a - b);
+/** The guides named under the lanes, where a name clears its neighbours and the word "today"; on a phone the eras alone name the scale. */
+const named = new Set([1800, 1900, 1950, 1970, 1990, 2015, 2020]);
+const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(event.date)));
+---
+
+<div class="tmap" data-tmap>
+  <div class="tmap__eras" aria-hidden="true">
+    {scale.eras.map((era, index) => (
+      <span style={`width:${era.width}%`}>
+        {String(era.from)}
+        <span class="tmap__till">
+          {index === scale.eras.length - 1 ? "–today" : `–${String(era.to)}`}
+        </span>
+      </span>
+    ))}
+  </div>
+  <div class="tmap__body">
+    <div class="tmap__guides" aria-hidden="true">
+      {guides.map((year) => (
+        <span
+          class:list={["tmap__guide", { "tmap__guide--era": turns.has(year) }]}
+          style={`left:${place(String(year))}`}
+        />
+      ))}
+    </div>
+    <ol class="tmap__lanes">
+      {rows.map(({ technology, events }) => {
+        const first = events[0]?.event;
+        const last = events.at(-1)?.event;
+        return (
+          <li class="tmap__row" id={technology.id} data-technology={technology.id}>
+            <p class="tmap__name">
+              <a href={technologyHref(technology.id)}>
+                {technology.label}
+                <sup aria-hidden="true">{events.length}</sup>
+                <span class="vh">{` ${count(events)}`}</span>
+              </a>
+              <span class="tmap__years">
+                {yearsOf(
+                  events.map(({ event }) => event),
+                  "–",
+                ) ?? "no events yet"}
+              </span>
+            </p>
+            <div class="tmap__lane" data-lane aria-hidden="true">
+              {first !== undefined && last !== undefined && (
+                <span
+                  class="tmap__span"
+                  style={`left:${place(first.date)};width:${room(first.date, last.date)}`}
+                />
+              )}
+              {events.map(({ event }) => (
+                <a
+                  href={eventHref(event.id)}
+                  tabindex="-1"
+                  data-tick={event.id}
+                  title={`${formatDate(event.date)}: ${event.title}`}
+                  style={`left:${place(event.date)};--at:${at(event.date)}`}
+                  class:list={["strip__tick", { "strip__tick--new": isRecent(event.date) }]}
+                />
+              ))}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+  <div class="tmap__axis" aria-hidden="true">
+    {guides
+      .filter((year) => named.has(year))
+      .map((year) => (
+        <span style={`left:${place(String(year))}`}>{year}</span>
+      ))}
+    <span style="left:100%">today</span>
+  </div>
+</div>
+{dashed && (
+  <p class="tmap__legend small">
+    {"Three eras, each drawn to its own scale. "}
+    <span class="tmap__fresh" aria-hidden="true" />
+    {" A dashed stroke marks an event of the last two years, too recent to be settled."}
+  </p>
+)}

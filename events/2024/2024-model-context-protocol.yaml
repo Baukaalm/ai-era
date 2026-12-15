@@ -8,6 +8,9 @@ summary: Anthropic releases an open standard that lets an AI assistant connect t
 domains:
   - economy-work
   - language
+technologies:
+  - ai-tooling
+  - ai-agents
 sources:
   - url: https://modelcontextprotocol.io/
     title: Model Context Protocol
@@ -15,9 +18,12 @@ sources:
     title: "Wikipedia: Model Context Protocol"
 related:
   - 2023-gpt-4
+  - 2023-function-calling
 related_why:
   2023-gpt-4: Once models like GPT-4 were built into other software, each connection needed custom
     work; the protocol standardises it.
+  2023-function-calling: Function calling in 2023 let a model use a function its developer described;
+    the Model Context Protocol standardises how it reaches many.
 proposed_by:
   kind: agent
   agent: Claude

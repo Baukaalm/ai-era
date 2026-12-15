@@ -8,6 +8,10 @@ summary: Ross King's team at Aberystwyth University reports that Adam, a laborat
 domains:
   - science-medicine
   - robotics
+technologies:
+  - ai-for-science
+  - robots
+  - ai-agents
 sources:
   - url: https://doi.org/10.1126/science.1165620
     title: The Automation of Science (Science, 2009)

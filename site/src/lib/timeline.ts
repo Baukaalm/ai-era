@@ -1,4 +1,10 @@
-import { DOMAINS, type DomainId, type TimelineEvent } from "@ai-era/schema";
+import {
+  DOMAINS,
+  TECHNOLOGIES,
+  type DomainId,
+  type TechnologyId,
+  type TimelineEvent,
+} from "@ai-era/schema";
 import { getCollection } from "astro:content";
 
 import { eventsRoot } from "../content.config.ts";
@@ -10,6 +16,7 @@ import {
   type Provenance,
 } from "./provenance.ts";
 import { recentlyAdded, type Addition } from "./recent.ts";
+import { technologyRows, type TechnologyRow } from "./technologies.ts";
 
 export const REPOSITORY = "Baukaalm/ai-era";
 export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
@@ -52,6 +59,23 @@ export function domainHref(id: DomainId): string {
 
 export function domainLabel(id: DomainId): string {
   return DOMAINS.find((domain) => domain.id === id)?.label ?? id;
+}
+
+export function technologiesHref(): string {
+  return href("technologies/");
+}
+
+export function technologyHref(id: TechnologyId): string {
+  return href(`technologies/${id}/`);
+}
+
+export function technologyLabel(id: TechnologyId): string {
+  return TECHNOLOGIES.find((technology) => technology.id === id)?.label ?? id;
+}
+
+/** The events of the timeline that belong to a technology, grouped for the map and its pages. */
+export async function getTechnologyRows(): Promise<TechnologyRow<TimelineEntry>[]> {
+  return technologyRows(await getTimeline(), ({ event }) => event);
 }
 
 let timeline: Promise<TimelineEntry[]> | undefined;

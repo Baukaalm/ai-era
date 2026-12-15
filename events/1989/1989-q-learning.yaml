@@ -8,6 +8,8 @@ summary: In his Cambridge doctoral thesis 'Learning from Delayed Rewards', Chris
   screen.
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1007/BF00992698
     title: Q-learning (Machine Learning, 1992)

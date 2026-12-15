@@ -7,6 +7,8 @@ summary: Lotfi Zadeh at Berkeley proposes sets to which things can belong partly
   washing machines, cameras and car transmissions, especially in Japan.
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://doi.org/10.1016/S0019-9958(65)90241-X
     title: Fuzzy sets (Information and Control, 1965)

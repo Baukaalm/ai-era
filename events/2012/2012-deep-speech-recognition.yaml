@@ -8,6 +8,9 @@ summary: Researchers from the University of Toronto, Microsoft, Google and IBM j
 domains:
   - language
   - learning
+technologies:
+  - speech
+  - neural-networks
 sources:
   - url: https://doi.org/10.1109/MSP.2012.2205597
     title: Deep Neural Networks for Acoustic Modeling in Speech Recognition (IEEE Signal Processing

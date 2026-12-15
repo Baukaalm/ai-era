@@ -9,6 +9,9 @@ summary: Jascha Sohl-Dickstein and colleagues at Stanford, borrowing from thermo
 domains:
   - learning
   - arts-media
+technologies:
+  - generative-media
+  - neural-networks
 sources:
   - url: https://arxiv.org/abs/1503.03585
     title: Deep Unsupervised Learning using Nonequilibrium Thermodynamics (arXiv:1503.03585)

@@ -8,6 +8,10 @@ summary: Hans Moravec's camera-equipped cart at Stanford plans a path around obs
 domains:
   - robotics
   - vision
+technologies:
+  - robots
+  - self-driving
+  - computer-vision
 sources:
   - url: https://en.wikipedia.org/wiki/Hans_Moravec
     title: "Wikipedia: Hans Moravec"

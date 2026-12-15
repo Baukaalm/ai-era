@@ -7,6 +7,8 @@ summary: Digital Equipment Corporation puts into use an expert system, written b
   dollars a year, and corporations rush to build expert systems of their own.
 domains:
   - economy-work
+technologies:
+  - expert-systems
 sources:
   - url: https://en.wikipedia.org/wiki/Xcon
     title: "Wikipedia: Xcon"

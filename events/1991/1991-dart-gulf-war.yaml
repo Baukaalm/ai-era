@@ -9,6 +9,9 @@ summary: DART, the Dynamic Analysis and Replanning Tool, built for DARPA by BBN 
   into AI research in the previous thirty years.
 domains:
   - economy-work
+technologies:
+  - expert-systems
+  - search-and-planning
 sources:
   - url: https://aclanthology.org/H91-1040.pdf
     title: "Bates, Ellard, Peterson, Shaked (BBN): Using Spoken Language to Facilitate Military

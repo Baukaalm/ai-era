@@ -7,6 +7,8 @@ summary: After fourteen years of mostly secret research, Honda presents a 120-ce
   as legged machines that learn their movements rather than having them programmed take over.
 domains:
   - robotics
+technologies:
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/ASIMO
     title: "Wikipedia: ASIMO"

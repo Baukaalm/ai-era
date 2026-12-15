@@ -8,6 +8,9 @@ summary: "The Spanish engineer Leonardo Torres Quevedo builds El Ajedrecista, an
 domains:
   - robotics
   - arts-media
+technologies:
+  - game-ai
+  - robots
 sources:
   - url: https://en.wikipedia.org/wiki/El_Ajedrecista
     title: "Wikipedia: El Ajedrecista"

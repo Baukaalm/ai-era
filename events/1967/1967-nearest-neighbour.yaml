@@ -8,6 +8,8 @@ summary: Thomas Cover and Peter Hart prove that classifying a new case by the la
   language systems.
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1109/TIT.1967.1053964
     title: Nearest neighbor pattern classification (IEEE Transactions on Information Theory, 1967)

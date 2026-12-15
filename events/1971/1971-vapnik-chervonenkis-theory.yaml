@@ -10,6 +10,8 @@ summary: Vladimir Vapnik and Alexey Chervonenkis at the Institute of Control Sci
 domains:
   - learning
   - foundations
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1137/1116025
     title: "Vapnik and Chervonenkis: On the Uniform Convergence of Relative Frequencies of Events to

@@ -175,6 +175,8 @@ function fromFeed(event: FeedEvent): TimelineEvent | undefined {
     title: event.title,
     summary: event.summary,
     domains: event.domains,
+    // carried over, so that an edit built from this copy does not drop the event's technologies
+    ...(event.technologies === undefined ? {} : { technologies: event.technologies }),
     sources: event.sources.map((source) => ({
       url: source.url,
       title: source.title,

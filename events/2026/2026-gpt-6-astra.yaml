@@ -9,6 +9,9 @@ summary: OpenAI presents GPT-6 Astra as a generational leap in software engineer
 domains:
   - language
   - policy-safety
+technologies:
+  - language
+  - neural-networks
 sources:
   - url: https://www.theverge.com/ai-artificial-intelligence/989601/openai-gpt-6-astra-release
     title: "The Verge: OpenAI's next big AI model has 'entered the AGI era'"

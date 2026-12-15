@@ -7,6 +7,8 @@ summary: John Bardeen and Walter Brattain, working in William Shockley's group, 
   Nobel Prize in Physics; every later computer is built from transistors.
 domains:
   - hardware
+technologies:
+  - computers-and-chips
 sources:
   - url: https://en.wikipedia.org/wiki/History_of_the_transistor
     title: "Wikipedia: History of the transistor"

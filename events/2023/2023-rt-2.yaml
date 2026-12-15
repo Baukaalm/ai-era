@@ -9,6 +9,10 @@ summary: Google DeepMind presents a model, trained on both web data and recordin
 domains:
   - robotics
   - language
+technologies:
+  - robots
+  - language
+  - ai-agents
 sources:
   - url: https://arxiv.org/abs/2307.15818
     title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control

@@ -10,6 +10,8 @@ summary: Harold Cohen, a British painter who had shown at the Venice Biennale, s
   artmaking.
 domains:
   - arts-media
+technologies:
+  - generative-media
 sources:
   - url: https://whitney.org/exhibitions/harold-cohen-aaron
     title: "Whitney Museum of American Art: Harold Cohen: AARON (2024)"

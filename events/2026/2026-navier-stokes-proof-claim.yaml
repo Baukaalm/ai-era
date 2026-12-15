@@ -10,6 +10,8 @@ summary: OpenAI publishes what it presents as a full proof, found by an unreleas
 domains:
   - foundations
   - science-medicine
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://techcrunch.com/2026/09/08/openai-fought-dirty-on-career-making-math-problem-says-nyu-mathematician/
     title: "TechCrunch: OpenAI fought dirty on career-making math problem, says NYU mathematician"

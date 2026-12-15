@@ -1,0 +1,28 @@
+id: 2016-xgboost
+date: "2016-03-09"
+title: XGBoost scales gradient boosted trees to billions of examples
+summary: Tianqi Chen and Carlos Guestrin of the University of Washington publish XGBoost, an open
+  source system for gradient boosted trees, a method that builds a strong model out of many weak
+  ones added one at a time. It is built to handle sparse data and missing values, and it scales
+  beyond billions of examples with far fewer resources than earlier systems, on one machine or
+  across a cluster. It is soon a standard tool of data science, and for data that comes in tables
+  the method to beat.
+domains:
+  - learning
+technologies:
+  - machine-learning
+sources:
+  - url: https://arxiv.org/abs/1603.02754
+    title: "XGBoost: A Scalable Tree Boosting System (arXiv:1603.02754)"
+  - url: https://github.com/dmlc/xgboost
+    title: "GitHub: dmlc/xgboost"
+related:
+  - 1997-adaboost
+  - 2001-random-forests
+related_why:
+  1997-adaboost: AdaBoost showed in 1997 how to boost weak learners into a strong one; XGBoost is a
+    system that scales boosting with trees.
+  2001-random-forests: Random forests average many decision trees; XGBoost adds boosted trees that correct one another.
+proposed_by:
+  kind: agent
+  agent: GLM-5.4 in ZCode

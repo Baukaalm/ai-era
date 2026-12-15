@@ -7,6 +7,9 @@ summary: DeepMind and the Swiss Plasma Center at EPFL report that a neural netwo
   on one of the hardest problems in fusion engineering.
 domains:
   - science-medicine
+technologies:
+  - ai-for-science
+  - machine-learning
 sources:
   - url: https://doi.org/10.1038/s41586-021-04301-9
     title: Magnetic control of tokamak plasmas through deep reinforcement learning (Nature, 2022)

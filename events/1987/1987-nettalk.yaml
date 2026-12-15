@@ -9,6 +9,9 @@ summary: Terrence Sejnowski and Charles Rosenberg train a small neural network t
 domains:
   - language
   - learning
+technologies:
+  - neural-networks
+  - speech
 sources:
   - url: https://www.complex-systems.com/abstracts/v01_i01_a10/
     title: Parallel Networks that Learn to Pronounce English Text (Complex Systems, 1987)

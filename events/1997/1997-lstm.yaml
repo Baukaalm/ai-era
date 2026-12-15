@@ -8,6 +8,8 @@ summary: Sepp Hochreiter and Jürgen Schmidhuber publish the LSTM, a recurrent n
 domains:
   - learning
   - language
+technologies:
+  - neural-networks
 sources:
   - url: https://doi.org/10.1162/neco.1997.9.8.1735
     title: Long Short-Term Memory (Neural Computation, 1997)

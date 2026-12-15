@@ -28,6 +28,7 @@ export function serializeEvent(event: TimelineEvent): string {
     title: event.title,
     summary: event.summary,
     domains: event.domains,
+    ...(event.technologies === undefined ? {} : { technologies: event.technologies }),
     sources: event.sources.map((source) => ({
       url: source.url,
       title: source.title,

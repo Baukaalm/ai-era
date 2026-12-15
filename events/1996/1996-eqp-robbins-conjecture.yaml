@@ -9,6 +9,8 @@ summary: "EQP, an automated theorem prover written by William McCune at Argonne 
   mathematics is solved by automated reasoning."
 domains:
   - foundations
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://www.cs.unm.edu/~mccune/papers/robbins/
     title: "William McCune: Robbins Algebras Are Boolean (web page, October 1996)"

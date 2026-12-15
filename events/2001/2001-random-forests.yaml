@@ -7,6 +7,8 @@ summary: Leo Breiman shows that averaging many decision trees, each grown on a r
   genomics.
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1023/A:1010933404324
     title: Random Forests (Machine Learning, 2001)

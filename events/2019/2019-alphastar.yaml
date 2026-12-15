@@ -8,6 +8,9 @@ summary: DeepMind's agent plays the real-time strategy game on the public Europe
 domains:
   - learning
   - arts-media
+technologies:
+  - game-ai
+  - neural-networks
 sources:
   - url: https://doi.org/10.1038/s41586-019-1724-z
     title: Grandmaster level in StarCraft II using multi-agent reinforcement learning (Nature, 2019)

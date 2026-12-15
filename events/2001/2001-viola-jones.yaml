@@ -7,6 +7,8 @@ summary: Paul Viola and Michael Jones present a detector that scans an image wit
   is built into nearly every digital camera and phone.
 domains:
   - vision
+technologies:
+  - computer-vision
 sources:
   - url: https://doi.org/10.1109/CVPR.2001.990517
     title: Rapid object detection using a boosted cascade of simple features (CVPR, 2001)

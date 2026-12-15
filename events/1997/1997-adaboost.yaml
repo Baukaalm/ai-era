@@ -7,6 +7,8 @@ summary: Yoav Freund and Robert Schapire show how to combine many weak rules, ea
   tabular data in industry and in machine learning competitions.
 domains:
   - learning
+technologies:
+  - machine-learning
 sources:
   - url: https://doi.org/10.1006/jcss.1997.1504
     title: A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting

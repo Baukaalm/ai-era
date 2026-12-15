@@ -8,6 +8,9 @@ summary: At Stanford, Edward Feigenbaum, Joshua Lederberg, Bruce Buchanan and Ca
 domains:
   - science-medicine
   - foundations
+technologies:
+  - expert-systems
+  - ai-for-science
 sources:
   - url: https://en.wikipedia.org/wiki/Dendral
     title: "Wikipedia: Dendral"

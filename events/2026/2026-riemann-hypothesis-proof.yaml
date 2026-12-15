@@ -10,6 +10,9 @@ summary: Levent Alpöge, a mathematician at Anthropic, releases a proof of the R
 domains:
   - foundations
   - science-medicine
+technologies:
+  - logic-and-reasoning
+  - ai-for-science
 sources:
   - url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
     title: "Lean community blog: Lean verification of the Riemann Hypothesis"

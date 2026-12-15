@@ -8,6 +8,9 @@ summary: Apple announces the iPhone 4S with Siri, an assistant that takes spoken
 domains:
   - language
   - economy-work
+technologies:
+  - speech
+  - language
 sources:
   - url: https://en.wikipedia.org/wiki/Siri
     title: "Wikipedia: Siri"

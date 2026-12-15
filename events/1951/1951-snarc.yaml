@@ -8,6 +8,8 @@ summary: "Marvin Minsky and Dean Edmonds, graduate students at the time, build a
 domains:
   - learning
   - hardware
+technologies:
+  - neural-networks
 sources:
   - url: https://en.wikipedia.org/wiki/Stochastic_Neural_Analog_Reinforcement_Calculator
     title: "Wikipedia: Stochastic Neural Analog Reinforcement Calculator"

@@ -9,6 +9,8 @@ summary: An advanced version of Google DeepMind's Gemini Deep Think solves five 
 domains:
   - foundations
   - science-medicine
+technologies:
+  - logic-and-reasoning
 sources:
   - url: https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
     title: "Google DeepMind: Advanced version of Gemini with Deep Think officially achieves gold-medal

@@ -8,6 +8,10 @@ summary: Google engineers led by Alexander Mordvintsev publish images made by ru
 domains:
   - arts-media
   - vision
+technologies:
+  - generative-media
+  - neural-networks
+  - computer-vision
 sources:
   - url: https://en.wikipedia.org/wiki/DeepDream
     title: "Wikipedia: DeepDream"
