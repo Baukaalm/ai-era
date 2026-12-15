@@ -317,16 +317,25 @@ const structured: JsonLd[] = isHome
           for (const decade of document.querySelectorAll(".decade")) watch.observe(decade);
         });
         // A row of words on a phone is one line that moves sideways, and starts at its first word:
-        // the link of the page itself, marked with aria-current, is brought into view
-        addEventListener("DOMContentLoaded", () => {
+        // the link of the page itself, marked with aria-current, is brought into view. The
+        // stylesheet stands after this script: on a slow line the page is ready before it has
+        // arrived, and the row is still wrapped, as on a wide screen, with no line to move. So the
+        // row starts again as each stylesheet comes in; a row moved since is left where it is.
+        const startRow = () => {
           for (const row of document.querySelectorAll(".domains")) {
             const here = row.querySelector('a[aria-current="page"]');
-            if (!here || row.scrollWidth <= row.clientWidth) continue;
+            if (!here || row.scrollLeft !== 0 || row.scrollWidth <= row.clientWidth) continue;
             const line = row.getBoundingClientRect();
             const link = here.getBoundingClientRect();
             row.scrollTo({
               left: link.left - line.left + row.scrollLeft - (row.clientWidth - link.width) / 2,
             });
+          }
+        };
+        addEventListener("DOMContentLoaded", () => {
+          startRow();
+          for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) {
+            sheet.addEventListener("load", startRow);
           }
         });
         // The time strip, and every lane of the map of technologies, answer the pointer: the

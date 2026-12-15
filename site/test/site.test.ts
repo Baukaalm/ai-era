@@ -1521,6 +1521,11 @@ describe("the technologies map", () => {
     const script = home.querySelector("script:not([src]):not([type])")?.textContent ?? "";
     expect(script).toContain('for (const row of document.querySelectorAll(".domains"))');
     expect(script).toContain("row.querySelector('a[aria-current=\"page\"]')");
+    // the stylesheet stands after the script in the head: on a slow line the page is ready before
+    // it has arrived, and the row is still wrapped. It is read again as each stylesheet comes in,
+    // and a row moved since is left where it is
+    expect(script).toContain('sheet.addEventListener("load", startRow)');
+    expect(script).toContain("row.scrollLeft !== 0");
   });
 
   it("gives the links of the head a line of their own on a phone", async () => {
