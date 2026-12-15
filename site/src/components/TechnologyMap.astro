@@ -6,6 +6,11 @@
 // technology's page, which carries the same events as a list for keyboards and screen readers. The
 // script in Base.astro names the stroke under the pointer, as it does on the strip: it reads `--at`
 // of a stroke, its place on this scale. A stroke of the last two years is dashed.
+// Each lane holds the guides where the eras begin, for a screen that does not show the guides of
+// the whole body (under 56rem they would cross the names, which stand over their lanes there), and
+// under it stand the years of its rule, which a wide screen says under the name, and the text of
+// the list under the map, which a wide screen shows once, below.
+import TechnologyDetails from "./TechnologyDetails.astro";
 import { formatDate } from "../lib/format.ts";
 import { isRecent, mapScale, positionOnMap } from "../lib/scale.ts";
 import { eventHref, technologyHref, type TimelineEntry } from "../lib/timeline.ts";
@@ -25,6 +30,7 @@ const room = (first: string, last: string): string =>
   `calc(${Math.round((at(last) - at(first)) * 100) / 100}% + 1px)`;
 const count = (events: readonly TimelineEntry[]): string =>
   `${String(events.length)} ${events.length === 1 ? "event" : "events"}`;
+const yearOf = (date: string): string => date.slice(0, 4);
 /** Where an era begins, after the first: its guide is stronger than the guides of the round years. */
 const turns = new Set(scale.eras.slice(1).map((era) => era.from));
 /** The round years a guide stands at: fifty apart where little happened, ten, then five. */
@@ -72,7 +78,8 @@ const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(eve
       ))}
     </div>
     <ol class="tmap__lanes">
-      {rows.map(({ technology, events }) => {
+      {rows.map((row) => {
+        const { technology, events } = row;
         const first = events[0]?.event;
         const last = events.at(-1)?.event;
         return (
@@ -91,6 +98,9 @@ const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(eve
               </span>
             </p>
             <div class="tmap__lane" data-lane aria-hidden="true">
+              {[...turns].map((year) => (
+                <span class="tmap__guide tmap__guide--era" style={`left:${place(String(year))}`} />
+              ))}
               {first !== undefined && last !== undefined && (
                 <span
                   class="tmap__span"
@@ -107,6 +117,19 @@ const dashed = rows.some(({ events }) => events.some(({ event }) => isRecent(eve
                   class:list={["strip__tick", { "strip__tick--new": isRecent(event.date) }]}
                 />
               ))}
+            </div>
+            {/* under the lane, the years of its rule: the first at its left, the last at its right.
+                Decoration, like the lane: the text below says them too */}
+            {first !== undefined && last !== undefined && (
+              <p class="tmap__ends" aria-hidden="true">
+                <span style={`--from:${place(first.date)};--room:${room(first.date, last.date)}`}>
+                  <span>{yearOf(first.date)}</span>
+                  {first !== last && <span>{yearOf(last.date)}</span>}
+                </span>
+              </p>
+            )}
+            <div class="tmap__more">
+              <TechnologyDetails row={row} />
             </div>
           </li>
         );

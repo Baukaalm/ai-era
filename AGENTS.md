@@ -50,7 +50,11 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   `technologyRows` in `site/src/lib/technologies.ts`. Its scale is the years of the strip in three
   eras, each drawn to its own (`site/src/lib/scale.ts`): on one line the strokes since 2010, where
   most of them stand, were a few pixels wide. A stroke of the last two years is dashed. The list
-  under the map leads from the first event of each technology to its latest one.
+  under the map leads from the first event of each technology to its latest one. Under 56rem, on a
+  tablet or a phone, the map stands alone: each row carries the text of that list
+  (`TechnologyDetails.astro`) under its lane, with the years of that lane's rule under the lane
+  and only the guides of the eras drawn, since the guides of the whole map would cross the names
+  there.
   `/technologies/<id>/` lists the events of one technology, oldest first. The pages of technologies
   carry no row of domains: a technology's page has the row of technologies in its place
   (`[data-technologies-nav]`), and the map its lanes. The link to the map

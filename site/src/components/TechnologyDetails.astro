@@ -1,0 +1,46 @@
+---
+// The text under the name of a technology: what it is, how many events it has and from when to
+// when, and its line from the first event to the latest one as two links. It stands in the list
+// under the map (pages/technologies/index.astro) and, where the list is not shown, in the row of
+// the map itself (TechnologyMap.astro): written once, so the two cannot drift apart.
+import { eventHref, type TimelineEntry } from "../lib/timeline.ts";
+import { yearsOf, type TechnologyRow } from "../lib/technologies.ts";
+
+interface Props {
+  row: TechnologyRow<TimelineEntry>;
+}
+
+const { row } = Astro.props;
+const { technology, events } = row;
+const first = events[0]?.event;
+const last = events.at(-1)?.event;
+const eventsOf = (count: number): string => `${String(count)} ${count === 1 ? "event" : "events"}`;
+// the year of an event: what the line from the first event of a technology to its latest one names
+const yearOf = (date: string): string => date.slice(0, 4);
+---
+
+<span class="small">
+  {technology.description}{" "}
+  {events.length === 0 ? (
+    "No events yet."
+  ) : (
+    <>
+      {/* the years of the rule: not said where they stand under the lane of the map */}
+      {eventsOf(events.length)}
+      <span class="tindex__when">{`, ${yearsOf(events.map(({ event }) => event))}`}</span>.
+    </>
+  )}
+</span>
+{first !== undefined && last !== undefined && (
+  <span class="tindex__ends small">
+    {first === last ? "Its one event" : "From"} <a href={eventHref(first.id)}>{first.title}</a> (
+    {yearOf(first.date)})
+    {first !== last && (
+      <>
+        {" "}
+        to <a href={eventHref(last.id)}>{last.title}</a> ({yearOf(last.date)})
+      </>
+    )}
+    .
+  </span>
+)}

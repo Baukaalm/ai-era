@@ -422,6 +422,8 @@ const structured: JsonLd[] = isHome
             };
             go.addEventListener("pointerdown", follow);
             go.addEventListener("pointermove", follow);
+            // the browser took the finger to scroll the page: no stroke was chosen, so none is named
+            go.addEventListener("pointercancel", leave);
             go.addEventListener("pointerleave", (event) => {
               if (event.pointerType !== "touch") leave();
             });

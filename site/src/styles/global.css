@@ -578,6 +578,12 @@ main > .strip:first-child {
   opacity: 0.3;
 }
 
+/* in a lane, the guides where the eras begin: shown only where the guides of the body are not, a
+   tablet or a phone (under 56rem, below) */
+.tmap__lane .tmap__guide {
+  display: none;
+}
+
 .tmap__lanes {
   position: relative;
   margin: 0;
@@ -667,6 +673,19 @@ main > .strip:first-child {
   opacity: 0.45;
 }
 
+/* the text of the list under the map, in the row: shown only where the list is not, and on the
+   measure of the site, as in the list */
+.tmap__more {
+  display: none;
+  max-width: var(--measure);
+}
+
+/* under a lane, the years of its rule: of its first stroke at the left, of its last at the right.
+   A tablet or a phone only (under 56rem): a wide screen says them under the name */
+.tmap__ends {
+  display: none;
+}
+
 /* the round years under the lanes, on the width of the lanes */
 .tmap__axis {
   position: relative;
@@ -726,8 +745,9 @@ main > .strip:first-child {
 }
 
 @media (max-width: 56rem) {
-  /* a tablet or a phone has no room for a column of names: the name stands over its lane, the
-     years at its right, and the eras stay in view over the lanes as the map is scrolled */
+  /* a tablet or a phone has no room for a column of names, nor for the map and the list under it:
+     the name stands over its lane, the eras stay in view over the lanes as the map is scrolled,
+     and each row carries the text of the list */
   .tmap {
     --name: 0rem;
     --gap: 0rem;
@@ -738,6 +758,8 @@ main > .strip:first-child {
     top: 0;
     z-index: 2;
     background: var(--bg);
+    /* the rows pass under the eras: a rule closes them */
+    border-bottom: 1px solid var(--line);
   }
 
   .tmap__eras > span {
@@ -749,16 +771,92 @@ main > .strip:first-child {
     display: none;
   }
 
-  .tmap__row {
-    display: block;
-    margin-top: 0.9rem;
+  /* the guides of the body would run through the names, which stand over their lanes here: a
+     lane draws the two where an era begins, the years the eras over it name */
+  .tmap__guides {
+    display: none;
   }
 
-  .tmap__name {
+  .tmap__lane .tmap__guide {
+    display: block;
+  }
+
+  /* the row is an entry of a list, opened by a rule: its link tall enough for a finger, the lane
+     a step under it, the text of the list under that */
+  .tmap__row {
+    display: block;
+    margin-top: 0;
+    padding-bottom: 1rem;
+  }
+
+  .tmap__row + .tmap__row {
+    margin-top: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tmap__name a {
+    display: block;
+    padding: 1.25rem 0 0.25rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* the count and the years are said in the text under the lane */
+  .tmap__name sup,
+  .tmap__name .vh,
+  .tmap__years {
+    display: none;
+  }
+
+  /* the lane is the strokes on their line, a step under the name, with no air over them: the date
+     and the title of the stroke a finger chooses cover the lane while they stand */
+  .tmap__lane {
+    height: 1.5rem;
+  }
+
+  .tmap__lane .strip__label {
+    top: 0;
+    line-height: 1.5rem;
+  }
+
+  /* the years stand under the rule, from its first stroke to its last. A short rule has no room
+     for two years side by side: the second goes under the first. A rule that ends close to the
+     end of its lane keeps its years inside the lane */
+  .tmap__ends {
+    display: block;
+    margin: 0.15rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.1rem;
+    color: var(--mid);
+  }
+
+  .tmap__ends > span {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
+    margin-left: min(var(--from), calc(100% - 4ch));
+    width: var(--room);
+  }
+
+  /* the years are under the lane here: the text under it does not say them again */
+  .tindex__when {
+    display: none;
+  }
+
+  .tmap__more {
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  .tmap__more .small {
+    display: block;
+  }
+
+  /* the list under the map is its text, which the rows carry here */
+  .tindex {
+    display: none;
   }
 
   /* the years under the lanes would collide: the eras over them name the scale */

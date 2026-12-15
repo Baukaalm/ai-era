@@ -1372,12 +1372,28 @@ describe("the technologies map", () => {
     ];
     expect(
       map
-        .querySelectorAll(".tmap__guide")
+        .querySelectorAll(".tmap__guides .tmap__guide")
         .map((guide) => [
           guide.getAttribute("style"),
           guide.classList.contains("tmap__guide--era"),
         ]),
     ).toEqual(years.map((year) => [place(year), year === 1940 || year === 2010]));
+    // every lane holds the two where an era begins, for a screen that does not show the guides of
+    // the body: there the names stand over the lanes, and the guides would run through them
+    for (const row of map.querySelectorAll(".tmap__row")) {
+      expect(
+        row
+          .querySelectorAll(".tmap__lane .tmap__guide")
+          .map((guide) => [
+            guide.getAttribute("style"),
+            guide.classList.contains("tmap__guide--era"),
+          ]),
+        row.getAttribute("data-technology") ?? "",
+      ).toEqual([
+        [place(1940), true],
+        [place(2010), true],
+      ]);
+    }
     expect(
       map
         .querySelectorAll(".tmap__axis span")
@@ -1386,6 +1402,15 @@ describe("the technologies map", () => {
       ...[1800, 1900, 1950, 1970, 1990, 2015, 2020].map((year) => [String(year), place(year)]),
       ["today", "left:100%"],
     ]);
+    // under a lane, the years of its rule: the one event of a lane, and nothing under a lane
+    // without events
+    const ends = lane(map, "neural-networks")?.querySelector(".tmap__ends");
+    expect(text(ends)).toBe("2012");
+    expect(ends?.getAttribute("aria-hidden")).toBe("true");
+    expect(ends?.firstElementChild?.getAttribute("style")).toBe(
+      `--from:${String(at)}%;--room:calc(0% + 1px)`,
+    );
+    expect(lane(map, "robots")?.querySelector(".tmap__ends")).toBeNull();
     // the count is said once to a screen reader: the figure is hidden, the words are not
     const name = lane(map, "neural-networks")?.querySelector(".tmap__name");
     expect(name?.querySelector("sup")?.getAttribute("aria-hidden")).toBe("true");
@@ -1694,6 +1719,58 @@ describe("the technologies map", () => {
     });
   });
 
+  it("carries the text of the list in the row of the map, where the list is not shown: on a phone the map stands alone", async () => {
+    const map = await page(realSite, "technologies");
+    const rows = map.querySelectorAll(".tmap__row");
+    expect(rows.map((row) => row.querySelectorAll(".tmap__more").length)).toEqual(
+      TECHNOLOGIES.map(() => 1),
+    );
+    map.querySelectorAll(".tindex li").forEach((item, index) => {
+      const id = rows[index]?.getAttribute("data-technology") ?? "";
+      const more = rows[index]?.querySelector(".tmap__more");
+      const links = (of: HTMLElement | null | undefined) =>
+        of?.querySelectorAll("a").map((a) => a.getAttribute("href")) ?? [];
+      expect(links(more), id).toEqual(links(item).slice(1));
+      expect(text(more?.querySelector(".small")), id).toBe(text(item.querySelector(".small")));
+      expect(text(more?.querySelector(".tindex__ends")).replace(/\s+/g, " "), id).toBe(
+        text(item.querySelector(".tindex__ends")).replace(/\s+/g, " "),
+      );
+    });
+  });
+
+  it("says under each lane, at the ends of its rule, the year of its first stroke and of its last", async () => {
+    const file = JSON.parse(await read(realSite, "events.json")) as {
+      events: { id: string; date: string; technologies?: string[] }[];
+    };
+    const oldestFirst = [...file.events].sort(
+      (a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
+    );
+    const map = await page(realSite, "technologies");
+    const scale = mapScale(new Date().getUTCFullYear() + 1);
+    for (const row of map.querySelectorAll(".tmap__row")) {
+      const id = row.getAttribute("data-technology") ?? "";
+      const ofTechnology = oldestFirst.filter((event) => event.technologies?.includes(id));
+      const first = ofTechnology[0]?.date.slice(0, 4) ?? "";
+      const last = ofTechnology.at(-1)?.date.slice(0, 4) ?? "";
+      // like the lane, the years are decoration: the sentence under them says them too
+      const ends = row.querySelector(".tmap__ends");
+      expect(ends?.getAttribute("aria-hidden"), id).toBe("true");
+      expect(text(ends), id).toBe(`${first}${last}`);
+      // the same place as the rule of the lane: that of the date, not of its year alone
+      const from = positionOnMap(ofTechnology[0]?.date ?? "", scale);
+      const room =
+        Math.round((positionOnMap(ofTechnology.at(-1)?.date ?? "", scale) - from) * 100) / 100;
+      expect(ends?.firstElementChild?.getAttribute("style"), id).toBe(
+        `--from:${String(from)}%;--room:calc(${String(room)}% + 1px)`,
+      );
+      expect(text(row.querySelector(".tindex__when")), id).toBe(
+        first === last ? `, ${first}` : `, ${first} to ${last}`,
+      );
+      // a sentence ends with a period, with its years and without them
+      expect(text(row.querySelector(".tmap__more .small")), id).toMatch(/\.$/);
+    }
+  });
+
   it("gives the lanes their own rules, on a wide screen and on a phone, and the script that names a stroke", async () => {
     const css = await styles(realSite);
     for (const rule of [
@@ -1730,7 +1807,30 @@ describe("the technologies map", () => {
     expect(narrow).toMatch(/\.tmap\{[^}]*--name:0(?:rem)?/);
     expect(narrow).toMatch(/\.tmap__eras\{[^}]*position:sticky/);
     expect(narrow).toMatch(/\.tmap__row\{[^}]*display:block/);
-    expect(narrow).toMatch(/\.tmap__till\{display:none/);
+    /** The declarations of a rule for a phone, by one of its selectors. The minifier joins the
+     * rules with the same declarations and writes the declarations in their own order. */
+    const phone = (selector: string): string =>
+      [...narrow.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, selectors]) =>
+        selectors?.split(",").includes(selector),
+      )?.[2] ?? "";
+    expect(phone(".tmap__till")).toContain("display:none");
+    // on a phone the guides of the body are not drawn: the names stand over their lanes there, and
+    // the guides would run through them. Each lane draws its own
+    expect(phone(".tmap__guides")).toContain("display:none");
+    expect(phone(".tmap__lane .tmap__guide")).toContain("display:block");
+    // the link of a name is tall enough for a finger, and so is the name of the stroke it chooses
+    expect(phone(".tmap__name a")).toContain("display:block");
+    expect(phone(".tmap__name a")).toContain("padding:1.25rem 0 .25rem");
+    expect(phone(".tmap__lane")).toContain("height:1.5rem");
+    expect(phone(".tmap__lane .strip__label")).toContain("line-height:1.5rem");
+    // a phone has the map alone: its rows carry the text of the list, which is not shown
+    expect(declarations(".tmap__more")).toContain("display:none");
+    expect(phone(".tmap__more")).toContain("display:block");
+    expect(phone(".tindex")).toContain("display:none");
+    // the years of a lane's rule stand under it on a phone, and the text there does not say them again
+    expect(declarations(".tmap__ends")).toContain("display:none");
+    expect(phone(".tmap__ends")).toContain("display:block");
+    expect(phone(".tindex__when")).toContain("display:none");
     // a link of the rows of words is tall enough for a finger
     expect(declarations(".domains a")).toContain("display:inline-block");
     expect(declarations(".domains a")).toContain("padding:.2rem 0");
@@ -1741,5 +1841,7 @@ describe("the technologies map", () => {
       .filter((script) => !script.hasAttribute("src"));
     expect(scripts).toHaveLength(1);
     expect(scripts[0]?.text).toContain('"[data-strip], [data-lane]"');
+    // a finger that scrolls the page from a lane has chosen no stroke: none stays named
+    expect(scripts[0]?.text).toContain('go.addEventListener("pointercancel", leave)');
   });
 });
