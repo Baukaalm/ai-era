@@ -569,6 +569,7 @@ describe("what joined the timeline lately", () => {
       expect(foot.map((link) => [text(link), link.getAttribute("href")])).toEqual(
         expect.arrayContaining([
           ["Recently added", `${BASE}recent/`],
+          ["Anniversaries", `${BASE}anniversaries/`],
           ["feed.xml", `${BASE}feed.xml`],
         ]),
       );
@@ -854,6 +855,7 @@ describe("what an AI agent reads", () => {
   it("offers every page in Markdown at the same address plus index.md", async () => {
     for (const address of [
       "",
+      "anniversaries/",
       "domain/vision/",
       "events/2012-alexnet/",
       "recent/",
@@ -911,6 +913,9 @@ describe("what an AI agent reads", () => {
     expect(llms).toContain("- [The whole timeline](https://eraofai.org/index.md)");
     expect(llms).toContain("- [events.json](https://eraofai.org/events.json)");
     expect(llms).toContain("- [Recently added](https://eraofai.org/recent/index.md)");
+    expect(llms).toContain("- [Round anniversaries](https://eraofai.org/anniversaries/index.md)");
+    // no year of the fixtures stands alone, so none is named
+    expect(llms).not.toContain("Years with a page of their own");
     expect(llms).toContain("https://eraofai.org/feed.xml");
     expect(llms).toContain("- [Propose an event](https://eraofai.org/propose/index.md)");
     expect(llms).toContain(
@@ -949,9 +954,10 @@ describe("a link to the site shared elsewhere", () => {
     const home = await page(fixtureSite, "");
     expect(meta(home, "og:site_name")).toBe("AI Era");
     expect(meta(home, "og:title")).toBe("The timeline of artificial intelligence since 1700");
-    // in a search result there is no site name beside the title: the title says both
+    // in a search result there is no site name beside the title: the title says both, and the
+    // front page is looked for as the history of artificial intelligence
     expect(text(home.querySelector("title"))).toBe(
-      "AI Era · The timeline of artificial intelligence since 1700",
+      "AI Era · History of artificial intelligence: timeline since 1700",
     );
     const inner = await page(fixtureSite, "events/1950-turing-test");
     expect(text(inner.querySelector("title"))).toMatch(/ · AI Era$/);
@@ -968,6 +974,15 @@ describe("a link to the site shared elsewhere", () => {
     );
     expect(meta(event, "og:type")).toBe("article");
     expect(meta(event, "og:url")).toBe("https://eraofai.org/events/1950-turing-test/");
+    // a search result shows the opening of a long paragraph, cut at a whole word; the page has
+    // the paragraph whole
+    const chatgpt = await page(realSite, "/events/2022-chatgpt/");
+    const described = meta(chatgpt, "og:description") ?? "";
+    const summary = text(chatgpt.querySelector(".article__summary"));
+    expect(summary.length).toBeGreaterThan(156);
+    expect(described.length).toBeLessThanOrEqual(156);
+    expect(described.endsWith("…")).toBe(true);
+    expect(summary.startsWith(described.slice(0, -1))).toBe(true);
   });
 
   it("carries a picture of the size it declares", async () => {
@@ -1317,7 +1332,7 @@ describe("the site as a whole", () => {
       entries.map((_, index) => index + 1),
     );
     expect(text(document.querySelector("title"))).toBe(
-      "Robotics: a timeline of artificial intelligence · AI Era",
+      "Robotics: a history of artificial intelligence · AI Era",
     );
     const description = document.querySelector('meta[name="description"]')?.getAttribute("content");
     expect(description).toMatch(
@@ -1359,6 +1374,151 @@ describe("the site as a whole", () => {
         document.querySelector("button[data-theme-switch]")?.hasAttribute("hidden"),
         file,
       ).toBe(true);
+    }
+  });
+});
+
+describe("a year of the timeline", () => {
+  /** The schema.org descriptions of a page, by their type. */
+  const structured = (document: HTMLElement): Map<string, Record<string, unknown>> =>
+    new Map(
+      document
+        .querySelectorAll('script[type="application/ld+json"]')
+        .map((block) => JSON.parse(block.text) as Record<string, unknown>)
+        .map((data) => [String(data["@type"]), data]),
+    );
+  /** The years of a built site that have a page of their own. */
+  const years = async (site: string): Promise<string[]> =>
+    existsSync(path.join(site, "year"))
+      ? (await readdir(path.join(site, "year"))).filter((name) => /^\d{4}$/.test(name)).sort()
+      : [];
+
+  it("gives a page to a year from four events on, and to no other", async () => {
+    // the fixtures hold three events in three years: none of their years stands alone
+    expect(await years(fixtureSite)).toEqual([]);
+    const built = await years(realSite);
+    expect(built.length).toBeGreaterThan(0);
+    for (const year of built) {
+      const document = await page(realSite, `year/${year}`);
+      const entries = document.querySelectorAll("[data-event-of-year]");
+      const links = entries.map(
+        (entry) => `https://eraofai.org/events/${entry.getAttribute("data-event-of-year") ?? ""}/`,
+      );
+      expect(entries.length).toBeGreaterThanOrEqual(4);
+      // the events of that year and no other, oldest first, each leading to its page
+      const dates = entries.map((entry) => entry.querySelector("time")?.getAttribute("datetime"));
+      expect(dates.every((date) => date?.startsWith(year))).toBe(true);
+      expect(dates).toEqual([...dates].sort());
+      expect(entries.map((entry) => entry.querySelector("a")?.getAttribute("href"))).toEqual(
+        links.map((link) => link.replace("https://eraofai.org/", "/")),
+      );
+      expect(text(document.querySelector("title"))).toBe(
+        `${year} in the history of artificial intelligence · AI Era`,
+      );
+      expect(text(document.querySelector("main h1"))).toMatch(
+        new RegExp(`^${year}\\. \\d+ events? in the history of AI\\.$`),
+      );
+      // the way back into the list, to the year itself
+      expect(document.querySelector(".strip__note a")?.getAttribute("href")).toBe(
+        `${BASE}#${year}`,
+      );
+      // what a search engine reads is the list the page shows
+      const list = structured(document).get("CollectionPage");
+      expect(list).toMatchObject({ name: `${year} in the history of artificial intelligence` });
+      expect(
+        (list?.mainEntity as { itemListElement: { url: string }[] }).itemListElement.map(
+          (item) => item.url,
+        ),
+      ).toEqual(links);
+      // and the same in Markdown
+      const twin = await readFile(path.join(realSite, "year", year, "index.md"), "utf8");
+      expect(twin.startsWith(`# ${year} in the history of artificial intelligence\n`)).toBe(true);
+      expect(
+        twin.split("\n").filter((line) => line.startsWith("- ") && line.includes("/events/")),
+      ).toHaveLength(entries.length);
+    }
+    // named for agents, and in the sitemap
+    expect(await readFile(path.join(realSite, "llms.txt"), "utf8")).toContain(
+      "- Years with a page of their own: [",
+    );
+    expect(await readFile(path.join(realSite, "sitemap.xml"), "utf8")).toContain(
+      `<loc>https://eraofai.org/year/${built[0] ?? ""}/</loc>`,
+    );
+  });
+
+  it("carries in the sitemap the day a page's events last changed", async () => {
+    const sitemap = await readFile(path.join(realSite, "sitemap.xml"), "utf8");
+    const day = "<lastmod>\\d{4}-\\d\\d-\\d\\d</lastmod></url>";
+    expect(sitemap).toMatch(new RegExp(`<url><loc>https://eraofai\\.org/</loc>${day}`));
+    expect(sitemap).toMatch(
+      new RegExp(`<url><loc>https://eraofai\\.org/events/2017-transformer/</loc>${day}`),
+    );
+    // a page that is new with every build has no day of its own
+    for (const route of ["anniversaries/", "recent/", "propose/"]) {
+      expect(sitemap).toContain(`<url><loc>https://eraofai.org/${route}</loc></url>`);
+    }
+  });
+});
+
+describe("round anniversaries", () => {
+  it("list every fifth anniversary of the next twelve months, dated as its event is", async () => {
+    for (const site of [fixtureSite, realSite]) {
+      const document = await page(site, "/anniversaries/");
+      // the twelve months the page counts are the years of its title
+      const counted = text(document.querySelector("title")).match(/history: (\d{4})–(\d{4})/);
+      expect(counted).not.toBeNull();
+      const list = document.querySelector("[data-anniversaries]");
+      if (list === null) {
+        // whether one of three events has one depends on the day of the build
+        expect(text(document.querySelector("main h1"))).toBe(
+          "Round anniversaries. None in the next twelve months.",
+        );
+        expect(document.querySelector("[data-empty]")).not.toBeNull();
+        continue;
+      }
+      const from = list.getAttribute("data-from") ?? "";
+      const till = list.getAttribute("data-till") ?? "";
+      expect([from.slice(0, 4), till.slice(0, 4)]).toEqual([counted?.[1], counted?.[2]]);
+      const { events } = JSON.parse(await readFile(path.join(site, "events.json"), "utf8")) as {
+        events: { id: string; date: string }[];
+      };
+      const dated = new Map(events.map(({ id, date }) => [id, date]));
+      const entries = list.querySelectorAll("[data-anniversary]");
+      expect(entries.length).toBeGreaterThan(0);
+      for (const entry of entries) {
+        const id = entry.getAttribute("data-anniversary") ?? "";
+        const years = Number(entry.getAttribute("data-years"));
+        const date = entry.querySelector("time")?.getAttribute("datetime") ?? "";
+        const event = dated.get(id);
+        expect(years > 0 && years % 5 === 0).toBe(true);
+        expect(Number(date.slice(0, 4)) - Number(event?.slice(0, 4))).toBe(years);
+        // the anniversary keeps the precision of the event's date and falls in the time
+        expect(date.length).toBe(event?.length);
+        expect(from.slice(0, date.length) <= date && date <= till.slice(0, date.length)).toBe(true);
+        // a year alone counts from the day that year begins
+        if (date.length === 4) expect(`${date}-01-01` >= from).toBe(true);
+        expect(entry.querySelector("a")?.getAttribute("href")).toBe(`${BASE}events/${id}/`);
+      }
+      expect(text(document.querySelector("main h1"))).toBe(
+        `Round anniversaries. ${String(entries.length)} in the next twelve months.`,
+      );
+    }
+  });
+
+  it("say the same in Markdown", async () => {
+    for (const site of [fixtureSite, realSite]) {
+      const twin = await readFile(path.join(site, "anniversaries/index.md"), "utf8");
+      expect(twin.startsWith("# Round anniversaries in AI history\n")).toBe(true);
+      expect(twin).toContain("- This page in HTML: https://eraofai.org/anniversaries/");
+      const shown = (await page(site, "/anniversaries/")).querySelectorAll("[data-anniversary]");
+      const lines = twin.split("\n").filter((line) => / years? since .+: \[/.test(line));
+      expect(lines).toHaveLength(shown.length);
+      for (const line of lines) {
+        // the date of the anniversary, the years, the date of the event, its title and its fields
+        expect(line).toMatch(
+          /^- (?:\d{4}|[A-Z][a-z]+ \d{4}|\d{1,2} [A-Z][a-z]+ \d{4}): \d+ years? since .+: .+\]\(https:\/\/eraofai\.org\/events\/.+\/index\.md\) \([^)]*\)$/,
+        );
+      }
     }
   });
 });
@@ -1523,9 +1683,10 @@ describe("the technologies map", () => {
     expect(vision.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
       "Machines that find and read what is in an image. 1 event from 2012 on the AI Era timeline, each with its sources.",
     );
-    expect(text(vision.querySelector("title"))).toBe(
-      "Computer vision: a timeline of artificial intelligence · AI Era",
-    );
+    expect(text(vision.querySelector("title"))).toBe("History of computer vision · AI Era");
+    // a label that alone would read as something else: the title names the technology
+    const speech = await page(fixtureSite, "technologies/speech");
+    expect(text(speech.querySelector("title"))).toBe("History of speech technology · AI Era");
   });
 
   it("keeps the fields in reach on a technology's page, and the map free of the row it draws", async () => {

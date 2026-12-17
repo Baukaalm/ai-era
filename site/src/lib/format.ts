@@ -81,3 +81,15 @@ export function positionOnScale(date: string, from: number, to: number): number 
   const fraction = (decimalYear(date) - from) / (to - from);
   return Math.round(Math.min(1, Math.max(0, fraction)) * 10000) / 100;
 }
+
+/**
+ * The opening of a paragraph for a search result to show under a title: the paragraph whole where
+ * it fits in `limit` characters, else its first `limit` cut back to a whole word and marked with an
+ * ellipsis. A search result rewrites a description longer than its own line.
+ */
+export function lead(paragraph: string, limit = 155): string {
+  if (paragraph.length <= limit) return paragraph;
+  const cut = paragraph.slice(0, limit);
+  const space = cut.lastIndexOf(" ");
+  return `${space > 0 ? cut.slice(0, space) : cut.trimEnd()}…`;
+}

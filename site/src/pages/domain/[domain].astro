@@ -3,6 +3,7 @@ import { DOMAINS } from "@ai-era/schema";
 
 import Timeline from "../../components/Timeline.astro";
 import Base from "../../layouts/Base.astro";
+import { domainTitle } from "../../lib/structured.ts";
 import { getTimeline, proposeHref } from "../../lib/timeline.ts";
 
 // one page per domain, including domains that have no events yet
@@ -23,7 +24,7 @@ const span =
 ---
 
 <Base
-  title={`${domain.label}: a timeline of artificial intelligence`}
+  title={domainTitle(domain)}
   description={`${domain.description} ${span}`}
   currentDomain={domain.id}
 >

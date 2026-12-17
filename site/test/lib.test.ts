@@ -1,6 +1,7 @@
 import { TECHNOLOGIES, type TechnologyId, type TimelineEvent } from "@ai-era/schema";
 import { describe, expect, it } from "vitest";
 
+import { anniversaries, isRound } from "../src/lib/anniversaries.ts";
 import {
   centuryLabel,
   decadeOf,
@@ -8,12 +9,15 @@ import {
   formatDate,
   groupByDecade,
   hostOf,
+  lead,
   positionOnScale,
 } from "../src/lib/format.ts";
-import { describeProvenance, parseAddLog } from "../src/lib/provenance.ts";
+import { describeProvenance, parseAddLog, parseChangeLog } from "../src/lib/provenance.ts";
 import { atomFeed, groupByDay, recentlyAdded } from "../src/lib/recent.ts";
 import { MAP_ERAS, isRecent, mapScale, positionOnMap } from "../src/lib/scale.ts";
+import { domainTitle, technologyTitle } from "../src/lib/structured.ts";
 import { technologyRows, yearsOf } from "../src/lib/technologies.ts";
+import { yearPages, yearTitle } from "../src/lib/year.ts";
 
 describe("formatDate", () => {
   it("follows the precision of the date", () => {
@@ -322,5 +326,139 @@ describe("the rows of the technologies map", () => {
     expect(yearsOf(dates("search-and-planning"), "–")).toBe("1956–1971");
     expect(yearsOf(dates("language"))).toBe("2022");
     expect(yearsOf([])).toBeUndefined();
+  });
+});
+
+describe("lead", () => {
+  it("gives a paragraph that fits whole and cuts a longer one at its last whole word", () => {
+    expect(lead("A short paragraph.")).toBe("A short paragraph.");
+    const paragraph = "One two three four five six seven eight nine ten eleven twelve.";
+    expect(lead(paragraph, 30)).toBe("One two three four five six…");
+    // by default as long as a search result shows
+    expect(lead("word ".repeat(100))).toHaveLength(155);
+  });
+});
+
+/** An event of the timeline as the pages read it: under `event`, as `getTimeline` gives it. */
+const entry = (id: string, date: string): { event: TimelineEvent } => ({
+  event: {
+    id,
+    date,
+    title: id,
+    summary: "An event of the timeline, long enough to be one.",
+    domains: ["foundations"],
+    sources: [{ url: "https://example.org", title: "A source" }],
+    related: [],
+    proposed_by: { kind: "human" },
+  },
+});
+
+describe("the pages of years", () => {
+  it("give a year a page from four events on, with its events in the order of the timeline", () => {
+    const pages = yearPages([
+      entry("1956-a", "1956"),
+      entry("1956-b", "1956-05"),
+      entry("2012-a", "2012-09-30"),
+      entry("2025-a", "2025-01"),
+      entry("2025-b", "2025-02"),
+      entry("2025-c", "2025-03"),
+      entry("2025-d", "2025-04"),
+      entry("2025-e", "2025-05"),
+    ]);
+    expect(pages.map(({ year }) => year)).toEqual(["2025"]);
+    expect(pages[0]?.events.map(({ id }) => id)).toEqual([
+      "2025-a",
+      "2025-b",
+      "2025-c",
+      "2025-d",
+      "2025-e",
+    ]);
+    expect(yearTitle("2026")).toBe("2026 in the history of artificial intelligence");
+  });
+});
+
+describe("round anniversaries", () => {
+  it("come every five years", () => {
+    expect([0, 1, 4, 5, 10, 15, 70].map(isRound)).toEqual([
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+    ]);
+  });
+
+  it("fall in the twelve months from a day, dated as their event is", () => {
+    const found = anniversaries(
+      [
+        entry("2022-chatgpt", "2022-11-30"),
+        entry("2017-transformer", "2017-06-12"),
+        entry("2012-alexnet", "2012-09-30"),
+        entry("2007-cuda", "2007-03"),
+        // ninety years in 2027, a year that begins in the time
+        entry("1937-shannon-switching-circuits", "1937"),
+        // seventy years in 2026, the year under way: a year alone counts from its first day
+        entry("1956-dartmouth-workshop", "1956"),
+        // ten years in March 2026, which is over
+        entry("2016-alphago-lee-sedol", "2016-03"),
+        // a year old on the day of the build, which is not round
+        entry("2026-the-day-before", "2026-12-17"),
+      ],
+      new Date(Date.UTC(2026, 11, 18)),
+    );
+    expect(found.from).toBe("2026-12-18");
+    expect(found.till).toBe("2027-12-17");
+    expect(found.anniversaries.map(({ date, years }) => [date, years])).toEqual([
+      ["2027", 90],
+      ["2027-03", 20],
+      ["2027-06-12", 10],
+      ["2027-09-30", 15],
+      ["2027-11-30", 5],
+    ]);
+  });
+
+  it("give 29 February an anniversary only in a year that has that day", () => {
+    const leap = entry("2000-leap-day", "2000-02-29");
+    // 25 years in 2025, a year without that day
+    expect(anniversaries([leap], new Date(Date.UTC(2025, 1, 1))).anniversaries).toEqual([]);
+    expect(
+      anniversaries([leap], new Date(Date.UTC(2040, 1, 1))).anniversaries.map(({ date }) => date),
+    ).toEqual(["2040-02-29"]);
+  });
+});
+
+describe("parseChangeLog", () => {
+  it("keeps the newest commit that names a file", () => {
+    // the output of `git log --name-only --format=%x00%cI`, newest commit first
+    const log = [
+      "\u00002026-12-14T01:00:00+05:00",
+      "events/2026/a.yaml",
+      "events/2026/b.yaml",
+      "\u00002026-12-12T01:00:00+05:00",
+      "events/2026/a.yaml",
+    ].join("\n");
+    expect(parseChangeLog(log)).toEqual(
+      new Map([
+        ["events/2026/a.yaml", "2026-12-14T01:00:00+05:00"],
+        ["events/2026/b.yaml", "2026-12-14T01:00:00+05:00"],
+      ]),
+    );
+    expect(parseChangeLog("")).toEqual(new Map());
+  });
+});
+
+describe("the titles of pages", () => {
+  it("name a field and a technology as the history of what they are", () => {
+    const part = (id: string, label: string) => ({ id, label, description: "" });
+    expect(domainTitle(part("robotics", "Robotics"))).toBe(
+      "Robotics: a history of artificial intelligence",
+    );
+    expect(technologyTitle(part("computer-vision", "Computer vision"))).toBe(
+      "History of computer vision",
+    );
+    // a label that alone would read as something else
+    expect(technologyTitle(part("speech", "Speech"))).toBe("History of speech technology");
   });
 });

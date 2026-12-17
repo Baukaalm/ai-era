@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { formatDate, hostOf } from "../../lib/format.ts";
+import { formatDate, hostOf, lead } from "../../lib/format.ts";
 import {
   discussUrl,
   discussionsSearchUrl,
@@ -44,7 +44,8 @@ const howItGotHere = [
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<Base title={event.title} description={event.summary} currentEvent={event.id}>
+{/* The paragraph whole on the page; a search result gets its opening, in the length it shows */}
+<Base title={event.title} description={lead(event.summary)} currentEvent={event.id}>
   <article class="article" data-event={event.id}>
     <div class="article__side">
       <p><time class="article__date" datetime={event.date}>{formatDate(event.date)}</time></p>

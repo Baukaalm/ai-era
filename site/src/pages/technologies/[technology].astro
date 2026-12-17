@@ -3,6 +3,7 @@ import { TECHNOLOGIES } from "@ai-era/schema";
 
 import Timeline from "../../components/Timeline.astro";
 import Base from "../../layouts/Base.astro";
+import { technologyTitle } from "../../lib/structured.ts";
 import { getTimeline, proposeHref } from "../../lib/timeline.ts";
 import { yearsOf } from "../../lib/technologies.ts";
 
@@ -28,7 +29,7 @@ const described =
 ---
 
 <Base
-  title={`${technology.label}: a timeline of artificial intelligence`}
+  title={technologyTitle(technology)}
   description={`${technology.description} ${described}`}
   currentTechnology={technology.id}
 >

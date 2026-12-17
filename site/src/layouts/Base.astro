@@ -18,6 +18,7 @@ import {
   describeSite,
   describeTechnologies,
   describeTechnology,
+  describeYear,
   serializeJsonLd,
   type JsonLd,
   type Site,
@@ -28,6 +29,7 @@ import {
   REPOSITORY_URL,
   SITE_DESCRIPTION,
   addresses,
+  anniversariesHref,
   domainHref,
   feedHref,
   getAdded,
@@ -58,6 +60,8 @@ interface Props {
   isPropose?: boolean;
   /** The technology page being shown: marked in the row of technologies, its events lit on the strip. */
   currentTechnology?: TechnologyId;
+  /** The page of one year: its list of events is read by a search engine. */
+  currentYear?: string;
   /** The 404 page: it has no address of its own and stays out of search engines. */
   notFound?: boolean;
 }
@@ -89,6 +93,7 @@ const {
   isTechnologies = false,
   isPropose = false,
   currentTechnology,
+  currentYear,
   notFound = false,
 } = Astro.props;
 const timeline = await getTimeline();
@@ -125,6 +130,9 @@ const lit =
           .filter(({ event }) => event.domains.includes(currentDomain))
           .map(({ event }) => event.id),
       );
+/** What the front page is called in a tab and in a search result: looked for as the history of
+ * artificial intelligence and as its timeline, so it says both. */
+const HOME_TITLE = "AI Era · History of artificial intelligence: timeline since 1700";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const card = new URL(href(CARD.file), Astro.site).href;
 // in a link preview the site's name is shown beside the title, so the title does not repeat it
@@ -134,9 +142,10 @@ const shareTitle = isHome ? "The timeline of artificial intelligence since 1700"
 // An event's title carries its year too: the year is half of what an event is looked for by.
 const year = here?.date.slice(0, 4);
 const dated = year === undefined || title.includes(year) ? title : `${title} (${year})`;
-const pageTitle = isHome ? `AI Era · ${shareTitle}` : `${dated} · AI Era`;
+const pageTitle = isHome ? HOME_TITLE : `${dated} · AI Era`;
 // What a search engine reads beside the page: the site and its open dataset on the front page, an
-// article with its sources on an event's page, a list of events on a domain's page.
+// article with its sources on an event's page, a list of events on a domain's, a technology's or
+// a year's page, a list of technologies on the map.
 const site: Site = {
   front: addresses(Astro.site).site,
   repository: REPOSITORY_URL,
@@ -145,30 +154,35 @@ const site: Site = {
 };
 const shownDomain = DOMAINS.find((domain) => domain.id === currentDomain);
 const shownTechnology = technologies.find(({ technology }) => technology.id === currentTechnology);
-// What a search engine reads beside the page: the site and its open dataset on the front page, an
-// article with its sources on an event's page, a list of events on a domain's or a technology's
-// page, a list of technologies on the map.
 const structured: JsonLd[] = isHome
   ? describeSite(site, new Date().getUTCFullYear())
   : hereEntry !== undefined
     ? describeEvent(site, hereEntry.event, await getAdded(hereEntry.file))
-    : shownDomain !== undefined
-      ? describeDomain(
+    : currentYear === undefined
+      ? shownDomain === undefined
+        ? isTechnologies
+          ? describeTechnologies(site, technologies)
+          : shownTechnology === undefined
+            ? []
+            : describeTechnology(
+                site,
+                shownTechnology.technology,
+                shownTechnology.events.map(({ event }) => event),
+              )
+        : describeDomain(
+            site,
+            shownDomain,
+            timeline
+              .filter(({ event }) => event.domains.includes(shownDomain.id))
+              .map(({ event }) => event),
+          )
+      : describeYear(
           site,
-          shownDomain,
+          currentYear,
           timeline
-            .filter(({ event }) => event.domains.includes(shownDomain.id))
+            .filter(({ event }) => event.date.startsWith(currentYear))
             .map(({ event }) => event),
-        )
-      : isTechnologies
-        ? describeTechnologies(site, technologies)
-        : shownTechnology === undefined
-          ? []
-          : describeTechnology(
-              site,
-              shownTechnology.technology,
-              shownTechnology.events.map(({ event }) => event),
-            );
+        );
 ---
 
 <!doctype html>
@@ -673,6 +687,7 @@ const structured: JsonLd[] = isHome
             Send feedback
           </a>
           <a href={recentHref()}>Recently added</a>
+          <a href={anniversariesHref()}>Anniversaries</a>
           <a href={DISCUSSIONS_URL}>Discussions</a>
           <a href={href("events.json")}>events.json</a>
           <a href={feedHref()}>feed.xml</a>

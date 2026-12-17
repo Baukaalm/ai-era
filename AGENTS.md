@@ -45,6 +45,13 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
 - `/recent/` and `/feed.xml` (Atom) list the last 30 events by the commit that added each file
   (`site/src/lib/recent.ts`, dates from `readAddLog`): they need the full git history, and say so
   in a build without it. `/propose/` and its twin are written from `site/src/lib/propose.ts`.
+- `/anniversaries/` lists the round anniversaries of the twelve months after the day of the build:
+  every fifth year since an event, dated as its sources date it, to a day, a month or a year
+  (`anniversaries` in `site/src/lib/anniversaries.ts`). `/year/<year>/` lists the events of one
+  year from four events on (`yearPages` in `site/src/lib/year.ts`). Both have their Markdown twin
+  and stand in the sitemap; the foot of every page links the anniversaries and llms.txt names both.
+  The sitemap gives a page `lastmod` from the commit that changed the files behind it last
+  (`getLastChanged` in `site/src/lib/timeline.ts`), and leaves the date out without a history.
 - `/technologies/` is the map of technologies: one lane per technology, a stroke per event and a
   rule from the first event to the last, drawn by `site/src/components/TechnologyMap.astro` from
   `technologyRows` in `site/src/lib/technologies.ts`. Its scale is the years of the strip in three
@@ -104,6 +111,11 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   link on the timeline has one; the event's page shows it in the list of related events, and the
   time strip does not (a sentence over the strokes hid the drawing). Optional in the schema: a
   link without a reason is shown as before.
+- A page's `<title>` carries the words it is looked for by: the front page and the pages of fields
+  and technologies name the history of artificial intelligence (`domainTitle`, `technologyTitle` in
+  `site/src/lib/structured.ts`). An event's description is the opening of its paragraph, cut at a
+  whole word to the length a search result shows (`lead` in `site/src/lib/format.ts`); the
+  paragraph stays whole on the page.
 - `technologies` names the one to three lines of development an event belongs to
   (`TECHNOLOGIES` in `packages/schema`): a method, a machine or a system of that kind. An event
   that belongs to none, a law, a novel or a company, leaves the key out. So does an event that only

@@ -72,7 +72,39 @@ export function describeProvenance(
   };
 }
 
+/**
+ * Reads `git log --name-only --format=%x00%cI -- events`. The log runs newest first, so the first
+ * commit that names a file is the one that changed it last.
+ */
+export function parseChangeLog(log: string): Map<string, string> {
+  const byFile = new Map<string, string>();
+  let date: string | undefined;
+  for (const line of log.split("\n")) {
+    const file = line.trim();
+    if (line.startsWith(HEADER)) date = line.slice(1);
+    else if (file !== "" && date !== undefined && !byFile.has(file)) byFile.set(file, date);
+  }
+  return byFile;
+}
+
 const run = promisify(execFile);
+
+/** When each event file last changed, as git wrote it; an empty map where there is no git history. */
+export async function readChangeLog(root: string): Promise<Map<string, string>> {
+  try {
+    const { stdout } = await run(
+      "git",
+      ["log", "--name-only", "--format=%x00%cI", "--", "events"],
+      {
+        cwd: root,
+        maxBuffer: 64 * 1024 * 1024,
+      },
+    );
+    return parseChangeLog(stdout);
+  } catch {
+    return new Map();
+  }
+}
 
 /** The adding commit of every event file, or an empty map where there is no git history. */
 export async function readAddLog(root: string): Promise<Map<string, AddingCommit>> {

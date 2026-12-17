@@ -1436,6 +1436,36 @@ main > .strip:first-child {
   line-height: 1.85;
 }
 
+/* A year of the timeline, and its round anniversaries: a date on the left, the event on the right */
+
+.dates {
+  max-width: var(--measure);
+  margin: 3.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  list-style: none;
+}
+
+.dates li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  padding: 0.65rem 0;
+}
+
+.dates li + li {
+  border-top: 1px solid var(--line);
+}
+
+.dates .small {
+  line-height: 1.85;
+}
+
+/* the years since the event stand between its date and its title */
+.dates--ages li {
+  grid-template-columns: 8.5rem 4.5rem minmax(0, 1fr);
+}
+
 /* How to propose an event: a page of plain text */
 
 .guide {
@@ -1786,6 +1816,7 @@ main > .strip:first-child {
 .tmap__axis span,
 .day__date,
 .day li time,
+.dates time,
 .related time,
 .article__date,
 .sources li::before,
@@ -1863,6 +1894,12 @@ main > .strip:first-child {
 
   /* the date of an event above its title: side by side the title is left half the screen */
   .day li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* the date, and the years since the event, above the title */
+  .dates li,
+  .dates--ages li {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -3,6 +3,7 @@
 import { DOMAINS, FIRST_YEAR, type TimelineEvent } from "@ai-era/schema";
 
 import type { TechnologyRow } from "./technologies.ts";
+import { yearTitle } from "./year.ts";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -29,6 +30,23 @@ interface Part {
   id: string;
   label: string;
   description: string;
+}
+
+/** The title of a domain's page: "Robotics: a history of artificial intelligence". */
+export function domainTitle(domain: Part): string {
+  return `${domain.label}: a history of artificial intelligence`;
+}
+
+/**
+ * How a technology is named in the title of its page where its label alone would read as something
+ * else: speech here is a technology, not the faculty of speaking.
+ */
+const NAMED_IN_TITLE: Readonly<Record<string, string>> = { speech: "speech technology" };
+
+/** The title of a technology's page: "History of computer vision". */
+export function technologyTitle(technology: Part): string {
+  const label = NAMED_IN_TITLE[technology.id] ?? technology.label;
+  return `History of ${label.charAt(0).toLowerCase()}${label.slice(1)}`;
 }
 
 export const TECHNOLOGIES_TITLE = "Technologies: when each appeared, 1700 to today";
@@ -130,10 +148,11 @@ export function describeEvent(site: Site, event: TimelineEvent, added?: string):
   ];
 }
 
-/** A page that lists events, oldest first, under the name of a part of the timeline. */
+/** A page that lists events, oldest first, under the title the page carries. */
 function collection(
   site: Site,
-  part: Part,
+  name: string,
+  description: string,
   url: string,
   events: readonly TimelineEvent[],
   trail: readonly { name: string; url: string }[],
@@ -142,8 +161,8 @@ function collection(
     {
       "@context": CONTEXT,
       "@type": "CollectionPage",
-      name: `${part.label}: a timeline of artificial intelligence`,
-      description: part.description,
+      name,
+      description,
       url,
       inLanguage: "en",
       isPartOf: website(site),
@@ -169,7 +188,9 @@ export function describeDomain(
   events: readonly TimelineEvent[],
 ): JsonLd[] {
   const url = domainUrl(site, domain.id);
-  return collection(site, domain, url, events, [{ name: domain.label, url }]);
+  return collection(site, domainTitle(domain), domain.description, url, events, [
+    { name: domain.label, url },
+  ]);
 }
 
 /** The page of one technology: a list of its events, oldest first. */
@@ -179,10 +200,24 @@ export function describeTechnology(
   events: readonly TimelineEvent[],
 ): JsonLd[] {
   const url = technologyUrl(site, technology.id);
-  return collection(site, technology, url, events, [
+  return collection(site, technologyTitle(technology), technology.description, url, events, [
     { name: "Technologies", url: technologiesUrl(site) },
     { name: technology.label, url },
   ]);
+}
+
+/** The page of one year: a list of its events, oldest first. */
+export function describeYear(site: Site, year: string, events: readonly TimelineEvent[]): JsonLd[] {
+  const url = `${site.front}year/${year}/`;
+  const count = `${String(events.length)} ${events.length === 1 ? "event" : "events"}`;
+  return collection(
+    site,
+    yearTitle(year),
+    `${count} of ${year} on the AI Era timeline, each with its sources.`,
+    url,
+    events,
+    [{ name: year, url }],
+  );
 }
 
 /** The map of technologies: a list of the technologies, in the order of the map. */

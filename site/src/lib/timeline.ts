@@ -12,11 +12,28 @@ import type { Addresses } from "./markdown.ts";
 import {
   describeProvenance,
   readAddLog,
+  readChangeLog,
   type AddingCommit,
   type Provenance,
 } from "./provenance.ts";
 import { recentlyAdded, type Addition } from "./recent.ts";
 import { technologyRows, type TechnologyRow } from "./technologies.ts";
+import { yearPages, type YearPage } from "./year.ts";
+
+/** The years with a page of their own, oldest first. */
+export async function getYearPages(): Promise<YearPage[]> {
+  return yearPages(await getTimeline());
+}
+
+/** The page of one year of the timeline. */
+export function yearPageHref(year: string): string {
+  return href(`year/${year}/`);
+}
+
+/** The round anniversaries of the twelve months after the day of the build. */
+export function anniversariesHref(): string {
+  return href("anniversaries/");
+}
 
 export const REPOSITORY = "Baukaalm/ai-era";
 export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
@@ -128,6 +145,20 @@ function getAddLog(): Promise<Map<string, AddingCommit>> {
 /** When an event's file joined the repository, as git wrote it; nothing in a build without history. */
 export async function getAdded(file: string): Promise<string | undefined> {
   const date = (await getAddLog()).get(file)?.date;
+  return date === undefined || Number.isNaN(Date.parse(date)) ? undefined : date;
+}
+
+let changeLog: Promise<Map<string, string>> | undefined;
+
+/** The commit that changed each event file last; read from git once for the whole build. */
+function getChangeLog(): Promise<Map<string, string>> {
+  changeLog ??= readChangeLog(eventsRoot());
+  return changeLog;
+}
+
+/** The day an event's file last changed, "2026-12-14"; nothing in a build without history. */
+export async function getLastChanged(file: string): Promise<string | undefined> {
+  const date = (await getChangeLog()).get(file)?.slice(0, 10);
   return date === undefined || Number.isNaN(Date.parse(date)) ? undefined : date;
 }
 

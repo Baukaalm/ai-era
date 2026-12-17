@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/format.ts";
+import { eventHref, getYearPages, yearHref, yearPageHref } from "../../lib/timeline.ts";
+import { yearTitle } from "../../lib/year.ts";
+
+// one page for a year with at least YEAR_PAGE_MIN_EVENTS events
+export async function getStaticPaths() {
+  return (await getYearPages()).map(({ year, events }) => ({
+    params: { year },
+    props: { year, events },
+  }));
+}
+
+const { year, events } = Astro.props;
+// the years before and after this one that have a page too
+const pages = await getYearPages();
+const here = pages.findIndex((page) => page.year === year);
+const before = pages[here - 1]?.year;
+const after = pages[here + 1]?.year;
+const count = `${String(events.length)} ${events.length === 1 ? "event" : "events"}`;
+---
+
+<Base
+  title={yearTitle(year)}
+  description={`${count} of ${year} on the AI Era timeline, each with its sources.`}
+  litEvents={events.map(({ id }) => id)}
+  currentYear={year}
+>
+  {/* the pattern of the front page: the year in the size of a statement, what it holds beside it */}
+  <h1 class="statement" slot="statement">
+    {year}. <span class="statement--plain">{count} in the history of AI.</span>
+  </h1>
+  {/* the way into the list, to the year itself: a reader who came from a search engine has no "back" */}
+  <p class="strip__note" slot="strip-note">
+    <a href={yearHref(year)}>{year} in the whole timeline</a>
+  </p>
+  <ol class="dates" data-year={year}>
+    {events.map((event) => (
+      <li data-event-of-year={event.id}>
+        <time class="small" datetime={event.date}>
+          {formatDate(event.date)}
+        </time>
+        <a href={eventHref(event.id)}>{event.title}</a>
+      </li>
+    ))}
+  </ol>
+  {(before !== undefined || after !== undefined) && (
+    <nav class="neighbours" aria-label="Years with a page of their own">
+      <div>
+        {before !== undefined && (
+          <a href={yearPageHref(before)} rel="prev">
+            <span class="small">← {before}</span>
+            <span class="neighbours__title">{yearTitle(before)}</span>
+          </a>
+        )}
+      </div>
+      <div class="neighbours__next">
+        {after !== undefined && (
+          <a href={yearPageHref(after)} rel="next">
+            <span class="small">{after} →</span>
+            <span class="neighbours__title">{yearTitle(after)}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</Base>

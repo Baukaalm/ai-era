@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { anniversaries } from "../lib/anniversaries.ts";
+import { formatDate } from "../lib/format.ts";
+import { eventHref, getTimeline } from "../lib/timeline.ts";
+
+// counted from the day of the build: the page is new with every build, like the end of the strip
+const { from, till, anniversaries: list } = anniversaries(await getTimeline(), new Date());
+const count = `${String(list.length)} ${list.length === 1 ? "anniversary" : "anniversaries"}`;
+---
+
+<Base
+  title={`Round anniversaries in AI history: ${from.slice(0, 4)}–${till.slice(0, 4)}`}
+  description={`${count} of the AI Era timeline in the twelve months from ${formatDate(from)}, each with its sources.`}
+  litEvents={list.map(({ event }) => event.id)}
+>
+  <h1 class="statement" slot="statement">
+    Round anniversaries.{" "}
+    <span class="statement--plain">
+      {list.length === 0
+        ? "None in the next twelve months."
+        : `${String(list.length)} in the next twelve months.`}
+    </span>
+  </h1>
+  <p class="strip__note" slot="strip-note">
+    From {formatDate(from)} to {formatDate(till)}, every five years since an event. An event whose
+    day is not recorded keeps the month or the year its sources state.
+  </p>
+  {list.length === 0 ? (
+    <div class="empty" data-empty>
+      <p>No round anniversary falls in the next twelve months.</p>
+    </div>
+  ) : (
+    <ol class="dates dates--ages" data-anniversaries data-from={from} data-till={till}>
+      {list.map(({ event, years, date }) => (
+        <li data-anniversary={event.id} data-years={String(years)}>
+          <time class="small" datetime={date}>
+            {formatDate(date)}
+          </time>
+          <span class="small">
+            {String(years)} {years === 1 ? "year" : "years"}
+          </span>
+          <a href={eventHref(event.id)}>{event.title}</a>
+        </li>
+      ))}
+    </ol>
+  )}
+</Base>

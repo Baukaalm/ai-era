@@ -14,6 +14,8 @@ import type { Way } from "./propose.ts";
 import { soleProposer } from "./provenance.ts";
 import type { Day } from "./recent.ts";
 import type { TechnologyRow } from "./technologies.ts";
+import { yearTitle, type YearPage } from "./year.ts";
+import type { Anniversaries } from "./anniversaries.ts";
 
 /** Addresses the Markdown points at. `site` is the front page, ending in a slash. */
 export interface Addresses {
@@ -230,6 +232,52 @@ export function recentMarkdown(days: readonly Day[], { site }: Addresses): strin
   ].join("\n");
 }
 
+/** /year/<year>/: the events of one year. */
+export function yearMarkdown({ year, events }: YearPage, { site }: Addresses): string {
+  const count = `${String(events.length)} ${events.length === 1 ? "event" : "events"}`;
+  return [
+    `# ${escapeMarkdown(yearTitle(year))}`,
+    "",
+    `> ${count} of ${year} on the AI Era timeline. Every line links to the event in Markdown, with its paragraph and its sources.`,
+    "",
+    ...events.map((event) => eventLine(event, site)),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${site}year/${year}/`,
+    `- ${link("The whole timeline", markdownUrl(site))}`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
+/** /anniversaries/: the round anniversaries of the twelve months after the day of the build. */
+export function anniversariesMarkdown(
+  { from, till, anniversaries }: Anniversaries,
+  { site }: Addresses,
+): string {
+  const count = `${String(anniversaries.length)} ${anniversaries.length === 1 ? "anniversary" : "anniversaries"}`;
+  return [
+    "# Round anniversaries in AI history",
+    "",
+    `> ${count} of the AI Era timeline in the twelve months from ${formatDate(from)} to ${formatDate(till)}, every five years since an event.`,
+    "",
+    "An event is dated by the day, the month or the year its sources state, and so is its anniversary. Counted on the day this copy of the site was built.",
+    "",
+    ...anniversaries.map(
+      ({ event, years, date }) =>
+        `- ${formatDate(date)}: ${String(years)} ${years === 1 ? "year" : "years"} since ${eventLine(event, site).slice(2)}`,
+    ),
+    "",
+    "---",
+    "",
+    `- This page in HTML: ${site}anniversaries/`,
+    `- ${link("The whole timeline", markdownUrl(site))}`,
+    `- Data under ${FEED_LICENSE}.`,
+    "",
+  ].join("\n");
+}
+
 /** /technologies/: every technology with its events in order. `classified` is how many of `total` events belong to one. */
 export function technologiesMarkdown<Item>(
   rows: readonly TechnologyRow<Item>[],
@@ -299,11 +347,12 @@ export function proposeMarkdown({ needs, ways, review }: ProposePage, { site }: 
   ].join("\n");
 }
 
-/** /llms.txt: where an agent should start, in the llmstxt.org form. */
+/** /llms.txt: where an agent should start, in the llmstxt.org form. `years` are the years with a page of their own. */
 export function llmsText(
   events: readonly TimelineEvent[],
   description: string,
   { site, repository }: Addresses,
+  years: readonly YearPage[],
 ): string {
   const counts = new Map<DomainId, number>();
   for (const event of events) {
@@ -329,6 +378,12 @@ export function llmsText(
     `- ${link("The whole timeline", markdownUrl(site))}: every event, one line each, oldest first`,
     `- ${link("events.json", `${site}events.json`)}: every event with its paragraph and sources in one file`,
     `- ${link("Recently added", markdownUrl(`${site}recent/`))}: the last events to join the timeline, newest first; the same as an Atom feed at ${site}feed.xml`,
+    `- ${link("Round anniversaries", markdownUrl(`${site}anniversaries/`))}: every fifth anniversary of an event in the twelve months after the day of the build`,
+    ...(years.length === 0
+      ? []
+      : [
+          `- Years with a page of their own: ${years.map(({ year }) => link(year, markdownUrl(`${site}year/${year}/`))).join(", ")}`,
+        ]),
     "",
     "## Fields",
     "",
