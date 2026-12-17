@@ -16,6 +16,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2210.03629
     title: "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)"
+    primary: true
   - url: https://react-lm.github.io
     title: ReAct project site, with code
 related:

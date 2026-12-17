@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://doi.org/10.1112/plms/s2-42.1.230
     title: On Computable Numbers, with an Application to the Entscheidungsproblem
+    primary: true
   - url: https://en.wikipedia.org/wiki/Turing_machine
     title: "Wikipedia: Turing machine"
 proposed_by:

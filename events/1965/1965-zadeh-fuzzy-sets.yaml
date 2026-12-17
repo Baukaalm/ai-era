@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1016/S0019-9958(65)90241-X
     title: Fuzzy sets (Information and Control, 1965)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Fuzzy_set
     title: "Wikipedia: Fuzzy set"
 proposed_by:

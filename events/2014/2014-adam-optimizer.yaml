@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1412.6980
     title: "Adam: A Method for Stochastic Optimization (arXiv:1412.6980)"
+    primary: true
 related:
   - 1986-backpropagation
 related_why:

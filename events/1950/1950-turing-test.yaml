@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://doi.org/10.1093/mind/LIX.236.433
     title: Computing Machinery and Intelligence (Mind, 1950)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence
     title: "Wikipedia: Computing Machinery and Intelligence"
 related:

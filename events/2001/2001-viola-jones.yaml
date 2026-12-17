@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1109/CVPR.2001.990517
     title: Rapid object detection using a boosted cascade of simple features (CVPR, 2001)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Viola%E2%80%93Jones_object_detection_framework
     title: "Wikipedia: Viola–Jones object detection framework"
 related:

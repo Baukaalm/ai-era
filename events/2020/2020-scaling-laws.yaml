@@ -17,6 +17,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2001.08361
     title: Scaling Laws for Neural Language Models (arXiv:2001.08361)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Neural_scaling_law
     title: "Wikipedia: Neural scaling law"
 related:

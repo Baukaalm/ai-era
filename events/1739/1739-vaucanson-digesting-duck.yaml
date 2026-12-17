@@ -11,6 +11,10 @@ domains:
 technologies:
   - robots
 sources:
+  - url: https://gallica.bnf.fr/ark:/12148/bpt6k1511726m
+    title: "Vaucanson: Le Mécanisme du flûteur automate, avec la description d'un canard artificiel
+      (Paris, 1738), BnF scan"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Digesting_Duck
     title: "Wikipedia: Digesting Duck"
   - url: https://en.wikipedia.org/wiki/Jacques_de_Vaucanson

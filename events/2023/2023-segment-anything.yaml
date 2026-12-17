@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2304.02643
     title: Segment Anything (arXiv:2304.02643)
+    primary: true
   - url: https://github.com/facebookresearch/segment-anything
     title: "GitHub: facebookresearch/segment-anything"
 related:

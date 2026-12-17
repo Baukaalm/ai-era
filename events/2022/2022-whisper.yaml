@@ -17,6 +17,7 @@ sources:
     title: "OpenAI: Introducing Whisper"
   - url: https://arxiv.org/abs/2212.04356
     title: Robust Speech Recognition via Large-Scale Weak Supervision (arXiv:2212.04356)
+    primary: true
 related:
   - 2012-deep-speech-recognition
   - 2017-transformer

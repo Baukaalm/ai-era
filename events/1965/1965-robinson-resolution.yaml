@@ -15,6 +15,7 @@ sources:
   - url: https://doi.org/10.1145/321250.321253
     title: "J. A. Robinson: A Machine-Oriented Logic Based on the Resolution Principle (Journal of the
       ACM, 1965)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Resolution_(logic)
     title: "Wikipedia: Resolution (logic)"
   - url: https://en.wikipedia.org/wiki/John_Alan_Robinson

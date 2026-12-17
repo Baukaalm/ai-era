@@ -9,6 +9,10 @@ domains:
   - economy-work
   - policy-safety
 sources:
+  - url: https://api.parliament.uk/historic-hansard/lords/1812/feb/27/frame-work-bill
+    title: "Hansard: House of Lords debate on the Frame Work Bill, 27 February 1812, with Byron's first
+      speech"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Luddite
     title: "Wikipedia: Luddite"
   - url: https://en.wikipedia.org/wiki/Destruction_of_Stocking_Frames,_etc._Act_1812

@@ -18,6 +18,7 @@ sources:
   - url: https://doi.org/10.1080/14786445008521796
     title: "Claude E. Shannon: Programming a Computer for Playing Chess (Philosophical Magazine, March
       1950)"
+    primary: true
   - url: https://www.computerhistory.org/chess/doc-431614f453dde/
     title: "Computer History Museum: Programming a Computer for Playing Chess (scan of the paper)"
   - url: https://en.wikipedia.org/wiki/Shannon_number

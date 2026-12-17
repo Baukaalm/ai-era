@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/nature24270
     title: Mastering the game of Go without human knowledge (Nature, 2017)
+    primary: true
   - url: https://en.wikipedia.org/wiki/AlphaGo_Zero
     title: "Wikipedia: AlphaGo Zero"
 related:

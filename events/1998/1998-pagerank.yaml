@@ -11,6 +11,7 @@ sources:
   - url: https://doi.org/10.1016/S0169-7552(98)00110-X
     title: The anatomy of a large-scale hypertextual Web search engine (Computer Networks and ISDN
       Systems, 1998)
+    primary: true
   - url: https://en.wikipedia.org/wiki/PageRank
     title: "Wikipedia: PageRank"
 related:

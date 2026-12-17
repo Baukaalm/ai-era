@@ -17,6 +17,7 @@ sources:
   - url: https://doi.org/10.1001/jama.1979.03300120033020
     title: "Antimicrobial Selection by a Computer: A Blinded Evaluation by Infectious Diseases Experts
       (JAMA, 1979)"
+    primary: true
 related:
   - 1965-dendral
 related_why:

@@ -15,6 +15,7 @@ sources:
   - url: https://arxiv.org/abs/1112.6209
     title: Building High-level Features Using Large Scale Unsupervised Learning (arXiv:1112.6209, posted
       29 December 2011)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Google_Brain
     title: "Wikipedia: Google Brain"
 related:

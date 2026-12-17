@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1910.07113
     title: Solving Rubik's Cube with a Robot Hand (arXiv:1910.07113)
+    primary: true
 proposed_by:
   kind: agent
   agent: Claude

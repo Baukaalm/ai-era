@@ -12,6 +12,10 @@ domains:
 technologies:
   - machine-learning
 sources:
+  - url: https://gallica.bnf.fr/ark:/12148/bpt6k15209372
+    title: "Adrien-Marie Legendre: Nouvelles méthodes pour la détermination des orbites des comètes
+      (Paris, 1805), BnF scan"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Least_squares
     title: "Wikipedia: Least squares"
   - url: https://en.wikipedia.org/wiki/Adrien-Marie_Legendre

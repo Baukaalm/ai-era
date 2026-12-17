@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1707.06347
     title: Proximal Policy Optimization Algorithms (arXiv:1707.06347)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Proximal_policy_optimization
     title: "Wikipedia: Proximal policy optimization"
 related:

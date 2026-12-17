@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1145/203330.203343
     title: Temporal difference learning and TD-Gammon (Communications of the ACM, 1995)
+    primary: true
   - url: https://en.wikipedia.org/wiki/TD-Gammon
     title: "Wikipedia: TD-Gammon"
 related:

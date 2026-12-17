@@ -16,6 +16,7 @@ sources:
   - url: https://doi.org/10.1137/1116025
     title: "Vapnik and Chervonenkis: On the Uniform Convergence of Relative Frequencies of Events to
       Their Probabilities (Theory of Probability and Its Applications, 1971)"
+    primary: true
   - url: https://fi.edu/en/awards/laureates/vladimir-vapnik
     title: "The Franklin Institute: Vladimir Vapnik, 2012 Benjamin Franklin Medal in Computer and
       Cognitive Science"

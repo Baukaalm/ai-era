@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/nature21056
     title: Dermatologist-level classification of skin cancer with deep neural networks (Nature, 2017)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare
     title: "Wikipedia: Artificial intelligence in healthcare"
 related:

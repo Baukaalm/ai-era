@@ -8,6 +8,10 @@ summary: Eight years after Jacob Bernoulli's death, his book on the art of conje
 domains:
   - foundations
 sources:
+  - url: https://library.si.edu/digital-library/book/jacobibernoulli00bern
+    title: "Jacob Bernoulli: Ars Conjectandi, opus posthumum (Basel, Thurneysen brothers, 1713),
+      Smithsonian Libraries scan"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Ars_Conjectandi
     title: "Wikipedia: Ars Conjectandi"
   - url: https://en.wikipedia.org/wiki/Law_of_large_numbers

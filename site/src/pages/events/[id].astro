@@ -92,6 +92,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
                 {source.title}
               </a>
               <span class="small">
+                {/* the thing itself, told from an account of it */}
+                {source.primary === true && <span data-primary-source>{"Primary source · "}</span>}
                 {hostOf(source.url)}
                 {source.archive_url && (
                   <>

@@ -15,6 +15,7 @@ sources:
   - url: https://doi.org/10.1147/rd.33.0210
     title: Some Studies in Machine Learning Using the Game of Checkers (IBM Journal of Research and
       Development, 1959)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)
     title: "Wikipedia: Arthur Samuel (computer scientist)"
 related:

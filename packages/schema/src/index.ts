@@ -9,6 +9,7 @@ export {
   eventIdSchema,
   eventSchema,
   eventYear,
+  hasPrimarySource,
   parseEvent,
   proposedBySchema,
   sourceSchema,

@@ -13,6 +13,10 @@ technologies:
   - logic-and-reasoning
   - language
 sources:
+  - url: https://museum.ipsj.or.jp/en/computer/other/0002.html
+    title: "IPSJ Computer Museum: Start of the 5th Generation Computer Project for Knowledge-Based
+      Information Processing (1982)"
+    primary: true
   - url: https://doi.org/10.1145/358172.358179
     title: "The fifth generation project: a trip report (Communications of the ACM, 1983)"
   - url: https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems

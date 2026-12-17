@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     title: Regulation (EU) 2024/1689 (Official Journal of the European Union)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Artificial_Intelligence_Act
     title: "Wikipedia: Artificial Intelligence Act"
 proposed_by:

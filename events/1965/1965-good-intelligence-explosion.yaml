@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://doi.org/10.1016/S0065-2458(08)60418-0
     title: Speculations Concerning the First Ultraintelligent Machine (Advances in Computers, 1966)
+    primary: true
   - url: https://en.wikipedia.org/wiki/I._J._Good
     title: "Wikipedia: I. J. Good"
 related:

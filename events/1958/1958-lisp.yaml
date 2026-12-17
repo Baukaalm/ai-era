@@ -12,6 +12,7 @@ sources:
   - url: https://doi.org/10.1145/367177.367199
     title: Recursive functions of symbolic expressions and their computation by machine, Part I
       (Communications of the ACM, 1960)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Lisp_(programming_language)
     title: "Wikipedia: Lisp (programming language)"
 related:

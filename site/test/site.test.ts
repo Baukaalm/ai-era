@@ -835,6 +835,7 @@ describe("events.json", () => {
         {
           url: "https://doi.org/10.1093/mind/LIX.236.433",
           title: "Computing Machinery and Intelligence",
+          primary: true,
         },
       ],
       related: ["1956-dartmouth-workshop"],
@@ -1056,18 +1057,19 @@ describe("the site as a whole", () => {
   it("says what an event is and who proposes and reviews it under the heading, before the strip", async () => {
     const home = await page(realSite, "/");
     const promise = home.querySelector("main h1 + p.promise");
-    // two lines in one paragraph: what the site holds, then who proposes and who reviews. The years
-    // are in the heading above, so they are not said again here
+    // two lines in one paragraph: what the site is, then who proposes and who reviews. The years
+    // are said again here, although the heading above has them: the owner asked for this line back
+    // after the copy audit replaced it
     const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
     expect(rest).toEqual([]);
     expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
-      "An open timeline of artificial intelligence: every event has a date, a paragraph and its sources.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today.",
       "People and AI agents propose new ones, and a person opens the sources before anything is published.",
     ]);
     // where the screen is too narrow for a line each, the break is taken away and the paragraph reads
     // on, with a space between the two sentences
     expect(text(promise).replace(/\s+/g, " ")).toBe(
-      "An open timeline of artificial intelligence: every event has a date, a paragraph and its sources. People and AI agents propose new ones, and a person opens the sources before anything is published.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today. People and AI agents propose new ones, and a person opens the sources before anything is published.",
     );
     // the footer says the same in its own words. The promise names who reviews: a person, as the
     // README does, until a community does
@@ -1090,10 +1092,11 @@ describe("the site as a whole", () => {
     const years = feed.events.map((event) => Number(event.date.slice(0, 4)));
     const before1800 = years.filter((year) => year < 1800).length;
     const since2000 = years.filter((year) => year >= 2000).length;
+    const count = (number: number) => `${String(number)} ${number === 1 ? "event" : "events"}`;
     const note = home.querySelector(".strip__scale + p.strip__note");
     expect(text(note).replace(/\s+/g, " ")).toMatch(
       new RegExp(
-        `^One stroke per event: ${String(before1800)} before 1800, ${String(since2000)} since 2000\\. Last added on \\d{1,2} \\w+ \\d{4} ?\\.$`,
+        `^${count(before1800)} before 1800\\. ${count(since2000)} since 2000\\. Last added on \\d{1,2} \\w+ \\d{4} ?\\.$`,
       ),
     );
     const event = await page(realSite, "/events/1950-turing-test/");
@@ -2087,5 +2090,50 @@ describe("the technologies map", () => {
     expect(scripts[0]?.text).toContain('"[data-strip], [data-lane]"');
     // a finger that scrolls the page from a lane has chosen no stroke: none stays named
     expect(scripts[0]?.text).toContain('go.addEventListener("pointercancel", leave)');
+  });
+});
+
+describe("a primary source", () => {
+  it("is marked on the event's page and in its Markdown twin; an account of it is not", async () => {
+    const event = await page(fixtureSite, "events/1950-turing-test");
+    expect(event.querySelectorAll("[data-primary-source]")).toHaveLength(1);
+    expect(text(event.querySelector(".sources li .small"))).toBe("Primary source · doi.org");
+    expect(
+      (await page(fixtureSite, "events/1956-dartmouth-workshop")).querySelector(
+        "[data-primary-source]",
+      ),
+    ).toBeNull();
+    expect(
+      await readFile(path.join(fixtureSite, "events/1950-turing-test/index.md"), "utf8"),
+    ).toContain(
+      "1. [Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433), primary source",
+    );
+  });
+
+  it("is counted on the page of proposal, in HTML and in Markdown, and not on the front page", async () => {
+    const propose = await page(fixtureSite, "propose");
+    expect(propose.querySelectorAll("[data-propose] section h2").map(text)).toEqual([
+      "What an event needs",
+      "Sources",
+      "How to send it",
+    ]);
+    expect(text(propose.querySelector("[data-source-progress]"))).toBe(
+      "1 of 3 events on the timeline cite a primary source: the paper, the patent, the law or the announcement itself. Adding a primary source to one of the other 2 is the smallest useful change, sent by any of the ways below.",
+    );
+    expect(propose.querySelector("section [id='sources']")).not.toBeNull();
+    expect(await readFile(path.join(fixtureSite, "propose/index.md"), "utf8")).toContain(
+      "## Sources\n\n1 of 3 events on the timeline cite a primary source",
+    );
+    // the count stands where it explains how to add a source, not on the front page
+    expect((await page(fixtureSite, "")).querySelector("[data-primary-sources]")).toBeNull();
+    expect((await page(realSite, "/")).textContent ?? "").not.toContain("cite a primary source");
+  });
+
+  it("travels in events.json, for an agent to sort by", async () => {
+    const data = JSON.parse(await readFile(path.join(fixtureSite, "events.json"), "utf8")) as {
+      events: { id: string; sources: { primary?: boolean }[] }[];
+    };
+    const turing = data.events.find((event) => event.id === "1950-turing-test");
+    expect(turing?.sources[0]?.primary).toBe(true);
   });
 });

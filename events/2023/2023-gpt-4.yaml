@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2303.08774
     title: GPT-4 Technical Report (arXiv:2303.08774)
+    primary: true
   - url: https://en.wikipedia.org/wiki/GPT-4
     title: "Wikipedia: GPT-4"
 related:

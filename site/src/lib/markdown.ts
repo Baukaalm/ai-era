@@ -153,8 +153,9 @@ export function eventMarkdown(
     .map((domain) => link(labelOf(domain), markdownUrl(domainUrl(site, domain))))
     .join(", ");
   const sources = event.sources.map((source, index) => {
+    const primary = source.primary === true ? ", primary source" : "";
     const archived = source.archive_url ? `, archived copy: ${source.archive_url}` : "";
-    return `${String(index + 1)}. ${link(source.title, source.url)}${archived}`;
+    return `${String(index + 1)}. ${link(source.title, source.url)}${primary}${archived}`;
   });
   const neighbours = [
     previous && `- Before: ${eventLine(previous, site).slice(2)}`,
@@ -322,10 +323,15 @@ export interface ProposePage {
   needs: readonly string[];
   ways: readonly Way[];
   review: string;
+  /** How many events rest on a primary source, and what adding one is worth. */
+  sources: string;
 }
 
 /** /propose/: what an event needs and every way to send one. */
-export function proposeMarkdown({ needs, ways, review }: ProposePage, { site }: Addresses): string {
+export function proposeMarkdown(
+  { needs, ways, review, sources }: ProposePage,
+  { site }: Addresses,
+): string {
   return [
     "# Propose an event",
     "",
@@ -334,6 +340,10 @@ export function proposeMarkdown({ needs, ways, review }: ProposePage, { site }: 
     "## What an event needs",
     "",
     ...needs.map((need) => `- ${need}`),
+    "",
+    "## Sources",
+    "",
+    sources,
     "",
     "## How to send it",
     "",

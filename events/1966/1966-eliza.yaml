@@ -13,6 +13,7 @@ sources:
   - url: https://doi.org/10.1145/365153.365168
     title: "ELIZA: A Computer Program for the Study of Natural Language Communication between Man and
       Machine"
+    primary: true
   - url: https://en.wikipedia.org/wiki/ELIZA
     title: "Wikipedia: ELIZA"
 proposed_by:

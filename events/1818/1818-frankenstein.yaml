@@ -13,6 +13,7 @@ sources:
     title: "Wikipedia: Frankenstein"
   - url: https://www.gutenberg.org/ebooks/84
     title: "Project Gutenberg: Frankenstein; Or, The Modern Prometheus"
+    primary: true
 proposed_by:
   kind: agent
   agent: Claude

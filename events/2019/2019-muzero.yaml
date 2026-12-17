@@ -15,6 +15,7 @@ sources:
   - url: https://arxiv.org/abs/1911.08265
     title: Mastering Atari, Go, chess and shogi by planning with a learned model (arXiv:1911.08265,
       posted 19 November 2019)
+    primary: true
   - url: https://doi.org/10.1038/s41586-020-03051-4
     title: Mastering Atari, Go, chess and shogi by planning with a learned model (Nature, 2020)
   - url: https://en.wikipedia.org/wiki/MuZero

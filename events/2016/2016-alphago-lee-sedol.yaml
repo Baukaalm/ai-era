@@ -13,6 +13,10 @@ technologies:
   - game-ai
   - neural-networks
 sources:
+  - url: https://blog.google/innovation-and-ai/products/alphagos-ultimate-challenge/
+    title: "Google blog, Demis Hassabis: AlphaGo's ultimate challenge, a five-game match against Lee
+      Sedol (8 March 2016, updated with each game's result)"
+    primary: true
   - url: https://doi.org/10.1038/nature16961
     title: Mastering the game of Go with deep neural networks and tree search (Nature, 2016)
   - url: https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol

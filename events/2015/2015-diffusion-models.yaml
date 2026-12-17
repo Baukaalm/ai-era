@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1503.03585
     title: Deep Unsupervised Learning using Nonequilibrium Thermodynamics (arXiv:1503.03585)
+    primary: true
   - url: https://arxiv.org/abs/2006.11239
     title: Denoising Diffusion Probabilistic Models (arXiv:2006.11239)
 proposed_by:

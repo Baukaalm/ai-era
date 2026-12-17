@@ -7,6 +7,7 @@ domains:
 sources:
   - url: https://doi.org/10.1093/mind/LIX.236.433
     title: Computing Machinery and Intelligence
+    primary: true
 related:
   - 1956-dartmouth-workshop
 related_why:

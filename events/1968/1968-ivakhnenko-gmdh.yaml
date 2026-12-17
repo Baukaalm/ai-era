@@ -15,6 +15,7 @@ sources:
   - url: https://doi.org/10.1109/TSMC.1971.4308320
     title: "Ivakhnenko: Polynomial Theory of Complex Systems (IEEE Transactions on Systems, Man, and
       Cybernetics, 1971)"
+    primary: true
   - url: https://arxiv.org/abs/1404.7828
     title: "Schmidhuber: Deep Learning in Neural Networks: An Overview (Neural Networks, 2015), section
       5.3"

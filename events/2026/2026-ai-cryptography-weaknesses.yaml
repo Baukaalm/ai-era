@@ -13,6 +13,7 @@ domains:
 sources:
   - url: https://www.anthropic.com/news/joint-statement-cryptography
     title: "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+    primary: true
   - url: https://www.bankinfosecurity.com/openai-anthropic-uncover-cryptographic-weaknesses-a-33630
     title: "BankInfoSecurity: OpenAI, Anthropic uncover cryptographic weaknesses"
 related:

@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1126/science.1165620
     title: The Automation of Science (Science, 2009)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Robot_Scientist
     title: "Wikipedia: Robot Scientist"
 related:

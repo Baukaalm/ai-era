@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1162/neco.1997.9.8.1735
     title: Long Short-Term Memory (Neural Computation, 1997)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Long_short-term_memory
     title: "Wikipedia: Long short-term memory"
 related:

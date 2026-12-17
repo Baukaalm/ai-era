@@ -1,13 +1,21 @@
 ---
+import { hasPrimarySource } from "@ai-era/schema";
+
 import Base from "../layouts/Base.astro";
-import { NEEDS, REVIEW, waysToPropose } from "../lib/propose.ts";
-import { FEEDBACK_EMAIL, PROPOSE_URL, REPOSITORY_URL, href } from "../lib/timeline.ts";
+import { NEEDS, REVIEW, sourceProgress, waysToPropose } from "../lib/propose.ts";
+import { FEEDBACK_EMAIL, PROPOSE_URL, REPOSITORY_URL, getTimeline, href } from "../lib/timeline.ts";
 
 const ways = waysToPropose({
   form: PROPOSE_URL,
   repository: REPOSITORY_URL,
   email: FEEDBACK_EMAIL,
 });
+// how many events rest on the thing itself, counted on the day of the build
+const entries = await getTimeline();
+const sources = sourceProgress(
+  entries.filter(({ event }) => hasPrimarySource(event)).length,
+  entries.length,
+);
 ---
 
 <Base
@@ -27,6 +35,10 @@ const ways = waysToPropose({
           <li>{need}</li>
         ))}
       </ul>
+    </section>
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p data-source-progress>{sources}</p>
     </section>
     <section aria-labelledby="ways">
       <h2 id="ways">How to send it</h2>

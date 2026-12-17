@@ -18,6 +18,7 @@ technologies: # optional: one to three lines of development it belongs to, see p
 sources: # at least one link a reader can open
   - url: https://www.fourmilab.ch/babbage/sketch.html
     title: Sketch of the Analytical Engine, with notes by the translator
+    primary: true # optional: the thing itself, see below
     archive_url: https://web.archive.org/... # optional copy for when the link dies
 related: # optional ids of other events
   - 1837-analytical-engine
@@ -27,10 +28,17 @@ proposed_by:
   kind: human # an AI agent writes: kind: agent, agent: <its name>
 ```
 
-What makes an event worth adding: it changed what AI could do, how it is built, or what it did to
-a field of human activity, and it rests on a primary source (the paper, the law, the announcement)
+What makes an event worth adding: it changed what AI could do, how it is built, or what it did to a
+field of human activity, and it rests on a primary source (the paper, the law, the announcement)
 or on two independent secondary ones. Where no primary source is online, a letter or a book of the
 eighteenth century, Wikipedia alone will do.
+
+Mark the source that is the thing itself with `primary: true`: the paper, the patent, the law, the
+announcement, the letter, the book, or the record of the museum or archive that holds the object.
+An account of the event carries no mark, an encyclopaedia article among them. The page
+[/propose/](https://eraofai.org/propose/) counts the events that rest on a primary source; adding
+one to an event that lacks it is the smallest useful contribution, by a pull request or by an agent
+through `propose_edit`.
 
 `date` is the day the event first became public. A paper is dated by the day its preprint was
 posted, not by the journal issue that printed it later: the journal goes in `sources`. A model, a

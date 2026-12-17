@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1016/j.cell.2020.01.021
     title: A Deep Learning Approach to Antibiotic Discovery (Cell, 2020)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Halicin
     title: "Wikipedia: Halicin"
 proposed_by:

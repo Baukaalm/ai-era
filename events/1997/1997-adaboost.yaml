@@ -13,6 +13,7 @@ sources:
   - url: https://doi.org/10.1006/jcss.1997.1504
     title: A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting
       (Journal of Computer and System Sciences, 1997)
+    primary: true
   - url: https://en.wikipedia.org/wiki/AdaBoost
     title: "Wikipedia: AdaBoost"
 proposed_by:

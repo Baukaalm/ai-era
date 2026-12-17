@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1406.2661
     title: Generative Adversarial Networks (arXiv:1406.2661)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Generative_adversarial_network
     title: "Wikipedia: Generative adversarial network"
 proposed_by:

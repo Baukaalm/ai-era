@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://doi.org/10.1017/S0140525X00005756
     title: Minds, brains, and programs (Behavioral and Brain Sciences, 1980)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Chinese_room
     title: "Wikipedia: Chinese room"
 related:

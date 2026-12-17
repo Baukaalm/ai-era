@@ -16,6 +16,7 @@ sources:
     title: "William McCune: Robbins Algebras Are Boolean (web page, October 1996)"
   - url: https://doi.org/10.1023/A:1005843212881
     title: "William McCune: Solution of the Robbins Problem (Journal of Automated Reasoning, 1997)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Robbins_algebra
     title: "Wikipedia: Robbins algebra"
 related:

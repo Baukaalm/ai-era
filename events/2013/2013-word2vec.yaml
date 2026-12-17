@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1301.3781
     title: Efficient Estimation of Word Representations in Vector Space (arXiv:1301.3781)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Word2vec
     title: "Wikipedia: Word2vec"
 related:

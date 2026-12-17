@@ -12,6 +12,10 @@ technologies:
   - expert-systems
   - ai-for-science
 sources:
+  - url: https://ntrs.nasa.gov/api/citations/19650003557/downloads/19650003557.pdf
+    title: "Joshua Lederberg: DENDRAL-64, a system for computer construction, enumeration and notation
+      of organic molecules as tree structures and cyclic graphs (NASA CR-57029)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Dendral
     title: "Wikipedia: Dendral"
   - url: https://en.wikipedia.org/wiki/Expert_system

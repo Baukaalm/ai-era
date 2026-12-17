@@ -11,6 +11,10 @@ domains:
 technologies:
   - language
 sources:
+  - url: https://web.stanford.edu/class/psych205/papers/Chomsky-1957.pdf
+    title: "Noam Chomsky: Syntactic Structures (Mouton, 1957), scan of the first edition, Stanford
+      University"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Syntactic_Structures
     title: "Wikipedia: Syntactic Structures"
   - url: https://en.wikipedia.org/wiki/Chomsky_hierarchy

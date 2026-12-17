@@ -12,6 +12,9 @@ technologies:
   - neural-networks
   - language
 sources:
+  - url: https://openai.com/index/better-language-models/
+    title: "OpenAI: Better language models and their implications (14 February 2019)"
+    primary: true
   - url: https://arxiv.org/abs/1908.09203
     title: Release Strategies and the Social Impacts of Language Models (arXiv:1908.09203)
   - url: https://en.wikipedia.org/wiki/GPT-2

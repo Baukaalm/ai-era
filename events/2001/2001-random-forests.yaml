@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1023/A:1010933404324
     title: Random Forests (Machine Learning, 2001)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Random_forest
     title: "Wikipedia: Random forest"
 proposed_by:

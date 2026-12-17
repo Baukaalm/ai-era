@@ -10,6 +10,10 @@ domains:
 technologies:
   - game-ai
 sources:
+  - url: http://games.cs.ualberta.ca/matches/1994/Boston
+    title: "University of Alberta Chinook project: 1994 Man vs. Machine World Championship, Boston,
+      August 1994"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Chinook_(computer_program)
     title: "Wikipedia: Chinook (computer program)"
   - url: https://doi.org/10.1126/science.1144079

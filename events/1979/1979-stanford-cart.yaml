@@ -13,6 +13,10 @@ technologies:
   - self-driving
   - computer-vision
 sources:
+  - url: https://ri.cmu.edu/publications/obstacle-avoidance-and-navigation-in-the-real-world-by-a-seeing-robot-rover/
+    title: "Hans Moravec: Obstacle avoidance and navigation in the real world by a seeing robot rover
+      (Stanford AI Memo AIM-340, 1980)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Hans_Moravec
     title: "Wikipedia: Hans Moravec"
   - url: https://en.wikipedia.org/wiki/History_of_self-driving_cars

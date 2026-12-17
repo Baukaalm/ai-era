@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { eventFilePath, parseEventYaml, serializeEvent } from "./index.ts";
+import { eventFilePath, hasPrimarySource, parseEventYaml, serializeEvent } from "./index.ts";
 import { formatProblem, loadEvents, type FileProblem } from "./node.ts";
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "test-fixtures");
@@ -249,6 +249,46 @@ describe("the reason of a link", () => {
     );
     expect(long.ok).toBe(false);
     if (!long.ok) expect(long.problems[0]?.field).toBe("related_why.1950-turing-test");
+  });
+});
+
+describe("a primary source", () => {
+  const event = (source: string): string =>
+    [
+      "id: 1956-dartmouth-workshop",
+      'date: "1956"',
+      "title: The Dartmouth workshop names the field",
+      "summary: Ten researchers spend a summer at Dartmouth College and give the field its name.",
+      "domains:",
+      "  - foundations",
+      "sources:",
+      "  - url: https://example.org/dartmouth",
+      "    title: A proposal",
+      source,
+      "proposed_by:",
+      "  kind: human",
+      "",
+    ].join("\n");
+
+  it("is marked with primary: true, and nothing else is taken for the mark", () => {
+    const marked = parseEventYaml(event("    primary: true"));
+    if (!marked.ok) throw new Error(JSON.stringify(marked.problems));
+    expect(hasPrimarySource(marked.event)).toBe(true);
+    const unmarked = parseEventYaml(event(""));
+    if (!unmarked.ok) throw new Error(JSON.stringify(unmarked.problems));
+    expect(hasPrimarySource(unmarked.event)).toBe(false);
+    const refused = parseEventYaml(event("    primary: false"));
+    expect(refused.ok).toBe(false);
+    if (!refused.ok) expect(refused.problems[0]?.field).toBe("sources.0.primary");
+  });
+
+  it("is written back last in its source, and only a source that has it", () => {
+    const marked = parseEventYaml(event("    primary: true"));
+    if (!marked.ok) throw new Error(JSON.stringify(marked.problems));
+    expect(serializeEvent(marked.event)).toContain("    title: A proposal\n    primary: true\n");
+    const unmarked = parseEventYaml(event(""));
+    if (!unmarked.ok) throw new Error(JSON.stringify(unmarked.problems));
+    expect(serializeEvent(unmarked.event)).not.toContain("primary");
   });
 });
 

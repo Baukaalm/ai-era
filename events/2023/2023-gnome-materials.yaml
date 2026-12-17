@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/s41586-023-06735-9
     title: Scaling deep learning for materials discovery (Nature, 2023)
+    primary: true
   - url: https://doi.org/10.1038/s41586-023-06734-w
     title: An autonomous laboratory for the accelerated synthesis of inorganic materials (Nature, 2023)
 related:

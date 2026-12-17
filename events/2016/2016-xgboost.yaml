@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1603.02754
     title: "XGBoost: A Scalable Tree Boosting System (arXiv:1603.02754)"
+    primary: true
   - url: https://github.com/dmlc/xgboost
     title: "GitHub: dmlc/xgboost"
 related:

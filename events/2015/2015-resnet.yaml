@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1512.03385
     title: Deep Residual Learning for Image Recognition (arXiv:1512.03385)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Residual_neural_network
     title: "Wikipedia: Residual neural network"
   - url: https://people.csail.mit.edu/kaiming/ilsvrc15/ilsvrc2015_deep_residual_learning_kaiminghe.pdf

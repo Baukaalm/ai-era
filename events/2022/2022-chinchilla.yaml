@@ -16,6 +16,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2203.15556
     title: Training Compute-Optimal Large Language Models (arXiv:2203.15556)
+    primary: true
   - url: https://deepmind.google/discover/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/
     title: "Google DeepMind: An empirical analysis of compute-optimal large language model training"
 related:

@@ -72,6 +72,9 @@ export const sourceSchema = z.strictObject({
   url: httpUrl,
   title: singleLine(200),
   archive_url: httpUrl.optional(),
+  // the thing itself: the paper, the patent, the law, the announcement or the scan of the time; a
+  // source without the key is an account of it
+  primary: z.literal(true).optional(),
 });
 
 export const proposedBySchema = z.discriminatedUnion("kind", [
@@ -166,4 +169,9 @@ export function parseEvent(data: unknown): ParseResult {
 
 export function eventYear(event: Pick<TimelineEvent, "date">): number {
   return Number(event.date.slice(0, 4));
+}
+
+/** Whether an event rests on a source that is the thing itself, marked `primary` in its file. */
+export function hasPrimarySource(event: Pick<TimelineEvent, "sources">): boolean {
+  return event.sources.some((source) => source.primary === true);
 }

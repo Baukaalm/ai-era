@@ -11,6 +11,9 @@ technologies:
   - computers-and-chips
   - ai-tooling
 sources:
+  - url: https://developer.nvidia.com/cuda-toolkit-archive
+    title: "NVIDIA: CUDA Toolkit archive, the maker's own record of CUDA Toolkit 1.0 (June 2007)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/CUDA
     title: "Wikipedia: CUDA"
   - url: https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units

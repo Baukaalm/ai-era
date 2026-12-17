@@ -13,6 +13,10 @@ technologies:
   - search-and-planning
   - ai-agents
 sources:
+  - url: https://www.ijcai.org/proceedings/1969/44
+    title: "Nils J. Nilsson: A mobile automaton, an application of artificial intelligence techniques
+      (IJCAI 1969)"
+    primary: true
   - url: https://www.sri.com/feature/shakey-the-robot/
     title: "SRI: Shakey the Robot"
   - url: https://en.wikipedia.org/wiki/Shakey_the_robot

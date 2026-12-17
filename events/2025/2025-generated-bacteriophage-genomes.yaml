@@ -17,6 +17,7 @@ sources:
       September 2025)
   - url: https://doi.org/10.1126/science.aec2657
     title: Generative design of bacteriophages with genome language models (Science, 2026)
+    primary: true
   - url: https://arcinstitute.org/news/hie-king-first-synthetic-phage
     title: "Arc Institute: How we built the first AI-generated genomes"
 proposed_by:

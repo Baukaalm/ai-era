@@ -16,8 +16,10 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1409.3215
     title: Sequence to Sequence Learning with Neural Networks (arXiv:1409.3215)
+    primary: true
   - url: https://arxiv.org/abs/1409.0473
     title: Neural Machine Translation by Jointly Learning to Align and Translate (arXiv:1409.0473)
+    primary: true
 related:
   - 1997-lstm
   - 2017-transformer

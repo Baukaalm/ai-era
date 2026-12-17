@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/s41586-021-03819-2
     title: Highly accurate protein structure prediction with AlphaFold (Nature, 2021)
+    primary: true
   - url: https://en.wikipedia.org/wiki/AlphaFold
     title: "Wikipedia: AlphaFold"
 related:

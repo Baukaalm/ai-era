@@ -111,6 +111,13 @@ pnpm og       # redraw site/public/og.png, the link preview card, after a batch 
   link on the timeline has one; the event's page shows it in the list of related events, and the
   time strip does not (a sentence over the strokes hid the drawing). Optional in the schema: a
   link without a reason is shown as before.
+- `primary: true` on a source marks the thing itself: the paper, the patent, the law, the
+  announcement, the letter, the book, or the record of the museum or archive that holds the
+  object. A source without the mark is an account of the event, and only `true` is taken for the
+  mark (ADR 0004). `hasPrimarySource` in `packages/schema` says whether an event has one;
+  `/propose/` counts such events (`sourceProgress` in `site/src/lib/propose.ts`), the front page
+  does not, and an event's page and its Markdown twin mark the source. `ai-era-mcp` takes the mark
+  in a proposal and carries it through an edit.
 - A page's `<title>` carries the words it is looked for by: the front page and the pages of fields
   and technologies name the history of artificial intelligence (`domainTitle`, `technologyTitle` in
   `site/src/lib/structured.ts`). An event's description is the opening of its paragraph, cut at a

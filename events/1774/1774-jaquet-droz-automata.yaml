@@ -11,6 +11,10 @@ domains:
 technologies:
   - robots
 sources:
+  - url: https://www.mahn.ch/fr/expositions/automates-jaquet-droz
+    title: "Musée d'art et d'histoire de Neuchâtel: Automates Jaquet-Droz, l'Écrivain, la Musicienne et
+      le Dessinateur"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Jaquet-Droz_automata
     title: "Wikipedia: Jaquet-Droz automata"
   - url: https://en.wikipedia.org/wiki/Pierre_Jaquet-Droz

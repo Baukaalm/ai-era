@@ -10,6 +10,9 @@ domains:
 technologies:
   - computers-and-chips
 sources:
+  - url: https://patentimages.storage.googleapis.com/pdfs/US3138743.pdf
+    title: "Jack S. Kilby: Miniaturized electronic circuits (US patent 3,138,743, filed 1959)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Integrated_circuit
     title: "Wikipedia: Integrated circuit"
   - url: https://www.nobelprize.org/prizes/physics/2000/kilby/facts/

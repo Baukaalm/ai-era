@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1007/BF00994018
     title: Support-vector networks (Machine Learning, 1995)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Support_vector_machine
     title: "Wikipedia: Support vector machine"
 related:

@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://www.gutenberg.org/ebooks/15114
     title: "Project Gutenberg: An Investigation of the Laws of Thought"
+    primary: true
   - url: https://en.wikipedia.org/wiki/The_Laws_of_Thought
     title: "Wikipedia: The Laws of Thought"
 proposed_by:

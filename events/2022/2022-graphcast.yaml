@@ -15,6 +15,7 @@ sources:
   - url: https://arxiv.org/abs/2212.12794
     title: Learning skillful medium-range global weather forecasting (arXiv:2212.12794, posted 24
       December 2022)
+    primary: true
   - url: https://doi.org/10.1126/science.adi2336
     title: Learning skillful medium-range global weather forecasting (Science, 2023)
   - url: https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/

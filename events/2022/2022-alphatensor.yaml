@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/s41586-022-05172-4
     title: Discovering faster matrix multiplication algorithms with reinforcement learning (Nature, 2022)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm
     title: "Wikipedia: Matrix multiplication algorithm"
 related:

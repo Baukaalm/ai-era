@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1098/rstl.1870.0022
     title: On the Mechanical Performance of Logical Inference (Philosophical Transactions, 1870)
+    primary: true
   - url: https://en.wikipedia.org/wiki/William_Stanley_Jevons
     title: "Wikipedia: William Stanley Jevons"
 related:

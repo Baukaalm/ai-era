@@ -129,7 +129,10 @@ function describe(
   rationale: string,
   path: string,
 ): string {
-  const sources = event.sources.map((source) => `- ${inline(source.title)} ${source.url}`);
+  const sources = event.sources.map(
+    (source) =>
+      `- ${inline(source.title)} ${source.url}${source.primary === true ? " (primary source)" : ""}`,
+  );
   return [
     `Proposed by an AI agent through \`ai-era-mcp\`. A person reviews it before anything is published.`,
     "",
@@ -181,6 +184,8 @@ function fromFeed(event: FeedEvent): TimelineEvent | undefined {
       url: source.url,
       title: source.title,
       ...(source.archive_url === undefined ? {} : { archive_url: source.archive_url }),
+      // carried over for the same reason: an edit must not drop the mark of a primary source
+      ...(source.primary === undefined ? {} : { primary: true }),
     })),
     related: event.related,
     ...(event.related_why === undefined ? {} : { related_why: event.related_why }),

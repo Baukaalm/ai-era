@@ -18,7 +18,9 @@ sources:
     title: "Hart, Nilsson, Raphael: A Formal Basis for the Heuristic Determination of Minimum Cost Paths
       (IEEE Transactions on Systems Science and Cybernetics, 1968)"
   - url: https://doi.org/10.1109/TSSC.1968.300136
-    title: "DOI record of the paper: volume 4, issue 2, pages 100-107, July 1968"
+    title: "Hart, Nilsson and Raphael: A formal basis for the heuristic determination of minimum cost
+      paths (IEEE Transactions on Systems Science and Cybernetics, 1968)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/A*_search_algorithm
     title: "Wikipedia: A* search algorithm"
   - url: https://www.computerhistory.org/collections/catalog/102742637

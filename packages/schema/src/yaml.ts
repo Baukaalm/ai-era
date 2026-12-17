@@ -33,6 +33,7 @@ export function serializeEvent(event: TimelineEvent): string {
       url: source.url,
       title: source.title,
       ...(source.archive_url === undefined ? {} : { archive_url: source.archive_url }),
+      ...(source.primary === undefined ? {} : { primary: true }),
     })),
     ...(event.related.length === 0 ? {} : { related: event.related }),
     ...(why.length === 0 ? {} : { related_why: Object.fromEntries(why) }),

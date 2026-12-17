@@ -13,6 +13,7 @@ sources:
   - url: https://patents.google.com/patent/US613809A/en
     title: "US Patent 613,809: Method of and apparatus for controlling mechanism of moving vessels or
       vehicles"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Radio_control
     title: "Wikipedia: Radio control"
 proposed_by:

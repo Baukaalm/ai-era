@@ -14,6 +14,7 @@ sources:
   - url: https://doi.org/10.2307/2841583
     title: Regression Towards Mediocrity in Hereditary Stature (Journal of the Anthropological
       Institute, 1886)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Regression_toward_the_mean
     title: "Wikipedia: Regression toward the mean"
 related:

@@ -15,8 +15,10 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2103.00020
     title: Learning Transferable Visual Models From Natural Language Supervision (arXiv:2103.00020)
+    primary: true
   - url: https://arxiv.org/abs/2102.12092
     title: Zero-Shot Text-to-Image Generation (arXiv:2102.12092)
+    primary: true
 related:
   - 2020-vision-transformer
 related_why:

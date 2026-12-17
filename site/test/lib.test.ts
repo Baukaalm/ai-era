@@ -12,6 +12,7 @@ import {
   lead,
   positionOnScale,
 } from "../src/lib/format.ts";
+import { sourceProgress } from "../src/lib/propose.ts";
 import { describeProvenance, parseAddLog, parseChangeLog } from "../src/lib/provenance.ts";
 import { atomFeed, groupByDay, recentlyAdded } from "../src/lib/recent.ts";
 import { MAP_ERAS, isRecent, mapScale, positionOnMap } from "../src/lib/scale.ts";
@@ -460,5 +461,20 @@ describe("the titles of pages", () => {
     );
     // a label that alone would read as something else
     expect(technologyTitle(part("speech", "Speech"))).toBe("History of speech technology");
+  });
+});
+
+describe("sourceProgress", () => {
+  const counted = (marked: number, total: number) =>
+    `${marked} of ${total} events on the timeline cite a primary source: the paper, the patent, the law or the announcement itself.`;
+
+  it("counts the events that rest on a primary source and says how many are left", () => {
+    expect(sourceProgress(1, 3)).toBe(
+      `${counted(1, 3)} Adding a primary source to one of the other 2 is the smallest useful change, sent by any of the ways below.`,
+    );
+  });
+
+  it("says so when every event rests on its origin", () => {
+    expect(sourceProgress(3, 3)).toBe(`${counted(3, 3)} Every event rests on its origin.`);
   });
 });

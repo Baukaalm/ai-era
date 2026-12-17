@@ -16,6 +16,7 @@ sources:
   - url: http://bitsavers.informatik.uni-stuttgart.de/pdf/rand/ipl/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59.pdf
     title: "Newell, Shaw, Simon: Report on a General Problem-Solving Program (RAND P-1584, 30 December
       1958, revised 9 February 1959)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/General_Problem_Solver
     title: "Wikipedia: General Problem Solver"
 related:

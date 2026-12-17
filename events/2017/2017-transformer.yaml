@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1706.03762
     title: Attention Is All You Need (arXiv:1706.03762)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Attention_Is_All_You_Need
     title: "Wikipedia: Attention Is All You Need"
 related:

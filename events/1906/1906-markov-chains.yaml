@@ -10,6 +10,10 @@ domains:
   - foundations
   - language
 sources:
+  - url: https://www.jehps.net/Novembre2006/Markov3pdf.pdf
+    title: "A. A. Markov: Extension of the law of large numbers to quantities depending on each other
+      (Kazan, 1906), facsimile reprint"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Markov_chain
     title: "Wikipedia: Markov chain"
   - url: https://en.wikipedia.org/wiki/Andrey_Markov

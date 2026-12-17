@@ -10,6 +10,10 @@ domains:
 technologies:
   - machine-translation
 sources:
+  - url: https://www.mt-archive.net/50/MechTrans-1-1-1954.pdf
+    title: "Mechanical Translation, vol. 1, no. 1 (March 1954): the first published report of the
+      Georgetown-IBM experiment"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment
     title: "Wikipedia: Georgetown–IBM experiment"
   - url: https://en.wikipedia.org/wiki/History_of_machine_translation

@@ -1,6 +1,6 @@
 {
   "name": "ai-era-mcp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MCP server for the AI Era timeline: search the history of AI since 1700 and propose events as pull requests.",
   "keywords": [
     "mcp",

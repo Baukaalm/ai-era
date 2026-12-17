@@ -12,6 +12,9 @@ technologies:
   - ai-for-science
   - computer-vision
 sources:
+  - url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180001
+    title: "FDA: De Novo classification request DEN180001, IDx-DR (decision date 11 April 2018)"
+    primary: true
   - url: https://doi.org/10.1038/s41746-018-0040-6
     title: Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic
       retinopathy in primary care offices (npj Digital Medicine, 2018)

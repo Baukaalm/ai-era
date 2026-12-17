@@ -239,6 +239,24 @@ describe("the write tools an agent sees", () => {
 });
 
 describe("propose_event with a valid event (brief, criterion 8)", () => {
+  it("writes the mark of a primary source into the file and names it to the reviewer", async () => {
+    const github = fakeGitHub({ login: "ada" });
+    const { call } = await connect(github);
+    const answer = await call(
+      "propose_event",
+      proposal({ ...loom, sources: [{ ...loom.sources[0], primary: true }] }),
+    );
+
+    expect(answer.isError).toBe(false);
+    const [file] = github.sent("PUT", "/contents/events/1725/1725-bouchon-paper-tape-loom.yaml");
+    const written = parseEventYaml(Buffer.from(String(file?.body?.content), "base64").toString());
+    expect(written.ok && written.event?.sources[0]?.primary).toBe(true);
+    const [pull] = github.sent("POST", `/repos/${REPO}/pulls`);
+    expect(String(pull?.body?.body)).toContain(
+      "- `Example: the Bouchon loom of 1725` https://example.org/bouchon-loom-1725 (primary source)",
+    );
+  });
+
   it("opens a pull request from the contributor's fork that names the agent", async () => {
     const github = fakeGitHub({ login: "ada" });
     const { call } = await connect(github);
@@ -619,6 +637,41 @@ describe("propose_edit", () => {
     );
     expect(stray.isError).toBe(true);
     expect(JSON.stringify(stray.data)).toContain("related_why");
+  });
+
+  it("keeps the mark of a primary source through an edit and takes a new one in the patch", async () => {
+    const { events } = await loadEvents(repoRoot);
+    const duck = events.find(({ event }) => event.id === "1739-vaucanson-digesting-duck")?.event;
+    if (duck === undefined) throw new Error("the duck is gone");
+    const { serializeEvent } = await import("@ai-era/schema");
+    const sources = [
+      {
+        url: "https://example.org/vaucanson-1738",
+        title: "Example: the duck described by its maker",
+        primary: true as const,
+      },
+    ];
+    const github = fakeGitHub({
+      files: {
+        "events/1739/1739-vaucanson-digesting-duck.yaml": serializeEvent({ ...duck, sources }),
+      },
+    });
+    const { call } = await connect(github);
+    // an edit of the summary alone leaves the mark where the file had it
+    await call("propose_edit", edit({ summary }));
+    const [file] = github.sent("PUT", "/contents/events/1739/1739-vaucanson-digesting-duck.yaml");
+    const written = parseEventYaml(Buffer.from(String(file?.body?.content), "base64").toString());
+    expect(written.ok && written.event).toEqual({ ...duck, sources, summary });
+    // and a patch may mark a source itself
+    const plain = fakeGitHub();
+    const again = await connect(plain);
+    await again.call("propose_edit", edit({ sources }));
+    const [patched] = plain.sent("PUT", "/contents/events/1739/1739-vaucanson-digesting-duck.yaml");
+    const second = parseEventYaml(Buffer.from(String(patched?.body?.content), "base64").toString());
+    expect(second.ok && second.event?.sources.at(-1)).toEqual(sources[0]);
+    expect(String(plain.sent("POST", `/repos/${REPO}/pulls`)[0]?.body?.body)).toContain(
+      "(primary source)",
+    );
   });
 
   it("starts from the file in the repository, which may be newer than the published site", async () => {

@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/s41586-021-04301-9
     title: Magnetic control of tokamak plasmas through deep reinforcement learning (Nature, 2022)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Tokamak_%C3%A0_configuration_variable
     title: "Wikipedia: Tokamak à configuration variable"
 proposed_by:

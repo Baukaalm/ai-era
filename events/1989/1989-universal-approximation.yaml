@@ -14,6 +14,7 @@ sources:
   - url: https://doi.org/10.1007/BF02551274
     title: Approximation by superpositions of a sigmoidal function (Mathematics of Control, Signals and
       Systems, 1989)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Universal_approximation_theorem
     title: "Wikipedia: Universal approximation theorem"
 related:

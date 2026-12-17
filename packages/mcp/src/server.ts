@@ -80,6 +80,12 @@ const source = z.looseObject({
   url: z.string().optional().describe("An http(s) address a reviewer can open."),
   title: z.string().optional().describe("What the page is: author or outlet, and its title."),
   archive_url: z.string().optional().describe("An archived copy, if the page may disappear."),
+  primary: z
+    .literal(true)
+    .optional()
+    .describe(
+      "Set to true on a source that is the thing itself: the paper, the patent, the law, the announcement or the scan of the time. Leave it out on an account of it.",
+    ),
 });
 
 // Every field is optional here on purpose: the event is checked by the timeline's own schema in
@@ -100,7 +106,9 @@ const eventFields = {
   sources: z
     .array(source)
     .optional()
-    .describe("At least one: a primary source, or two independent secondary ones."),
+    .describe(
+      "At least one: a primary source, or two independent secondary ones. Mark each primary source with primary: true.",
+    ),
   related: z.array(z.string()).optional().describe("Ids of events already on the timeline."),
   related_why: z
     .record(z.string(), z.string())

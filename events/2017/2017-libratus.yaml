@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1126/science.aao1733
     title: "Superhuman AI for heads-up no-limit poker: Libratus beats top professionals (Science, 2018)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Libratus
     title: "Wikipedia: Libratus"
 related:

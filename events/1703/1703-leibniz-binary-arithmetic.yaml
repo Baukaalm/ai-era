@@ -8,6 +8,10 @@ summary: Gottfried Wilhelm Leibniz presents to the Paris Academy of Sciences a s
 domains:
   - foundations
 sources:
+  - url: https://gallica.bnf.fr/ark:/12148/bpt6k3483p
+    title: "Leibniz: Explication de l'arithmétique binaire, in Histoire de l'Académie royale des
+      sciences, année 1703 (BnF scan)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Explication_de_l%27Arithm%C3%A9tique_Binaire
     title: "Wikipedia: Explication de l'Arithmétique Binaire"
   - url: https://en.wikipedia.org/wiki/Binary_number

@@ -9,6 +9,10 @@ domains:
   - arts-media
   - robotics
 sources:
+  - url: https://books.google.com/books?id=w5o5AAAAcAAJ
+    title: "Karl Gottlieb von Windisch: Briefe über den Schachspieler des Hrn. von Kempelen (Basel,
+      1783), Google Books scan"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Mechanical_Turk
     title: "Wikipedia: Mechanical Turk"
   - url: https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen

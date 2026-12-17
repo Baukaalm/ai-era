@@ -12,6 +12,9 @@ domains:
 technologies:
   - game-ai
 sources:
+  - url: https://www.ibm.com/investor/att/pdf/IBM_Annual_Report_1997.pdf
+    title: "IBM: Annual Report 1997, IBM's own account of Deep Blue's match with Garry Kasparov"
+    primary: true
   - url: https://www.ibm.com/history/deep-blue
     title: "IBM: Deep Blue"
   - url: https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov

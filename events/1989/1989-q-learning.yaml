@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1007/BF00992698
     title: Q-learning (Machine Learning, 1992)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Q-learning
     title: "Wikipedia: Q-learning"
 related:

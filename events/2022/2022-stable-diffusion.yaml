@@ -13,6 +13,9 @@ technologies:
   - generative-media
   - neural-networks
 sources:
+  - url: https://stability.ai/news/stable-diffusion-public-release
+    title: "Stability AI: Stable Diffusion public release (22 August 2022)"
+    primary: true
   - url: https://arxiv.org/abs/2112.10752
     title: High-Resolution Image Synthesis with Latent Diffusion Models (arXiv:2112.10752)
   - url: https://en.wikipedia.org/wiki/Stable_Diffusion

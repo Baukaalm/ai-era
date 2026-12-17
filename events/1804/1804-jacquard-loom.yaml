@@ -11,6 +11,9 @@ domains:
 technologies:
   - computers-and-chips
 sources:
+  - url: https://www.arts-et-metiers.net/musee/modele-metier-original-de-jacquard
+    title: "Musée des Arts et Métiers: Modèle, métier original de Jacquard (inv. 07641-0001)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Jacquard_machine
     title: "Wikipedia: Jacquard machine"
   - url: https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/

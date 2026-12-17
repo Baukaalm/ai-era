@@ -13,6 +13,7 @@ domains:
 sources:
   - url: https://www.gutenberg.org/ebooks/829
     title: "Project Gutenberg: Gulliver's Travels (Part III, Chapter V)"
+    primary: true
   - url: https://computerhistory.org/blog/gullivers-engine/
     title: "Computer History Museum: Gulliver's Engine (2012)"
   - url: https://en.wikipedia.org/wiki/The_Engine

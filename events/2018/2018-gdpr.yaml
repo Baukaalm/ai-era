@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
     title: "EUR-Lex: Regulation (EU) 2016/679"
+    primary: true
   - url: https://en.wikipedia.org/wiki/General_Data_Protection_Regulation
     title: "Wikipedia: General Data Protection Regulation"
 related:

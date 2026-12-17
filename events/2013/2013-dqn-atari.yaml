@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1312.5602
     title: Playing Atari with Deep Reinforcement Learning (arXiv:1312.5602)
+    primary: true
   - url: https://doi.org/10.1038/nature14236
     title: Human-level control through deep reinforcement learning (Nature, 2015)
 related:

@@ -14,6 +14,7 @@ sources:
   - url: https://arxiv.org/abs/1609.08144
     title: "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine
       Translation (arXiv:1609.08144)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Google_Neural_Machine_Translation
     title: "Wikipedia: Google Neural Machine Translation"
 related:

@@ -13,6 +13,7 @@ technologies:
 sources:
   - url: https://doi.org/10.1038/s41586-024-07487-w
     title: Accurate structure prediction of biomolecular interactions with AlphaFold 3 (Nature, 2024)
+    primary: true
   - url: https://en.wikipedia.org/wiki/AlphaFold
     title: "Wikipedia: AlphaFold"
 related:

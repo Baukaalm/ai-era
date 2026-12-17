@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/2005.14165
     title: Language Models are Few-Shot Learners (arXiv:2005.14165)
+    primary: true
   - url: https://en.wikipedia.org/wiki/GPT-3
     title: "Wikipedia: GPT-3"
 related:

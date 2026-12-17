@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://arxiv.org/abs/1609.03499
     title: "WaveNet: A Generative Model for Raw Audio (arXiv:1609.03499)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/WaveNet
     title: "Wikipedia: WaveNet"
 proposed_by:

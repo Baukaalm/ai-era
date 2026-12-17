@@ -32,6 +32,12 @@ An event carries `id`, `date`, `title`, `summary`, `domains`, `sources`, `relate
 and `url`, the address of its page. It may carry `related_why`: for an id in `related`, one line
 saying what ties the two events.
 
+A source is `{ url, title }`, and may carry `archive_url` and `primary: true`. The mark goes on the
+source that is the thing itself: the paper, the patent, the law, the announcement, the letter, the
+book, or the record of the museum or archive that holds the object. A source without it is an
+account of the event. `propose_event` and `propose_edit` take the mark, and an edit built from a
+published copy of an event keeps it.
+
 `get_lineage` follows the links between events (`related`, read both ways) away from the event
 in each direction of time. `before` and `after` are `{ total, returned, events[] }`, oldest first,
 at most 25 events each, the nearest ones; every event there also carries `distance`, the number

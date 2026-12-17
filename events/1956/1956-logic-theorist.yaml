@@ -16,6 +16,7 @@ sources:
   - url: https://doi.org/10.1109/TIT.1956.1056797
     title: "The logic theory machine: A complex information processing system (IRE Transactions on
       Information Theory, 1956)"
+    primary: true
 related:
   - 1956-dartmouth-workshop
   - 1958-general-problem-solver

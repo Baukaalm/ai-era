@@ -10,6 +10,10 @@ domains:
 technologies:
   - computers-and-chips
 sources:
+  - url: https://web.archive.org/web/19991128094802/http://www.nvidia.com/Marketing/NewsAndEvents/Pages.nsf/pages/pr_083199a
+    title: "NVIDIA press release: NVIDIA launches the world's first graphics processing unit, GeForce
+      256 (31 August 1999), archived copy"
+    primary: true
   - url: https://en.wikipedia.org/wiki/GeForce_256
     title: "Wikipedia: GeForce 256"
   - url: https://en.wikipedia.org/wiki/Graphics_processing_unit

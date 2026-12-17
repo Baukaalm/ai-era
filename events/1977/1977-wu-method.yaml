@@ -16,6 +16,7 @@ sources:
   - url: https://doi.org/10.1090/conm/029/12
     title: "Wu Wen-tsün: On the Decision Problem and the Mechanization of Theorem-Proving in Elementary
       Geometry (Scientia Sinica, 1978; reprinted in Contemporary Mathematics 29, 1984)"
+    primary: true
   - url: https://mathshistory.st-andrews.ac.uk/Biographies/Wu_Wen-Tsun/
     title: "MacTutor History of Mathematics: Wu Wen-Tsun"
   - url: https://www.ijcai.org/Proceedings/89-1/Papers/067.pdf

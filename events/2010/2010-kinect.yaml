@@ -11,6 +11,10 @@ domains:
 technologies:
   - computer-vision
 sources:
+  - url: https://news.microsoft.com/source/2010/11/04/the-future-of-entertainment-starts-today-as-kinect-for-xbox-360-leaps-and-lands-at-retailers-nationwide/
+    title: "Microsoft press release: The future of entertainment starts today as Kinect for Xbox 360
+      leaps and lands at retailers nationwide (4 November 2010)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Kinect
     title: "Wikipedia: Kinect"
   - url: https://doi.org/10.1109/CVPR.2011.5995316

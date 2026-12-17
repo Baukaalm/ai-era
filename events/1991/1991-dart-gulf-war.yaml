@@ -13,6 +13,10 @@ technologies:
   - expert-systems
   - search-and-planning
 sources:
+  - url: https://www.computerhistory.org/collections/catalog/102805229
+    title: "Computer History Museum: S. E. Cross and E. Walker, DART: Applying knowledge based planning
+      and scheduling to crisis action planning"
+    primary: true
   - url: https://aclanthology.org/H91-1040.pdf
     title: "Bates, Ellard, Peterson, Shaked (BBN): Using Spoken Language to Facilitate Military
       Transportation Planning (DARPA workshop, 1991)"

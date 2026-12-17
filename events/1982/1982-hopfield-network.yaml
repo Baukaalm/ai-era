@@ -15,6 +15,7 @@ sources:
   - url: https://doi.org/10.1073/pnas.79.8.2554
     title: Neural networks and physical systems with emergent collective computational abilities (PNAS,
       1982)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Hopfield_network
     title: "Wikipedia: Hopfield network"
   - url: https://doi.org/10.1109/T-C.1972.223477

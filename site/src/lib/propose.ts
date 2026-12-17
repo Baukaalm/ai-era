@@ -66,3 +66,13 @@ export function waysToPropose(to: { form: string; repository: string; email: str
 /** What happens to a proposal, said once at the end. */
 export const REVIEW =
   "A person reads every proposal and opens its sources before anything is published.";
+
+/**
+ * How many events rest on a primary source, the thing itself, and what adding one is worth.
+ * Said once on /propose/ and in its Markdown twin.
+ */
+export function sourceProgress(withPrimary: number, total: number): string {
+  const count = `${withPrimary} of ${total} events on the timeline cite a primary source: the paper, the patent, the law or the announcement itself.`;
+  if (total - withPrimary <= 0) return `${count} Every event rests on its origin.`;
+  return `${count} Adding a primary source to one of the other ${total - withPrimary} is the smallest useful change, sent by any of the ways below.`;
+}
