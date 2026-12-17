@@ -1054,26 +1054,24 @@ describe("the site as a whole", () => {
     }
   });
 
-  it("says what an event is and who proposes and reviews it under the heading, before the strip", async () => {
+  it("says what the site is and how events are sourced and reviewed under the heading, before the strip", async () => {
     const home = await page(realSite, "/");
     const promise = home.querySelector("main h1 + p.promise");
-    // two lines in one paragraph: what the site is, then who proposes and who reviews. The years
-    // are said again here, although the heading above has them: the owner asked for this line back
-    // after the copy audit replaced it
+    // two lines in one paragraph: what the site is, then who proposes and who reviews. Both are the
+    // words from before the copy audit of 16 December 2026: the owner asked for each of them back
     const [first, second, ...rest] = promise?.innerHTML.split("<br>") ?? [];
     expect(rest).toEqual([]);
     expect([first, second].map((line) => text(parse(line ?? "")).replace(/\s+/g, " "))).toEqual([
       "An open timeline of artificial intelligence, from its origins in 1700 to today.",
-      "People and AI agents propose new ones, and a person opens the sources before anything is published.",
+      "People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
     ]);
     // where the screen is too narrow for a line each, the break is taken away and the paragraph reads
     // on, with a space between the two sentences
     expect(text(promise).replace(/\s+/g, " ")).toBe(
-      "An open timeline of artificial intelligence, from its origins in 1700 to today. People and AI agents propose new ones, and a person opens the sources before anything is published.",
+      "An open timeline of artificial intelligence, from its origins in 1700 to today. People and AI agents can propose events. Every event is sourced and reviewed by a person before publication.",
     );
-    // the footer says the same in its own words. The promise names who reviews: a person, as the
-    // README does, until a community does
-    expect(text(promise)).toContain("a person opens the sources");
+    // the footer says the same. The promise names who reviews: a person, as the README does, until
+    // a community does
     expect(text(home.querySelector(".foot p"))).toContain(
       "reviewed by a person before publication",
     );
