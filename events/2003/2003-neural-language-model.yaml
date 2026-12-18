@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://www.jmlr.org/papers/v3/bengio03a.html
     title: A Neural Probabilistic Language Model (Journal of Machine Learning Research, 2003)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Word_embedding
     title: "Wikipedia: Word embedding"
 related:

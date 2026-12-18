@@ -13,6 +13,9 @@ technologies:
   - robots
   - ai-for-science
 sources:
+  - url: https://web.archive.org/web/20001204045400/http://www.fda.gov/bbs/topics/NEWS/NEW00732.html
+    title: "FDA press release: FDA Approves New Robotic Surgery Device (11 July 2000), archived copy"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Da_Vinci_Surgical_System
     title: "Wikipedia: Da Vinci Surgical System"
   - url: https://en.wikipedia.org/wiki/Robot-assisted_surgery

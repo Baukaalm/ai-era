@@ -10,6 +10,9 @@ domains:
 technologies:
   - robots
 sources:
+  - url: https://global.honda/en/newsroom/news/2000/c001120b-eng.html
+    title: "Honda press release: Honda Debuts New Humanoid Robot ASIMO (20 November 2000)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/ASIMO
     title: "Wikipedia: ASIMO"
   - url: https://en.wikipedia.org/wiki/Honda_E_series

@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing
     title: "ProPublica: Machine Bias"
+    primary: true
   - url: https://en.wikipedia.org/wiki/COMPAS_(software)
     title: "Wikipedia: COMPAS (software)"
 proposed_by:

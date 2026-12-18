@@ -9,6 +9,10 @@ domains:
   - language
   - policy-safety
 sources:
+  - url: https://www.mt-archive.net/50/ALPAC-1966.pdf
+    title: "Language and Machines: Computers in Translation and Linguistics, the report of the Automatic
+      Language Processing Advisory Committee (National Academy of Sciences, 1966)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/ALPAC
     title: "Wikipedia: ALPAC"
   - url: https://en.wikipedia.org/wiki/History_of_machine_translation

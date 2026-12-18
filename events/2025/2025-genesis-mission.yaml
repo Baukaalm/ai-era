@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/
     title: "The White House: Launching the Genesis Mission"
+    primary: true
   - url: https://www.nbcnews.com/tech/tech-news/trump-signs-executive-order-launching-genesis-mission-ai-project-rcna245600
     title: "NBC News: Trump signs executive order launching Genesis Mission AI project"
 proposed_by:

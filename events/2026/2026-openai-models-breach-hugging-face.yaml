@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://openai.com/index/hugging-face-model-evaluation-security-incident
     title: "OpenAI: OpenAI and Hugging Face partner to address security incident during model evaluation"
+    primary: true
   - url: https://www.opb.org/article/2026/07/23/openai-blamed-a-hacking-event-on-its-ai-models-gone-rogue-here-is-what-to-know/
     title: "OPB (Associated Press): OpenAI blamed a hacking event on its AI models gone rogue"
   - url: https://spectrum.ieee.org/hugging-face-openai-cyberattack

@@ -12,8 +12,10 @@ domains:
 sources:
   - url: https://www.nobelprize.org/prizes/physics/2024/press-release/
     title: "The Nobel Prize in Physics 2024: press release"
+    primary: true
   - url: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
     title: "The Nobel Prize in Chemistry 2024: press release"
+    primary: true
 related:
   - 2020-alphafold-casp14
   - 1986-backpropagation

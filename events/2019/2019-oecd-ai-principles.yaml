@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449
     title: "OECD: Recommendation of the Council on Artificial Intelligence"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence
     title: "Wikipedia: Regulation of artificial intelligence"
 related:

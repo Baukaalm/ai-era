@@ -9,6 +9,10 @@ domains:
   - arts-media
   - policy-safety
 sources:
+  - url: https://www.gutenberg.org/ebooks/3279
+    title: "Project Gutenberg: Canterbury Pieces (Darwin among the Machines, a letter to The Press, 13
+      June 1863)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Darwin_among_the_Machines
     title: "Wikipedia: Darwin among the Machines"
   - url: https://en.wikipedia.org/wiki/Erewhon

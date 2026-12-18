@@ -14,6 +14,7 @@ sources:
     title: "Wikipedia: Google Translate"
   - url: https://research.google/blog/statistical-machine-translation-live/
     title: "Google Research: Statistical machine translation live"
+    primary: true
 related:
   - 1990-statistical-machine-translation
 related_why:

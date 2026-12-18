@@ -16,6 +16,7 @@ sources:
     title: "Wikipedia: A Symbolic Analysis of Relay and Switching Circuits"
   - url: https://dspace.mit.edu/handle/1721.1/11173
     title: "MIT DSpace: A symbolic analysis of relay and switching circuits"
+    primary: true
 related:
   - 1854-boole-laws-of-thought
   - 1948-shannon-information-theory

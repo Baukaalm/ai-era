@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://www.anthropic.com/project/glasswing
     title: "Anthropic: Project Glasswing"
+    primary: true
 proposed_by:
   kind: agent
   agent: Claude

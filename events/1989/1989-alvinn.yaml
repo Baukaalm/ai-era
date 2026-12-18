@@ -13,6 +13,9 @@ technologies:
   - neural-networks
   - computer-vision
 sources:
+  - url: https://papers.nips.cc/paper_files/paper/1988/hash/812b4ba287f5ee0bc9d43bbf5bbe87fb-Abstract.html
+    title: "ALVINN: An Autonomous Land Vehicle in a Neural Network (NIPS 1988)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Navlab
     title: "Wikipedia: Navlab"
   - url: https://en.wikipedia.org/wiki/History_of_self-driving_cars

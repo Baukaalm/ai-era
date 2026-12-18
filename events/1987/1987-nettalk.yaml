@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://www.complex-systems.com/abstracts/v01_i01_a10/
     title: Parallel Networks that Learn to Pronounce English Text (Complex Systems, 1987)
+    primary: true
   - url: https://en.wikipedia.org/wiki/NETtalk_(artificial_neural_network)
     title: "Wikipedia: NETtalk (artificial neural network)"
 related:

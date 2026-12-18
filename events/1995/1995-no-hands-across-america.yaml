@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://www.cs.cmu.edu/~tjochem/nhaa/nhaa_home_page.html
     title: "Carnegie Mellon University: No Hands Across America"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Navlab
     title: "Wikipedia: Navlab"
 related:

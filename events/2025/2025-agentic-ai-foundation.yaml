@@ -12,8 +12,10 @@ domains:
 sources:
   - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
     title: "Linux Foundation: Formation of the Agentic AI Foundation"
+    primary: true
   - url: https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation
     title: "Anthropic: Donating MCP to the Agentic AI Foundation"
+    primary: true
 related:
   - 2024-model-context-protocol
 related_why:

@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://futureoflife.org/open-letter/pause-giant-ai-experiments/
     title: "Future of Life Institute: Pause Giant AI Experiments: An Open Letter"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Pause_Giant_AI_Experiments:_An_Open_Letter
     title: "Wikipedia: Pause Giant AI Experiments: An Open Letter"
 related:

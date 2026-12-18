@@ -16,6 +16,7 @@ technologies:
 sources:
   - url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
     title: "Lean community blog: Lean verification of the Riemann Hypothesis"
+    primary: true
   - url: https://www.nature.com/articles/d41586-026-03812-7
     title: "Nature: Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis"
   - url: https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/

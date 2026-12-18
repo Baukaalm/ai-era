@@ -15,6 +15,7 @@ technologies:
 sources:
   - url: https://openai.com/index/sora-2/
     title: "OpenAI: Sora 2 is here"
+    primary: true
   - url: https://www.technologyreview.com/2025/10/07/1124998/the-three-big-unanswered-questions-about-sora/
     title: "MIT Technology Review: The three big unanswered questions about Sora"
   - url: https://www.cbsnews.com/news/sora-ai-openai-discontinues

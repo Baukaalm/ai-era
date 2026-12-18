@@ -17,6 +17,7 @@ sources:
     title: "Wikipedia: AlphaEvolve"
   - url: https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
     title: "Google DeepMind: AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms"
+    primary: true
 related:
   - 2022-alphatensor
   - 1975-genetic-algorithms

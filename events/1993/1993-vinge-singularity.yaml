@@ -11,6 +11,7 @@ sources:
   - url: https://ntrs.nasa.gov/citations/19940022856
     title: "NASA Technical Reports Server: The coming technological singularity: How to survive in the
       post-human era"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Technological_singularity
     title: "Wikipedia: Technological singularity"
 related:

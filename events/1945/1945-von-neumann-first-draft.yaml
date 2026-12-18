@@ -11,6 +11,10 @@ domains:
 technologies:
   - computers-and-chips
 sources:
+  - url: https://library.si.edu/digital-library/book/firstdraftofrepo00vonn
+    title: "John von Neumann: First Draft of a Report on the EDVAC (Moore School of Electrical
+      Engineering, 1945), Smithsonian Libraries scan"
+    primary: true
   - url: https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC
     title: "Wikipedia: First Draft of a Report on the EDVAC"
   - url: https://en.wikipedia.org/wiki/Von_Neumann_architecture

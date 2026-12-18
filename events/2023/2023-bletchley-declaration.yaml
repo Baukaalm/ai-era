@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023
     title: "GOV.UK: The Bletchley Declaration"
+    primary: true
   - url: https://en.wikipedia.org/wiki/AI_Safety_Summit
     title: "Wikipedia: AI Safety Summit"
 related:

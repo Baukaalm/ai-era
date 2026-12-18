@@ -17,8 +17,10 @@ technologies:
 sources:
   - url: https://www.anthropic.com/news/claude-3-7-sonnet
     title: "Anthropic: Claude 3.7 Sonnet and Claude Code"
+    primary: true
   - url: https://openai.com/index/introducing-codex/
     title: "OpenAI: Introducing Codex"
+    primary: true
   - url: https://www.irishexaminer.com/news/arid-41737758.html
     title: "Irish Examiner: Word that describes using AI to write computer code becomes Collins' Word of
       the Year"

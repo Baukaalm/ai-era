@@ -10,6 +10,7 @@ domains:
 sources:
   - url: https://futureoflife.org/open-letter/ai-principles/
     title: "Future of Life Institute: Asilomar AI Principles"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Asilomar_Conference_on_Beneficial_AI
     title: "Wikipedia: Asilomar Conference on Beneficial AI"
 related:

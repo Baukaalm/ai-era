@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
     title: "Anthropic: Detecting and preventing distillation attacks"
+    primary: true
   - url: https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/
     title: "TechCrunch: Anthropic accuses Chinese AI labs of mining Claude as US debates AI chip exports"
   - url: https://www.cnbc.com/2026/04/23/trump-china-ai-technology.html

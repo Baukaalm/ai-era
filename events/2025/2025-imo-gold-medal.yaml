@@ -15,6 +15,7 @@ sources:
   - url: https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
     title: "Google DeepMind: Advanced version of Gemini with Deep Think officially achieves gold-medal
       standard at the International Mathematical Olympiad"
+    primary: true
 related:
   - 2024-alphaproof-imo
 related_why:

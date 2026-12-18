@@ -16,6 +16,7 @@ technologies:
 sources:
   - url: https://openai.com/index/function-calling-and-other-api-updates
     title: "OpenAI: Function calling and other API updates"
+    primary: true
 related:
   - 2022-react
   - 2023-gpt-4

@@ -10,6 +10,9 @@ domains:
 technologies:
   - self-driving
 sources:
+  - url: https://doi.org/10.1002/rob.20147
+    title: "Stanley: The Robot that Won the DARPA Grand Challenge (Journal of Field Robotics, 2006)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)
     title: "Wikipedia: DARPA Grand Challenge (2005)"
   - url: https://en.wikipedia.org/wiki/Stanley_(vehicle)

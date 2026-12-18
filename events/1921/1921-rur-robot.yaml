@@ -9,6 +9,9 @@ domains:
   - arts-media
   - robotics
 sources:
+  - url: https://www.gutenberg.org/ebooks/13083
+    title: "Project Gutenberg: R.U.R. (Rossum's Universal Robots), the Czech original"
+    primary: true
   - url: https://en.wikipedia.org/wiki/R.U.R.
     title: "Wikipedia: R.U.R."
   - url: https://en.wikipedia.org/wiki/Karel_%C4%8Capek

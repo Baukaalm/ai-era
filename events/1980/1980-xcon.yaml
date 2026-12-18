@@ -10,6 +10,9 @@ domains:
 technologies:
   - expert-systems
 sources:
+  - url: https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf
+    title: "McDermott: R1, an Expert in the Computer Systems Domain (AAAI-80)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Xcon
     title: "Wikipedia: Xcon"
   - url: https://en.wikipedia.org/wiki/Expert_system

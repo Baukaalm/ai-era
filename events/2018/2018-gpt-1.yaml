@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
     title: Improving Language Understanding by Generative Pre-Training (2018)
+    primary: true
   - url: https://en.wikipedia.org/wiki/GPT-1
     title: "Wikipedia: GPT-1"
 related:

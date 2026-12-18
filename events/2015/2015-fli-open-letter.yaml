@@ -11,6 +11,7 @@ sources:
   - url: https://futureoflife.org/open-letter/ai-open-letter/
     title: "Future of Life Institute: Research Priorities for Robust and Beneficial Artificial
       Intelligence: An Open Letter"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Open_letter_on_artificial_intelligence_(2015)
     title: "Wikipedia: Open letter on artificial intelligence (2015)"
 related:

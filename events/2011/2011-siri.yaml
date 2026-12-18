@@ -12,6 +12,9 @@ technologies:
   - speech
   - language
 sources:
+  - url: https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/
+    title: "Apple press release: Apple Launches iPhone 4S, iOS 5 & iCloud (4 October 2011)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Siri
     title: "Wikipedia: Siri"
   - url: https://en.wikipedia.org/wiki/CALO

@@ -14,6 +14,7 @@ sources:
   - url: https://pib.gov.in/PressReleasePage.aspx?PRID=2231208
     title: "Government of India, Press Information Bureau: AI Impact Summit 2026 concludes with the New
       Delhi Declaration"
+    primary: true
 related:
   - 2023-bletchley-declaration
   - 2025-paris-ai-action-summit

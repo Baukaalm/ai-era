@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://modelcontextprotocol.io/
     title: Model Context Protocol
+    primary: true
   - url: https://en.wikipedia.org/wiki/Model_Context_Protocol
     title: "Wikipedia: Model Context Protocol"
 related:

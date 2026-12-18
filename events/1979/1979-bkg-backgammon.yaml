@@ -10,6 +10,9 @@ domains:
 technologies:
   - game-ai
 sources:
+  - url: https://doi.org/10.1016/0004-3702(80)90041-7
+    title: Backgammon Computer Program Beats World Champion (Artificial Intelligence, 1980)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Hans_Berliner
     title: "Wikipedia: Hans Berliner"
   - url: https://en.wikipedia.org/wiki/Backgammon

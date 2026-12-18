@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing
     title: "NVIDIA: NVIDIA announces Hopper architecture, the next generation of accelerated computing"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
     title: "Wikipedia: Hopper (microarchitecture)"
 related:

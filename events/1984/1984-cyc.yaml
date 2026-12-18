@@ -11,6 +11,10 @@ domains:
 technologies:
   - expert-systems
 sources:
+  - url: https://doi.org/10.1609/aimag.v6i4.510
+    title: "CYC: Using Common Sense Knowledge to Overcome Brittleness and Knowledge Acquisition
+      Bottlenecks (AI Magazine, 1985)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Cyc
     title: "Wikipedia: Cyc"
   - url: https://en.wikipedia.org/wiki/Douglas_Lenat

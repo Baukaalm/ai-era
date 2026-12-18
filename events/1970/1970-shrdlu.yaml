@@ -11,6 +11,10 @@ technologies:
   - language
   - ai-agents
 sources:
+  - url: https://dspace.mit.edu/handle/1721.1/15546
+    title: "MIT DSpace: Terry Winograd, Procedures as a Representation for Data in a Computer Program
+      for Understanding Natural Language (PhD thesis, 1970)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/SHRDLU
     title: "Wikipedia: SHRDLU"
   - url: https://en.wikipedia.org/wiki/Terry_Winograd

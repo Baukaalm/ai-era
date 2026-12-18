@@ -11,6 +11,7 @@ domains:
 sources:
   - url: http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
     title: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Dartmouth_workshop
     title: "Wikipedia: Dartmouth workshop"
 related:

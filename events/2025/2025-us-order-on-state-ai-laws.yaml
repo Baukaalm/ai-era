@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/
     title: "The White House: Ensuring a National Policy Framework for Artificial Intelligence"
+    primary: true
 related:
   - 2025-california-sb-53
 related_why:

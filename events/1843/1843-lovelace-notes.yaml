@@ -12,6 +12,7 @@ technologies:
 sources:
   - url: https://www.fourmilab.ch/babbage/sketch.html
     title: Sketch of the Analytical Engine, with notes by the translator Ada Lovelace (1843)
+    primary: true
   - url: https://en.wikipedia.org/wiki/Note_G
     title: "Wikipedia: Note G"
 related:

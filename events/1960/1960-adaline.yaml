@@ -11,6 +11,9 @@ domains:
 technologies:
   - neural-networks
 sources:
+  - url: https://isl.stanford.edu/~widrow/papers/c1960adaptiveswitching.pdf
+    title: "Widrow, Hoff: Adaptive Switching Circuits (IRE WESCON Convention Record, 1960)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/ADALINE
     title: "Wikipedia: ADALINE"
   - url: https://en.wikipedia.org/wiki/Least_mean_squares_filter

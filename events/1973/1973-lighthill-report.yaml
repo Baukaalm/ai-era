@@ -11,6 +11,7 @@ domains:
 sources:
   - url: https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf
     title: "Artificial Intelligence: A General Survey (the Lighthill report, 1973)"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Lighthill_report
     title: "Wikipedia: Lighthill report"
 proposed_by:

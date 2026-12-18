@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://openai.com/index/built-to-benefit-everyone/
     title: "OpenAI: Built to benefit everyone, our updated structure"
+    primary: true
   - url: https://www.cnbc.com/2025/10/28/open-ai-for-profit-microsoft.html
     title: "CNBC: OpenAI completes restructure, solidifying Microsoft as a major shareholder"
   - url: https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/

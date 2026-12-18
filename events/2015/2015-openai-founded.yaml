@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://openai.com/index/introducing-openai/
     title: "OpenAI: Introducing OpenAI"
+    primary: true
   - url: https://en.wikipedia.org/wiki/OpenAI
     title: "Wikipedia: OpenAI"
 related:

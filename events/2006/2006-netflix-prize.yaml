@@ -12,6 +12,10 @@ domains:
 technologies:
   - machine-learning
 sources:
+  - url: https://web.archive.org/web/20061202094353/http://www.netflix.com/MediaCenter?id=5368
+    title: "Netflix press release: Netflix Creates $1 Million Netflix Prize to Promote Progress in
+      Recommendation Systems (2 October 2006), archived copy"
+    primary: true
   - url: https://en.wikipedia.org/wiki/Netflix_Prize
     title: "Wikipedia: Netflix Prize"
   - url: https://en.wikipedia.org/wiki/Recommender_system

@@ -12,6 +12,7 @@ domains:
 sources:
   - url: https://www.judiciary.uk/judgments/getty-images-v-stability-ai/
     title: "Courts and Tribunals Judiciary: Getty Images v Stability AI, judgment"
+    primary: true
   - url: https://www.lw.com/en/insights/getty-images-v-stability-ai-english-high-court-rejects-secondary-copyright-claim
     title: "Latham & Watkins: English High Court rejects secondary copyright claim"
 related:

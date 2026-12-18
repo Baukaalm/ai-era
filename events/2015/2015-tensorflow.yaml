@@ -11,6 +11,10 @@ domains:
 technologies:
   - ai-tooling
 sources:
+  - url: https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/
+    title: "Google Research: TensorFlow, Google's latest machine learning system, open sourced for
+      everyone"
+    primary: true
   - url: https://en.wikipedia.org/wiki/TensorFlow
     title: "Wikipedia: TensorFlow"
   - url: https://en.wikipedia.org/wiki/PyTorch

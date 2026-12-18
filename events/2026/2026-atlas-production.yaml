@@ -14,6 +14,7 @@ technologies:
 sources:
   - url: https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/
     title: "Boston Dynamics: Boston Dynamics unveils new Atlas robot to revolutionize industry"
+    primary: true
   - url: https://decrypt.co/354048/boston-dynamics-unveils-first-commercial-atlas-humanoid-robot
     title: "Decrypt: Boston Dynamics unveils first commercial Atlas humanoid robot"
 related:
